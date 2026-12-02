@@ -1824,28 +1824,77 @@
                 </div>
             </div>
 
-            <!-- 10. حجز النقاط (معطلة) -->
+            <!-- 10. حجز النقاط -->
             <div id="view-grade-booking" class="view-page hidden">
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
-                    <div class="bg-slate-50 border border-slate-200 p-3 mb-4">
-                        <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2"><i class="fa-solid fa-pen-to-square"></i> حجز النقاط</h2>
-                        <p class="text-xs text-slate-600 mt-1">الحفظ تلقائي ونهائي — المعلومات الشخصية للقراءة فقط — يُعدَّل التقييم المستمر ومعدل الفروض والاختبار والتقدير فقط. المعدل = ((التقييم المستمر + معدل الفروض)/2 + 2×الاختبار)/3</p>
+                    <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2"><i class="fa-solid fa-pen-to-square"></i> حجز النقاط</h2>
+                            <p class="text-xs text-slate-600 mt-1">المعلومات الشخصية للقراءة فقط — يُعدَّل التقييم المستمر ومعدل الفروض والاختبار والتقدير فقط. المعدل = ((التقييم المستمر + معدل الفروض)/2 + 2×الاختبار)/3</p>
+                        </div>
+                        <span id="gbAuto" class="text-xs font-bold text-emerald-700">✓ الحفظ تلقائي</span>
                     </div>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-                        <div><label class="block text-xs font-bold mb-1">الفصل</label><select id="gbTerm" onchange="gbRender()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
+                    <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
+                        <button type="button" id="gbT1" onclick="gbTab(1)" class="square-btn active-tab px-5 py-2.5 text-xs font-bold">حجز النقاط</button>
+                        <button type="button" id="gbT2" onclick="gbTab(2)" class="square-btn px-5 py-2.5 text-xs font-bold">قرارات مجالس الأقسام</button>
+                        <button type="button" id="gbT3" onclick="gbTab(3)" class="square-btn px-5 py-2.5 text-xs font-bold">القرار النهائي</button>
+                        <button type="button" id="gbT4" onclick="gbTab(4)" class="square-btn px-5 py-2.5 text-xs font-bold">طباعة كشف النقاط الفردي</button>
+                    </div>
+                    <div id="gbFilters" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <div id="gbWrapTerm"><label class="block text-xs font-bold mb-1">الفصل</label><select id="gbTerm" onchange="gbRefresh()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                         <div><label class="block text-xs font-bold mb-1">المستوى</label><select id="gbLevel" onchange="gbLevelChange()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
-                        <div><label class="block text-xs font-bold mb-1">الفوج التربوي</label><select id="gbGroup" onchange="gbRender()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
-                        <div><label class="block text-xs font-bold mb-1">المادة</label><select id="gbSubject" onchange="gbRender()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
+                        <div><label class="block text-xs font-bold mb-1">الفوج التربوي</label><select id="gbGroup" onchange="gbRefresh()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
+                        <div id="gbWrapSubject"><label class="block text-xs font-bold mb-1">المادة</label><select id="gbSubject" onchange="gbRefresh()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                     </div>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <input type="file" id="gbFile" accept=".xlsx,.xls,.csv" class="hidden" onchange="gbImport(event)">
-                        <button onclick="document.getElementById('gbFile').click()" class="square-btn bg-teal-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-import"></i> استيراد نقاط التلاميذ</button>
-                        <button onclick="gbExport()" class="square-btn bg-indigo-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
-                        <button onclick="gbPrint()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة وثيقة المراقبة</button>
+
+                    <div id="gbP1">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <input type="file" id="gbFile" accept=".xlsx,.xls,.csv" class="hidden" onchange="gbImport(event)">
+                            <button onclick="document.getElementById('gbFile').click()" class="square-btn bg-teal-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-import"></i> استيراد نقاط التلاميذ</button>
+                            <button onclick="gbExport()" class="square-btn bg-indigo-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+                            <button onclick="gbPrint()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة وثيقة المراقبة</button>
+                        </div>
+                        <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
+                            <thead><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">تاريخ الميلاد</th><th class="border p-2">التقييم المستمر /20</th><th class="border p-2">معدل الفروض /20</th><th class="border p-2">الاختبار /20</th><th class="border p-2">المعدل</th><th class="border p-2">التقديرات</th></tr></thead>
+                            <tbody id="gbBody"></tbody></table></div>
                     </div>
-                    <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
-                        <thead><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">تاريخ الميلاد</th><th class="border p-2">التقييم المستمر /20</th><th class="border p-2">معدل الفروض /20</th><th class="border p-2">الاختبار /20</th><th class="border p-2">المعدل</th><th class="border p-2">التقديرات</th></tr></thead>
-                        <tbody id="gbBody"></tbody></table></div>
+
+                    <div id="gbP2" class="hidden">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button onclick="gbCoefs()" class="square-btn bg-amber-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-scale-balanced"></i> معاملات المواد</button>
+                            <button onclick="gbPrintCouncil()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة قرارات المجلس</button>
+                        </div>
+                        <datalist id="gbDecList"><option value="تهنئة"><option value="تشجيع"><option value="لوحة الشرف"><option value="إنذار في العمل"><option value="إنذار في السلوك"><option value="توبيخ"><option value="يستفيد من الدعم"></datalist>
+                        <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
+                            <thead><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">عدد المواد</th><th class="border p-2">معدل الفصل</th><th class="border p-2">الترتيب</th><th class="border p-2">قرار المجلس</th><th class="border p-2">الملاحظات</th></tr></thead>
+                            <tbody id="gbCouncilBody"></tbody></table></div>
+                    </div>
+
+                    <div id="gbP3" class="hidden">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button onclick="gbPrintFinal()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة القرار النهائي</button>
+                            <span class="text-xs text-slate-600 self-center">القرار مقترح تلقائياً من المعدل السنوي ويمكن تغييره.</span>
+                        </div>
+                        <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
+                            <thead><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">الفصل الأول</th><th class="border p-2">الفصل الثاني</th><th class="border p-2">الفصل الثالث</th><th class="border p-2">المعدل السنوي</th><th class="border p-2">القرار النهائي</th></tr></thead>
+                            <tbody id="gbFinalBody"></tbody></table></div>
+                    </div>
+
+                    <div id="gbP4" class="hidden">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <aside class="bg-white p-4 md:w-72 shrink-0" style="border:2px solid #94a3b8">
+                                <div class="mb-3"><label class="block text-xs font-bold mb-1">السنة الدراسية</label><select id="gbT4Year" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
+                                <div class="mb-3"><label class="block text-xs font-bold mb-1">المستوى</label><select id="gbT4Level" onchange="gbT4Level()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
+                                <div><label class="block text-xs font-bold mb-1">الفوج التربوي</label><select id="gbT4Group" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
+                            </aside>
+                            <div class="flex-1 flex flex-col items-center justify-center gap-3 p-8 bg-slate-50 border border-slate-200">
+                                <i class="fa-solid fa-file-lines text-4xl text-slate-400"></i>
+                                <p class="text-xs text-slate-600">اختر السنة الدراسية والمستوى والفوج ثم اضغط على الزر.</p>
+                                <button onclick="gbDoTranscripts()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-8 py-3 text-sm font-bold"><i class="fa-solid fa-list-check"></i> إنجاز كشوف النقاط</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="flex justify-end mt-4"><button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold">العودة</button></div>
                 </div>
             </div>
@@ -3886,7 +3935,7 @@
                     const data = new Uint8Array(evt.target.result);
                     const workbook = XLSX.read(data, { type: 'array' });
                     const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const json = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+                    const json = window.__readRowsRaw(workbook);
                     if (json.length === 0) {
                         showToast('الملف فارغ أو غير صالح');
                         return;
@@ -4507,7 +4556,7 @@
                     const data = new Uint8Array(evt.target.result);
                     const workbook = XLSX.read(data, { type: 'array' });
                     const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const json = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+                    const json = window.__readRowsRaw(workbook);
                     if (json.length === 0) {
                         showToast('الملف فارغ أو غير صالح');
                         return;
@@ -4558,7 +4607,7 @@
                     const data = new Uint8Array(evt.target.result);
                     const workbook = XLSX.read(data, { type: 'array' });
                     const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const json = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+                    const json = window.__readRowsRaw(workbook);
                     if (json.length === 0) {
                         showToast('الملف فارغ أو غير صالح');
                         return;
@@ -5896,7 +5945,7 @@
             const has = !!entryUndo;
             ['btnEntrySave', 'btnEntryCancel'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !has; });
             const info = document.getElementById('entryPendingInfo');
-            if (info) info.textContent = has ? 'تم الحفظ تلقائياً — اضغط «حفظ» للتثبيت النهائي أو «إلغاء» للتراجع عن آخر العمليات' : '';
+            if (info) info.textContent = has ? 'تم الحفظ النهائي تلقائياً — «إلغاء» يتراجع عن آخر عملية استيراد/حذف' : '';
         }
         function entrySaveFinal() {
             saveToDB();
@@ -6056,7 +6105,6 @@
   const TERMS = ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث'];
   const toast = m => (typeof showToast === 'function' ? showToast(m) : alert(m));
   const gl = (l, g) => (typeof formatGroupLabel === 'function' ? formatGroupLabel(l, g) : l + ' ' + g);
-  window._P = { S, h, toast, gl, TERMS, LV };
 
   /* ---------- 1) وثيقة رسمية موحّدة + باركود تلقائي لكل وثيقة مطبوعة ---------- */
   function barcodeSVG(code) {
@@ -6141,7 +6189,6 @@
     saveBook(wb, 'قائمة_مترشحي_الرابعة_متوسط.xlsx'); toast('تم تصدير قائمة المترشحين');
   };
 
-  window._P.schoolSheet = schoolSheet; window._P.saveBook = saveBook;
   /* ---------- 3) ملفات المستخدمين: عرض/تعديل/تصدير/حذف الأساتذة ---------- */
   const ROLES = ['أستاذ تعليم متوسط', 'أستاذ رئيسي', 'مشرف تربية', 'مقتصد', 'مساعد رئيسي', 'مستشار التربية', 'عون إداري'];
   const isTeacher = u => {
@@ -6256,129 +6303,392 @@
     renderAssignSubjectsTable();
   };
 
-  /* حجز النقاط: البيانات */
-  let gradesData = {}; try { gradesData = JSON.parse(localStorage.getItem('edu_grades_v1') || '{}'); } catch (e) {}
-  window._gradesData = gradesData;
+  /* ===== أدوات عامة: نوافذ ثابتة لا تُغلق إلا بزر «غلق النافذة» ===== */
+  function closeWin(id) { const o = $(id); if (o) o.remove(); }
+  function openWin(id, title, inner, opts) {
+    closeWin(id);
+    const o = document.createElement('div'); o.id = id;
+    o.className = 'fixed inset-0 modal-clean-overlay flex items-center justify-center p-2 sm:p-4 no-print';
+    o.style.zIndex = 9000;
+    o.innerHTML = '<div class="modal-clean-box modal-expanded flex flex-col" style="background:#fff;max-width:' + ((opts && opts.w) || 1100) + 'px;max-height:92vh">' +
+      '<div class="bg-slate-100 p-3 flex justify-between items-center"><h3 class="text-base font-extrabold text-edu-blue">' + title + '</h3>' +
+      '<button data-x class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-4 py-1.5 text-xs font-bold">غلق النافذة</button></div>' +
+      '<div class="p-4 overflow-y-auto" style="flex:1;background:#fff"><div class="bg-white p-4" style="border:2px solid #94a3b8">' + inner + '</div></div></div>';
+    o.querySelector('[data-x]').onclick = () => closeWin(id);
+    document.body.appendChild(o); return o;
+  }
+  window.closeWin = closeWin;
+  if (typeof Swal !== 'undefined' && !Swal.__locked) {
+    const _f = Swal.fire.bind(Swal);
+    Swal.fire = function (o) {
+      if (o && typeof o === 'object' && !o.toast && !o.timer) { o = Object.assign({ allowOutsideClick: false, allowEscapeKey: false }, o); return _f(o); }
+      return _f.apply(null, arguments);
+    };
+    Swal.__locked = true;
+  }
+
+  /* ===== قراءة Excel مع تجاوز أسطر ترويسة المؤسسة تلقائياً ===== */
+  const nk = c => nz(String(c == null ? '' : c)).toLowerCase().replace(/[\s_\-.:\/()]+/g, '');
+  const HDR_TOK = ['تعريف', 'لقب', 'اسم', 'ميلاد', 'ازدياد', 'عنوان', 'هاتف', 'صفه', 'رتبه', 'ماده', 'حساب', 'جنس', 'مستوي', 'فوج', 'surname', 'name', 'id'];
+  function readRows(wb, raw) {
+    const out = [];
+    wb.SheetNames.forEach(sn => {
+      const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: false });
+      let hi = aoa.slice(0, 40).findIndex(r => r.filter(c => { const k = nk(c); return k && HDR_TOK.some(t => k.includes(t)); }).length >= 2);
+      if (hi < 0) hi = 0;
+      const hd = (aoa[hi] || []).map(c => String(c == null ? '' : c).trim().replace(/\s+/g, ' '));
+      aoa.slice(hi + 1).forEach(r => {
+        if (!r.some(c => String(c).trim() !== '')) return;
+        const o = {}; hd.forEach((k, i) => { if (k) o[raw ? k : nk(k)] = r[i] == null ? '' : String(r[i]).trim(); });
+        out.push(o);
+      });
+    });
+    return out;
+  }
+  window.__readRowsRaw = wb => readRows(wb, true);
+  const pick = (row, al) => {
+    const a = al.map(nk);
+    for (const k of a) if (row[k] !== undefined && row[k] !== '') return row[k];
+    for (const k of Object.keys(row)) if (row[k] !== '' && a.some(x => x.length >= 3 && k.includes(x))) return row[k];
+    return '';
+  };
+  const hashId = s => { let x = 0; for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0; return 'USR-' + x.toString(36).toUpperCase(); };
+
+  /* ===== استيراد بيانات الموظفين (مُصلَح + حفظ تلقائي) ===== */
+  window.importStaffData = function (e) {
+    const file = e.target.files[0]; if (!file) return; const rd = new FileReader();
+    rd.onload = ev => {
+      try {
+        const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' }), rows = readRows(wb, false);
+        let add = 0, upd = 0;
+        rows.forEach(r => {
+          let surname = pick(r, ['اللقب', 'لقب', 'surname', 'lastname', 'nom']), name = pick(r, ['الاسم', 'اسم', 'الاسم الشخصي', 'name', 'firstname', 'prenom']);
+          const full = pick(r, ['الاسم واللقب', 'اللقب والاسم', 'الاسم الكامل', 'fullname']);
+          if (!surname && !name && full) { const p = full.split(/\s+/); surname = p[0]; name = p.slice(1).join(' '); }
+          if (!surname && !name) return;
+          const subject = pick(r, ['المادة', 'المادة التخصصية', 'مادة التدريس', 'التخصص', 'subject', 'matiere']);
+          const o = {
+            id: toAsciiDigits(pick(r, ['رقم التعريف', 'رقم التعريف الوظيفي', 'رقم الموظف', 'المعرف', 'id', 'matricule'])),
+            surname, name,
+            birthDate: pick(r, ['تاريخ الميلاد', 'تاريخ الازدياد', 'birthdate', 'dateofbirth']),
+            birthPlace: pick(r, ['مكان الميلاد', 'مكان الازدياد', 'birthplace']),
+            address: pick(r, ['العنوان', 'address', 'adresse']),
+            phone: toAsciiDigits(pick(r, ['رقم الهاتف', 'الهاتف', 'النقال', 'هاتف', 'phone', 'tel'])),
+            role: pick(r, ['الصفة', 'الرتبة', 'الوظيفة', 'المنصب', 'الصفة الرتبة', 'role', 'grade', 'fonction']),
+            subject, ccp: toAsciiDigits(pick(r, ['رقم الحساب البريدي', 'الحساب البريدي', 'رقم الحساب', 'ccp']))
+          };
+          if (!o.role) o.role = subject ? 'أستاذ تعليم متوسط' : 'عون إداري';
+          if (!o.id) o.id = hashId(nz(surname + name + o.birthDate));
+          const ex = usersData.find(u => String(u.id) === String(o.id) || (nz(u.surname + u.name) === nz(surname + name) && (u.birthDate || '') === (o.birthDate || '')));
+          if (ex) { Object.keys(o).forEach(k => { if (o[k] !== '' && k !== 'id') ex[k] = o[k]; }); upd++; } else { usersData.push(o); add++; }
+        });
+        if (!add && !upd) { toast('تعذّر العثور على بيانات موظفين — تأكد من وجود عمودي اللقب والاسم'); return; }
+        saveToDB(); currentPage = 1; filterUsers();
+        toast('تم استيراد الموظفين وحفظهم تلقائياً — جديد: ' + add + ' · محدَّث: ' + upd);
+      } catch (err) { console.error(err); toast('تعذّر قراءة ملف الموظفين'); }
+    };
+    rd.readAsArrayBuffer(file); e.target.value = '';
+  };
+
+  /* ===== نافذة إضافة/تعديل موظف (ثابتة) ===== */
+  let swCur = null;
+  window.openStaffEditor = function (id) {
+    swCur = id ? usersData.find(x => String(x.id) === String(id)) || null : null; const u = swCur;
+    const f = (k, l, v) => '<div><label class="block text-xs font-bold mb-1">' + l + '</label><input id="sw_' + k + '" value="' + h(v || '') + '" class="w-full border border-slate-300 p-2 text-xs"></div>';
+    const roles = ROLES.concat(u && u.role && !ROLES.includes(u.role) ? [u.role] : []).map(r => '<option ' + (u && u.role === r ? 'selected' : '') + '>' + h(r) + '</option>').join('');
+    openWin('swWin', u ? 'تعديل بيانات الموظف' : 'إضافة موظف',
+      '<div id="swMsg" class="text-xs font-bold mb-3 p-2 hidden"></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + f('id', 'رقم التعريف', u && u.id) + f('surname', 'اللقب', u && u.surname) + f('name', 'الاسم', u && u.name) + f('birthDate', 'تاريخ الميلاد', u && u.birthDate) +
+      f('birthPlace', 'مكان الميلاد', u && u.birthPlace) + f('address', 'العنوان', u && u.address) + f('phone', 'رقم الهاتف', u && u.phone) + f('ccp', 'رقم الحساب البريدي', u && u.ccp) +
+      '<div><label class="block text-xs font-bold mb-1">الصفة</label><select id="sw_role" class="w-full border border-slate-300 p-2 text-xs">' + roles + '</select></div>' + f('subject', 'المادة', u && u.subject) + '</div>' +
+      '<div class="flex justify-center mt-5"><button onclick="swSave()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-10 py-2 text-xs font-bold">حفظ</button></div>', { w: 900 });
+  };
+  window.swSave = function () {
+    const g = k => $('sw_' + k).value.trim(), o = {}, msg = $('swMsg');
+    ['id', 'surname', 'name', 'birthDate', 'birthPlace', 'address', 'phone', 'ccp', 'role', 'subject'].forEach(k => o[k] = g(k));
+    const say = (t, ok) => { msg.textContent = t; msg.className = 'text-xs font-bold mb-3 p-2 ' + (ok ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'); };
+    if (!o.surname && !o.name) { say('أدخل اللقب أو الاسم', false); return; }
+    if (!o.id) o.id = 'USR-' + Date.now();
+    if (swCur) { Object.assign(swCur, o); say('تم حفظ التعديلات — النافذة تبقى مفتوحة حتى تضغط «غلق النافذة»', true); }
+    else {
+      if (usersData.some(u => String(u.id) === String(o.id))) { say('رقم التعريف مستعمل من قبل', false); return; }
+      usersData.push(o); say('تمت إضافة الموظف — يمكنك إضافة موظف آخر أو الضغط على «غلق النافذة»', true);
+      ['id', 'surname', 'name', 'birthDate', 'birthPlace', 'address', 'phone', 'ccp', 'subject'].forEach(k => $('sw_' + k).value = '');
+    }
+    saveToDB(); filterUsers();
+  };
+
+  /* ===== حجز النقاط: حفظ تلقائي + تبويبات ===== */
+  const LS = { g: 'edu_grades_v1', c: 'edu_council_v1', f: 'edu_final_v1', k: 'edu_coef_v1' };
+  const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+  let gradesData = ld(LS.g, {}), councilData = ld(LS.c, {}), finalData = ld(LS.f, {}), coefData = ld(LS.k, {});
   const _save = window.saveToDB;
-  window.saveToDB = function () { _save(); try { localStorage.setItem('edu_grades_v1', JSON.stringify(gradesData)); } catch (e) {} };
+  window.saveToDB = function () { _save(); try { localStorage.setItem(LS.g, JSON.stringify(gradesData)); localStorage.setItem(LS.c, JSON.stringify(councilData)); localStorage.setItem(LS.f, JSON.stringify(finalData)); localStorage.setItem(LS.k, JSON.stringify(coefData)); } catch (e) {} };
+  let _gt; const autoSave = () => { clearTimeout(_gt); const b = $('gbAuto'); if (b) b.textContent = '… جارٍ الحفظ'; _gt = setTimeout(() => { window.saveToDB(); const b2 = $('gbAuto'); if (b2) b2.textContent = '✓ تم الحفظ تلقائياً'; }, 350); };
+  const DEF_COEF = { 'اللغة العربية': 5, 'الرياضيات': 4, 'اللغة الفرنسية': 3, 'اللغة الإنجليزية': 2, 'التاريخ والجغرافيا': 2, 'علوم الطبيعة والحياة': 2, 'علوم فيزيائية وتكنولوجيا': 2, 'التربية الاسلامية': 2, 'اللغة الأمازيغية': 2 };
+  const coef = s => +(coefData[s] != null ? coefData[s] : (DEF_COEF[s] || 1));
   const gk = (t, s, id) => t + '|' + s + '|' + id;
+  const num = v => { if (v === '' || v == null) return ''; const x = parseFloat(toAsciiDigits(v).replace(',', '.')); return isNaN(x) ? '' : x; };
   const f2 = v => (v === '' || v == null || isNaN(v)) ? '' : (Math.round(v * 100) / 100).toFixed(2);
   const avg = e => (e && e.c !== '' && e.h !== '' && e.e !== '' && e.c != null && e.h != null && e.e != null) ? (((+e.c + +e.h) / 2) + 2 * +e.e) / 3 : '';
-  const MENT = ['', 'ممتاز', 'جيد جداً', 'جيد', 'حسن', 'مقبول', 'ضعيف', 'ضعيف جداً'];
-  const ment = m => m === '' ? '' : m >= 18 ? 'ممتاز' : m >= 16 ? 'جيد جداً' : m >= 14 ? 'جيد' : m >= 12 ? 'حسن' : m >= 10 ? 'مقبول' : m >= 8 ? 'ضعيف' : 'ضعيف جداً';
-  const gbList = () => {
-    const l = $('gbLevel').value, g = $('gbGroup').value;
-    return studentsData.filter(s => normalizeLevel(s.level) === l && String(s.group) === String(g)).sort((a, b) => (a.surname || '').localeCompare(b.surname || '', 'ar'));
+  const gbListFor = (l, g) => studentsData.filter(s => normalizeLevel(s.level) === l && String(s.group) === String(g)).sort((a, b) => (a.surname || '').localeCompare(b.surname || '', 'ar'));
+  const gbList = () => gbListFor($('gbLevel').value, $('gbGroup').value);
+  const mean = a => { a = a.filter(x => x !== ''); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : ''; };
+  const termAvg = (t, id) => { let sw = 0, sc = 0; CURRICULUM_SUBJECTS.forEach(s => { const m = avg(gradesData[gk(t, s, id)]); if (m !== '') { const c = coef(s); sw += c; sc += c * m; } }); return sw ? sc / sw : ''; };
+  const annAvg = id => mean(TERMS.map(t => termAvg(t, id)));
+  const rankMap = (L, fn) => { const a = L.map(s => ({ id: s.id, v: fn(s.id) })).filter(x => x.v !== '').sort((x, y) => y.v - x.v), m = {}; a.forEach((x, i) => { m[x.id] = i > 0 && a[i - 1].v === x.v ? m[a[i - 1].id] : i + 1; }); return m; };
+  const FD = ['ينتقل إلى السنة الموالية', 'يعيد السنة', 'ينتقل بقرار المجلس', 'يوجَّه'];
+  const finalDec = (id, an) => finalData[id] || (an === '' ? '' : an >= 10 ? FD[0] : FD[1]);
+
+  let gbT = 1;
+  window.gbTab = function (n) {
+    gbT = n;
+    [1, 2, 3, 4].forEach(i => { $('gbP' + i).classList.toggle('hidden', i !== n); $('gbT' + i).classList.toggle('active-tab', i === n); });
+    $('gbFilters').classList.toggle('hidden', n === 4); $('gbWrapTerm').classList.toggle('hidden', n === 3); $('gbWrapSubject').classList.toggle('hidden', n !== 1);
+    gbRefresh();
   };
+  window.gbRefresh = function () { if (gbT === 1) gbRender(); else if (gbT === 2) gbRenderCouncil(); else if (gbT === 3) gbRenderFinal(); else gbT4Init(); };
   window.gbInit = function () {
     if (!$('gbTerm').options.length) $('gbTerm').innerHTML = TERMS.map(t => '<option>' + t + '</option>').join('');
     if (!$('gbLevel').options.length) $('gbLevel').innerHTML = LV.map(l => '<option>' + l + '</option>').join('');
     if (!$('gbSubject').options.length) $('gbSubject').innerHTML = CURRICULUM_SUBJECTS.map(s => '<option>' + s + '</option>').join('');
     gbLevelChange(true);
   };
-  window.gbLevelChange = function (keep) {
-    const n = getGroupCount($('gbLevel').value), cur = $('gbGroup').value;
-    $('gbGroup').innerHTML = Array.from({ length: n }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join('');
-    if (keep === true && cur && +cur <= n) $('gbGroup').value = cur;
-    gbRender();
-  };
+  const fillGroups = (selId, lv, keep) => { const n = getGroupCount(lv), el = $(selId), cur = el.value; el.innerHTML = Array.from({ length: n }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join(''); if (keep && cur && +cur <= n) el.value = cur; };
+  window.gbLevelChange = function (keep) { fillGroups('gbGroup', $('gbLevel').value, keep === true); gbRefresh(); };
+
   window.gbRender = function () {
     const t = $('gbTerm').value, s = $('gbSubject').value, L = gbList(), tb = $('gbBody');
     if (!L.length) { tb.innerHTML = '<tr><td colspan="10" class="p-6 text-center text-slate-500">لا يوجد تلاميذ في هذا الفوج.</td></tr>'; return; }
-    const inp = (id, f, v) => '<input type="number" min="0" max="20" step="0.25" value="' + h(v) + '" data-id="' + h(id) + '" data-f="' + f + '" oninput="gbInput(this)" class="w-20 border border-slate-300 p-1 text-center text-xs">';
+    const inp = (id, f, v) => '<input type="text" inputmode="decimal" value="' + h(f2(v)) + '" data-id="' + h(id) + '" data-f="' + f + '" oninput="gbInput(this)" onblur="gbFmt(this)" onkeydown="gbKey(event,this)" class="w-20 border border-slate-300 p-1 text-center text-xs">';
     tb.innerHTML = L.map((st, i) => {
-      const e = gradesData[gk(t, s, st.id)] || {}, m = avg(e), tm = e.t || ment(m);
-      return '<tr class="border-b" data-row="' + h(st.id) + '"><td class="border p-2 text-center">' + (i + 1) + '</td><td class="border p-2 font-mono bg-slate-50">' + h(st.id) + '</td><td class="border p-2 bg-slate-50">' + h(st.surname) + '</td><td class="border p-2 bg-slate-50">' + h(st.name) + '</td><td class="border p-2 font-mono bg-slate-50">' + h(st.birthDate) + '</td>' +
-        '<td class="border p-1 text-center">' + inp(st.id, 'c', e.c == null ? '' : e.c) + '</td><td class="border p-1 text-center">' + inp(st.id, 'h', e.h == null ? '' : e.h) + '</td><td class="border p-1 text-center">' + inp(st.id, 'e', e.e == null ? '' : e.e) + '</td>' +
+      const e = gradesData[gk(t, s, st.id)] || {}, m = avg(e);
+      return '<tr class="border-b"><td class="border p-2 text-center">' + (i + 1) + '</td><td class="border p-2 font-mono bg-slate-50">' + h(st.id) + '</td><td class="border p-2 bg-slate-50">' + h(st.surname) + '</td><td class="border p-2 bg-slate-50">' + h(st.name) + '</td><td class="border p-2 font-mono bg-slate-50">' + h(st.birthDate) + '</td>' +
+        '<td class="border p-1 text-center">' + inp(st.id, 'c', e.c) + '</td><td class="border p-1 text-center">' + inp(st.id, 'h', e.h) + '</td><td class="border p-1 text-center">' + inp(st.id, 'e', e.e) + '</td>' +
         '<td class="border p-2 text-center font-bold ' + (m !== '' && m < 10 ? 'text-red-600' : 'text-emerald-700') + '" data-m>' + f2(m) + '</td>' +
-        '<td class="border p-1 text-center"><select data-id="' + h(st.id) + '" onchange="gbMent(this)" class="border border-slate-300 p-1 text-xs">' + MENT.map(x => '<option ' + (x === tm ? 'selected' : '') + '>' + x + '</option>').join('') + '</select></td></tr>';
+        '<td class="border p-1 text-center"><input type="text" data-id="' + h(st.id) + '" data-f="t" value="' + h(e.t || '') + '" oninput="gbMent(this)" onkeydown="gbKey(event,this)" placeholder="يُكتب يدوياً" class="w-40 border border-slate-300 p-1 text-center text-xs"></td></tr>';
     }).join('');
   };
-  let _gt; const gbPersist = () => { clearTimeout(_gt); _gt = setTimeout(() => { try { localStorage.setItem('edu_grades_v1', JSON.stringify(gradesData)); } catch (e) {} }, 700); };
+  window.gbKey = function (e, el) {
+    if (e.key !== 'Enter' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault();
+    const tr = el.closest('tr'), nx = e.key === 'ArrowUp' ? tr.previousElementSibling : tr.nextElementSibling;
+    if (nx) { const t = nx.querySelector('[data-f="' + el.dataset.f + '"]'); if (t) { t.focus(); t.select && t.select(); } }
+  };
+  const entry = el => { const k = gk($('gbTerm').value, $('gbSubject').value, el.dataset.id); return gradesData[k] = gradesData[k] || { c: '', h: '', e: '' }; };
   window.gbInput = function (el) {
-    let v = el.value === '' ? '' : Math.max(0, Math.min(20, parseFloat(el.value))); if (v !== '' && isNaN(v)) v = '';
-    if (v !== '' && String(v) !== el.value) el.value = v;
-    const k = gk($('gbTerm').value, $('gbSubject').value, el.dataset.id), e = gradesData[k] = gradesData[k] || { c: '', h: '', e: '' };
-    e[el.dataset.f] = v; const m = avg(e), row = el.closest('tr');
-    row.querySelector('[data-m]').textContent = f2(m);
-    if (!e.tm) { e.t = ment(m); row.querySelector('select').value = e.t; }
-    gbPersist();
+    let raw = toAsciiDigits(el.value).replace(',', '.').replace(/[^0-9.]/g, ''); const p = raw.split('.'); if (p.length > 2) raw = p[0] + '.' + p.slice(1).join('');
+    let v = (raw === '' || raw === '.') ? '' : parseFloat(raw); if (v !== '' && v > 20) { v = 20; raw = '20'; }
+    if (el.value !== raw) el.value = raw;
+    const e = entry(el); e[el.dataset.f] = v; const m = avg(e), c = el.closest('tr').querySelector('[data-m]');
+    c.textContent = f2(m); c.className = 'border p-2 text-center font-bold ' + (m !== '' && m < 10 ? 'text-red-600' : 'text-emerald-700');
+    autoSave();
   };
-  window.gbMent = function (el) {
-    const k = gk($('gbTerm').value, $('gbSubject').value, el.dataset.id), e = gradesData[k] = gradesData[k] || { c: '', h: '', e: '' };
-    e.t = el.value; e.tm = true; gbPersist();
-  };
-  window.gbSave = function () { saveToDB(); toast('تم حفظ النقاط'); };
+  window.gbFmt = function (el) { el.value = f2(num(el.value)); };
+  window.gbMent = function (el) { entry(el).t = el.value; autoSave(); };
+
+  /* استيراد النقاط (مُصلَح): يقرأ الترويسة، يطابق التلاميذ، ويعرض الفوج المستورد فوراً */
+  const setSel = (el, v) => { if (![...el.options].some(o => o.value === v)) el.add(new Option(v, v)); el.value = v; };
   window.gbImport = function (ev) {
     const file = ev.target.files[0]; if (!file) return; const rd = new FileReader();
     rd.onload = e => {
       try {
-        const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' }); let upd = 0;
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        const sid = x => toAsciiDigits(x).trim(), byId = new Map(studentsData.map(s => [sid(s.id), s])), byName = new Map(studentsData.map(s => [nz(s.surname + s.name), s]));
+        let upd = 0, rowsSeen = 0, shown = null;
         wb.SheetNames.forEach(sn => {
-          const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' });
-          const hi = rows.findIndex(r => r.some(c => String(c).trim() === 'رقم التعريف')); if (hi < 0) return;
-          const meta = rows.slice(0, hi).map(r => r.join(' ')).join(' ');
-          const mt = meta.match(/الفصل:\s*([^|]+?)\s*\|/), ms = meta.match(/المادة:\s*([^|]+?)\s*\|/);
-          const term = mt ? mt[1].trim() : $('gbTerm').value, subj = ms ? ms[1].trim() : $('gbSubject').value, hd = rows[hi].map(c => String(c));
-          const ix = p => hd.findIndex(c => c.includes(p)), ci = ix('رقم التعريف'), cc = ix('التقييم المستمر'), ch = ix('الفروض'), ce = ix('الاختبار'), cm = ix('التقدير');
-          rows.slice(hi + 1).forEach(r => {
-            const id = String(r[ci] || '').trim(); if (!id || !studentsData.some(s => String(s.id) === id)) return;
-            const n = i => { if (i < 0 || r[i] === '' || r[i] == null) return ''; const x = parseFloat(String(r[i]).replace(',', '.')); return isNaN(x) ? '' : Math.max(0, Math.min(20, x)); };
-            const k = gk(term, subj, id), en = gradesData[k] = gradesData[k] || { c: '', h: '', e: '' };
-            en.c = n(cc); en.h = n(ch); en.e = n(ce);
-            const tm = cm >= 0 ? String(r[cm] || '').trim() : ''; if (tm && MENT.includes(tm)) { en.t = tm; en.tm = true; } else { en.t = ment(avg(en)); en.tm = false; }
-            upd++;
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: false });
+          const hi = rows.findIndex(r => { const j = r.map(nk); return j.some(c => c.includes('تعريف')) || (j.some(c => c === 'اللقب') && j.some(c => c === 'الاسم')); }); if (hi < 0) return;
+          const meta = rows.slice(0, hi).map(r => r.filter(c => String(c).trim()).join(' ')).join(' | '), mn = nz(meta);
+          const mt = meta.match(/الفصل\s*:\s*([^|]+?)\s*(?:\||$)/), ms = meta.match(/المادة\s*:\s*([^|]+?)\s*(?:\||$)/);
+          let term = TERMS.find(t => mt && nz(mt[1]).includes(nz(t))) || TERMS.find(t => mn.includes(nz(t))) || $('gbTerm').value;
+          let subj = CURRICULUM_SUBJECTS.find(s => ms && nz(ms[1]).trim() === nz(s)) || CURRICULUM_SUBJECTS.find(s => ms && nz(ms[1]).includes(nz(s))) || CURRICULUM_SUBJECTS.find(s => mn.includes(nz(s))) || (ms ? ms[1].trim() : $('gbSubject').value);
+          const hd = rows[hi].map(nk), ix = (...p) => hd.findIndex(c => c && p.some(x => c.includes(x)));
+          const ci = ix('تعريف'), cs = ix('لقب'), cn = hd.findIndex(c => c === 'الاسم' || (c.includes('اسم') && !c.includes('لقب'))), cc = ix('مستمر'), ch = ix('فروض', 'الفرض'), ce = ix('اختبار'), cm = ix('تقدير');
+          if (cc < 0 && ch < 0 && ce < 0) return;
+          const n = i => (i < 0 ? '' : (v => v === '' ? '' : Math.max(0, Math.min(20, v)))(num(rows[cur][i])));
+          let cur = 0;
+          rows.slice(hi + 1).forEach((r, ri) => {
+            cur = hi + 1 + ri; if (!r.some(c => String(c).trim())) return; rowsSeen++;
+            const st = (ci >= 0 && byId.get(sid(r[ci]))) || (cs >= 0 && cn >= 0 && byName.get(nz(r[cs] + r[cn]))); if (!st) return;
+            const k = gk(term, subj, st.id), en = gradesData[k] = gradesData[k] || { c: '', h: '', e: '' };
+            if (cc >= 0) en.c = n(cc); if (ch >= 0) en.h = n(ch); if (ce >= 0) en.e = n(ce);
+            if (cm >= 0) en.t = String(r[cm] || '').trim();
+            upd++; if (!shown) shown = { term, subj, st };
           });
         });
-        saveToDB(); gbRender(); toast(upd ? 'تم استيراد نقاط ' + upd + ' تلميذ' : 'لم يتم العثور على تلاميذ مطابقين (تحقق من رقم التعريف)');
+        saveToDB();
+        if (shown) {
+          setSel($('gbTerm'), shown.term); setSel($('gbSubject'), shown.subj); setSel($('gbLevel'), normalizeLevel(shown.st.level));
+          fillGroups('gbGroup', $('gbLevel').value, false); $('gbGroup').value = String(shown.st.group); if (gbT !== 1) gbTab(1);
+          gbRender(); const b = $('gbAuto'); if (b) b.textContent = '✓ تم الحفظ تلقائياً';
+          toast('تم استيراد نقاط ' + upd + ' تلميذ وحُفظت تلقائياً — ' + shown.term + ' / ' + shown.subj);
+        } else toast(rowsSeen ? 'لم تُطابق أي أسطر مع قائمة التلاميذ — تحقق من «رقم التعريف»' : 'لم يتم العثور على جدول النقاط في الملف');
       } catch (err) { console.error(err); toast('تعذّر قراءة الملف'); }
     };
     rd.readAsArrayBuffer(file); ev.target.value = '';
   };
-  function gbSheetRows(t, s, L) {
-    return L.map((st, i) => { const e = gradesData[gk(t, s, st.id)] || {}, m = avg(e); return [st.id, st.surname, st.name, st.birthDate || '', e.c == null ? '' : e.c, e.h == null ? '' : e.h, e.e == null ? '' : e.e, f2(m), e.t || ment(m)]; });
-  }
+
+  /* تصدير / طباعة (النقاط بصيغة 18.00 و 18.50) */
+  function gbSheetRows(t, s, L) { return L.map(st => { const e = gradesData[gk(t, s, st.id)] || {}, m = avg(e), v = x => x == null || x === '' ? '' : +x; return [st.id, st.surname, st.name, st.birthDate || '', v(e.c), v(e.h), v(e.e), m === '' ? '' : Math.round(m * 100) / 100, e.t || '']; }); }
   const GB_HEAD = ['رقم التعريف', 'اللقب', 'الاسم', 'تاريخ الميلاد', 'التقييم المستمر /20', 'معدل الفروض /20', 'الاختبار /20', 'المعدل', 'التقديرات'];
-  const GB_W = [16, 16, 16, 14, 14, 14, 12, 10, 14];
+  const GB_W = [16, 16, 16, 14, 14, 14, 12, 10, 18];
+  function gbSheet(titleLines, rows) {
+    const ws = schoolSheet(titleLines, GB_HEAD, rows, GB_W), start = 3 + titleLines.length + 1;
+    rows.forEach((_, i) => [4, 5, 6, 7].forEach(c => { const a = ws[XLSX.utils.encode_cell({ r: start + 1 + i, c })]; if (a && typeof a.v === 'number') a.z = '0.00'; }));
+    return ws;
+  }
   window.gbExport = function () {
     const t = $('gbTerm').value, s = $('gbSubject').value, L = gbList(); if (!L.length) { toast('لا توجد بيانات'); return; }
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, schoolSheet(['حجز نقاط التلاميذ', 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value) + ' | الفصل: ' + t + ' | المادة: ' + s + ' | السنة الدراسية: ' + S.year], GB_HEAD, gbSheetRows(t, s, L), GB_W), 'النقاط');
+    XLSX.utils.book_append_sheet(wb, gbSheet(['حجز نقاط التلاميذ', 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value) + ' | الفصل: ' + t + ' | المادة: ' + s + ' | السنة الدراسية: ' + S.year], gbSheetRows(t, s, L)), 'النقاط');
     saveBook(wb, 'نقاط_' + $('gbLevel').value + '_' + $('gbGroup').value + '_' + s + '.xlsx');
   };
+  const fd = v => v === '' || v == null ? '' : f2(v);
   window.gbPrint = function () {
     const t = $('gbTerm').value, s = $('gbSubject').value, L = gbList(); if (!L.length) { toast('لا توجد بيانات للطباعة'); return; }
     const body = '<table><thead><tr><th>ر</th>' + GB_HEAD.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
-      gbSheetRows(t, s, L).map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map(c => '<td>' + h(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
+      gbSheetRows(t, s, L).map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map((c, j) => '<td>' + h(j >= 4 && j <= 7 ? fd(c) : c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
       '<div class="sg"><span>الأستاذ(ة): ......................</span><span>مدير المؤسسة</span></div>';
     printOfficialDoc('وثيقة المراقبة — حجز نقاط التلاميذ', body, 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value) + ' — ' + t + ' — المادة: ' + s);
   };
 
-  /* قوائم الحجز Excel لكل أستاذ (كل الأفواج المسندة إليه) */
-  window.downloadBookingLists = function () {
-    const names = [...new Set(assignmentsData.filter(a => a.teacher).map(a => a.teacher))];
-    if (!names.length) { toast('لا توجد إسنادات — أسند المواد للأساتذة أولاً'); return; }
-    Swal.fire({
-      title: 'تحميل قوائم الحجز (Excel)', showCancelButton: true, confirmButtonText: 'تحميل', cancelButtonText: 'إلغاء', confirmButtonColor: '#059669',
-      html: '<div style="direction:rtl;text-align:right"><label class="block text-xs font-bold mb-1">الأستاذ</label><select id="bkT" class="w-full border p-2 text-xs mb-3"><option value="*">جميع الأساتذة (ملف لكل أستاذ)</option>' +
-        names.map(n => '<option>' + h(n) + '</option>').join('') + '</select><label class="block text-xs font-bold mb-1">الفصل</label><select id="bkTerm" class="w-full border p-2 text-xs">' + TERMS.map(t => '<option>' + t + '</option>').join('') + '</select></div>',
-      preConfirm: () => ({ t: $('bkT').value, term: $('bkTerm').value })
-    }).then(r => {
-      if (!r.isConfirmed) return;
-      const list = r.value.t === '*' ? names : [r.value.t];
-      list.forEach((n, i) => setTimeout(() => teacherBook(n, r.value.term), i * 600));
-      toast('جاري تحميل ' + list.length + ' ملف');
-    });
+  /* تبويب: قرارات مجالس الأقسام */
+  window.gbRenderCouncil = function () {
+    const t = $('gbTerm').value, L = gbList(), tb = $('gbCouncilBody');
+    if (!L.length) { tb.innerHTML = '<tr><td colspan="8" class="p-6 text-center text-slate-500">لا يوجد تلاميذ في هذا الفوج.</td></tr>'; return; }
+    const rk = rankMap(L, id => termAvg(t, id));
+    tb.innerHTML = L.map((st, i) => {
+      const m = termAvg(t, st.id), c = councilData[t + '|' + st.id] || {}, n = CURRICULUM_SUBJECTS.filter(s => avg(gradesData[gk(t, s, st.id)]) !== '').length;
+      return '<tr class="border-b"><td class="border p-2 text-center">' + (i + 1) + '</td><td class="border p-2 font-mono bg-slate-50">' + h(st.id) + '</td><td class="border p-2 bg-slate-50">' + h(st.surname) + '</td><td class="border p-2 bg-slate-50">' + h(st.name) + '</td>' +
+        '<td class="border p-2 text-center">' + n + '</td><td class="border p-2 text-center font-bold ' + (m !== '' && m < 10 ? 'text-red-600' : 'text-emerald-700') + '">' + f2(m) + '</td><td class="border p-2 text-center">' + (rk[st.id] || '—') + '</td>' +
+        '<td class="border p-1"><input list="gbDecList" value="' + h(c.d || '') + '" data-id="' + h(st.id) + '" data-f="d" oninput="gbCouncil(this)" class="w-full border border-slate-300 p-1 text-xs"></td>' +
+        '<td class="border p-1"><input value="' + h(c.o || '') + '" data-id="' + h(st.id) + '" data-f="o" oninput="gbCouncil(this)" class="w-full border border-slate-300 p-1 text-xs"></td></tr>';
+    }).join('');
   };
+  window.gbCouncil = function (el) { const k = $('gbTerm').value + '|' + el.dataset.id, c = councilData[k] = councilData[k] || {}; c[el.dataset.f] = el.value; autoSave(); };
+  window.gbPrintCouncil = function () {
+    const t = $('gbTerm').value, L = gbList(); if (!L.length) { toast('لا توجد بيانات'); return; } const rk = rankMap(L, id => termAvg(t, id));
+    printOfficialDoc('قرارات مجلس القسم', '<table><thead><tr><th>ر</th><th>رقم التعريف</th><th>اللقب</th><th>الاسم</th><th>معدل الفصل</th><th>الترتيب</th><th>القرار</th><th>الملاحظات</th></tr></thead><tbody>' +
+      L.map((st, i) => { const c = councilData[t + '|' + st.id] || {}; return '<tr><td>' + (i + 1) + '</td><td>' + h(st.id) + '</td><td>' + h(st.surname) + '</td><td>' + h(st.name) + '</td><td>' + fd(termAvg(t, st.id)) + '</td><td>' + (rk[st.id] || '') + '</td><td>' + h(c.d || '') + '</td><td>' + h(c.o || '') + '</td></tr>'; }).join('') +
+      '</tbody></table><div class="sg"><span>رئيس المجلس</span><span>مدير المؤسسة</span></div>', 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value) + ' — ' + t);
+  };
+  window.gbCoefs = function () {
+    openWin('gbCoefWin', 'معاملات المواد (تُستعمل في حساب معدل الفصل)', '<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">' +
+      CURRICULUM_SUBJECTS.map(s => '<label class="text-xs font-bold flex items-center justify-between gap-2 border border-slate-300 p-2">' + h(s) + '<input type="number" min="0" step="0.5" value="' + coef(s) + '" data-s="' + h(s) + '" onchange="gbSetCoef(this)" class="w-16 border border-slate-300 p-1 text-center"></label>').join('') + '</div>', { w: 800 });
+  };
+  window.gbSetCoef = function (el) { coefData[el.dataset.s] = Math.max(0, +el.value || 0); autoSave(); gbRefresh(); };
+
+  /* تبويب: القرار النهائي */
+  window.gbRenderFinal = function () {
+    const L = gbList(), tb = $('gbFinalBody');
+    if (!L.length) { tb.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-500">لا يوجد تلاميذ في هذا الفوج.</td></tr>'; return; }
+    tb.innerHTML = L.map((st, i) => {
+      const ta = TERMS.map(t => termAvg(t, st.id)), an = mean(ta), d = finalDec(st.id, an);
+      const opts = FD.concat(d && !FD.includes(d) ? [d] : []).map(o => '<option ' + (o === d ? 'selected' : '') + '>' + h(o) + '</option>').join('');
+      return '<tr class="border-b"><td class="border p-2 text-center">' + (i + 1) + '</td><td class="border p-2 font-mono bg-slate-50">' + h(st.id) + '</td><td class="border p-2 bg-slate-50">' + h(st.surname) + '</td><td class="border p-2 bg-slate-50">' + h(st.name) + '</td>' +
+        ta.map(x => '<td class="border p-2 text-center">' + (x === '' ? '—' : f2(x)) + '</td>').join('') +
+        '<td class="border p-2 text-center font-bold ' + (an !== '' && an < 10 ? 'text-red-600' : 'text-emerald-700') + '">' + (an === '' ? '—' : f2(an)) + '</td>' +
+        '<td class="border p-1"><select data-id="' + h(st.id) + '" onchange="gbFinal(this)" class="w-full border border-slate-300 p-1 text-xs"><option value=""></option>' + opts + '</select></td></tr>';
+    }).join('');
+  };
+  window.gbFinal = function (el) { finalData[el.dataset.id] = el.value; autoSave(); };
+  window.gbPrintFinal = function () {
+    const L = gbList(); if (!L.length) { toast('لا توجد بيانات'); return; }
+    printOfficialDoc('القرار النهائي لمجلس القسم', '<table><thead><tr><th>ر</th><th>رقم التعريف</th><th>اللقب</th><th>الاسم</th>' + TERMS.map(t => '<th>' + t + '</th>').join('') + '<th>المعدل السنوي</th><th>القرار النهائي</th></tr></thead><tbody>' +
+      L.map((st, i) => { const ta = TERMS.map(t => termAvg(t, st.id)), an = mean(ta); return '<tr><td>' + (i + 1) + '</td><td>' + h(st.id) + '</td><td>' + h(st.surname) + '</td><td>' + h(st.name) + '</td>' + ta.map(x => '<td>' + fd(x) + '</td>').join('') + '<td><b>' + fd(an) + '</b></td><td>' + h(finalDec(st.id, an)) + '</td></tr>'; }).join('') +
+      '</tbody></table><div class="sg"><span>رئيس المجلس</span><span>مدير المؤسسة</span></div>', 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value));
+  };
+
+  /* تبويب: طباعة كشف النقاط الفردي */
+  window.gbT4Init = function () {
+    const y = $('gbT4Year'); if (!y.options.length) { const a = +S.year.slice(0, 4); y.innerHTML = [a - 1, a, a + 1].map(x => '<option' + (x === a ? ' selected' : '') + '>' + x + '-' + (x + 1) + '</option>').join(''); }
+    const l = $('gbT4Level'); if (!l.options.length) { l.innerHTML = LV.map(x => '<option>' + x + '</option>').join(''); fillGroups('gbT4Group', l.value, false); }
+  };
+  window.gbT4Level = () => fillGroups('gbT4Group', $('gbT4Level').value, false);
+  const TRCSS = '.tr-pg{font-family:Cairo,sans-serif;direction:rtl;color:#000;font-size:12px;padding:10px}.tr-pg .c{text-align:center;font-weight:700;margin:2px 0}.tr-pg table{width:100%;border-collapse:collapse;margin-top:8px}.tr-pg th,.tr-pg td{border:1px solid #000;padding:4px 6px;text-align:center}.tr-pg th{background:#e5e7eb}.tr-pg .sg{display:flex;justify-content:space-between;margin-top:20px;font-weight:700}.pb{page-break-after:always}.pb:last-child{page-break-after:auto}';
+  function trCtx(L, year) {
+    const subs = CURRICULUM_SUBJECTS.filter(s => L.some(st => TERMS.some(t => avg(gradesData[gk(t, s, st.id)]) !== '')));
+    return { year, subs: subs.length ? subs : CURRICULUM_SUBJECTS, rk: TERMS.map(t => rankMap(L, id => termAvg(t, id))).concat([rankMap(L, annAvg)]) };
+  }
+  function transcript(st, ctx, level, group, bar) {
+    const cell = v => v === '' ? '—' : f2(v);
+    let rows = ctx.subs.map(s => { const ms = TERMS.map(t => avg(gradesData[gk(t, s, st.id)])); return '<tr><td style="text-align:right">' + h(s) + '</td><td>' + coef(s) + '</td>' + ms.map(m => '<td>' + cell(m) + '</td>').join('') + '<td><b>' + cell(mean(ms)) + '</b></td></tr>'; }).join('');
+    const ta = TERMS.map(t => termAvg(t, st.id)), an = mean(ta);
+    rows += '<tr style="background:#f1f5f9;font-weight:700"><td colspan="2">معدل الفصل</td>' + ta.map(x => '<td>' + cell(x) + '</td>').join('') + '<td>' + cell(an) + '</td></tr>' +
+      '<tr><td colspan="2">الترتيب في الفوج</td>' + ctx.rk.map(m => '<td>' + (m[st.id] || '—') + '</td>').join('') + '</tr>' +
+      '<tr><td colspan="2">قرار مجلس القسم</td>' + TERMS.map(t => '<td>' + h((councilData[t + '|' + st.id] || {}).d || '—') + '</td>').join('') + '<td>' + h(finalDec(st.id, an) || '—') + '</td></tr>';
+    return '<p class="c">' + S.rep + '</p><p class="c">' + S.min + '</p><div style="display:flex;justify-content:space-between;font-weight:700"><span>' + S.dir + '</span><span>' + S.name + '</span><span>السنة الدراسية: ' + ctx.year + '</span></div>' +
+      '<h2 class="c" style="font-size:16px;margin:10px 0;border-bottom:2px solid #000;display:inline-block;padding:0 14px;position:relative;right:50%;transform:translateX(50%)">كشف النقاط الفردي</h2>' +
+      '<table><tr><td>رقم التعريف: <b>' + h(st.id) + '</b></td><td>اللقب والاسم: <b>' + h(st.surname + ' ' + st.name) + '</b></td><td>تاريخ الميلاد: <b>' + h(st.birthDate || '') + '</b></td><td>القسم: <b>' + gl(level, group) + '</b></td></tr></table>' +
+      '<table><thead><tr><th>المادة</th><th>المعامل</th>' + TERMS.map(t => '<th>' + t + '</th>').join('') + '<th>المعدل السنوي للمادة</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="sg"><span>ولي التلميذ</span><span>مدير المؤسسة</span></div>' + (bar ? docBarBlock() : '');
+  }
+  const t4 = () => { const level = $('gbT4Level').value, group = $('gbT4Group').value, L = gbListFor(level, group); return { level, group, L, ctx: trCtx(L, $('gbT4Year').value) }; };
+  window.gbDoTranscripts = function () {
+    const { level, group, L, ctx } = t4(); if (!L.length) { toast('لا يوجد تلاميذ في هذا الفوج'); return; }
+    openWin('gbTrWin', 'كشوف النقاط الفردية — ' + gl(level, group) + ' — ' + ctx.year,
+      '<style>' + TRCSS + '</style><div class="flex flex-wrap items-center gap-3 mb-3"><button onclick="gbPrintTranscripts()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-file-pdf"></i> طباعة كشوف النقاط PDF</button><span class="text-xs font-bold text-slate-600">' + L.length + ' كشف — في نافذة الطباعة اختر «حفظ بصيغة PDF»</span></div>' +
+      L.map(st => '<div class="tr-pg" style="border:1px solid #94a3b8;margin-bottom:14px;background:#fff">' + transcript(st, ctx, level, group, false) + '</div>').join(''), { w: 1100 });
+  };
+  window.gbPrintTranscripts = function () {
+    const { level, group, L, ctx } = t4(); if (!L.length) return;
+    const w = window.open('', '_blank'); if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
+    w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>كشوف النقاط — ' + h(gl(level, group)) + '</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:10mm}body{margin:0}' + TRCSS + '</style></head><body>' +
+      L.map(st => '<div class="tr-pg pb">' + transcript(st, ctx, level, group, true) + '</div>').join('') + '</body></html>');
+    w.document.close(); setTimeout(() => w.print(), 700);
+  };
+
+  /* قوائم الحجز Excel لكل أستاذ — نافذة داخل نافذة، ثابتة */
+  let bkNames = [];
+  window.downloadBookingLists = function () {
+    bkNames = [...new Set(assignmentsData.filter(a => a.teacher).map(a => a.teacher))];
+    if (!bkNames.length) { toast('لا توجد إسنادات — أسند المواد للأساتذة أولاً'); return; }
+    openWin('bkWin', 'تحميل قوائم الحجز (Excel)',
+      '<div class="flex flex-wrap items-end gap-3 mb-4"><div><label class="block text-xs font-bold mb-1">الفصل</label><select id="bkTerm" class="border border-slate-300 p-2 text-xs">' + TERMS.map(t => '<option>' + t + '</option>').join('') + '</select></div>' +
+      '<button onclick="bkAll()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-download"></i> تحميل جميع الملفات (' + bkNames.length + ')</button></div>' +
+      '<table class="w-full text-xs text-right border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2">الأستاذ</th><th class="border p-2">الأفواج والمواد المسندة</th><th class="border p-2">تحميل</th></tr></thead><tbody>' +
+      bkNames.map((n, i) => { const A = assignmentsData.filter(a => a.teacher === n); return '<tr><td class="border p-2 font-bold">' + h(n) + '</td><td class="border p-2">' + A.map(a => h(gl(a.level, a.group) + ' — ' + a.subject)).join('<br>') + '</td><td class="border p-2 text-center"><button onclick="bkOne(' + i + ')" class="square-btn bg-indigo-600 text-white px-3 py-1 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تحميل</button></td></tr>'; }).join('') + '</tbody></table>', { w: 1000 });
+  };
+  window.bkOne = i => teacherBook(bkNames[i], $('bkTerm').value);
+  window.bkAll = () => { bkNames.forEach((n, i) => setTimeout(() => teacherBook(n, $('bkTerm') ? $('bkTerm').value : TERMS[0]), i * 700)); toast('جاري تحميل ' + bkNames.length + ' ملف'); };
   function teacherBook(name, term) {
     const wb = XLSX.utils.book_new(), used = new Set();
     assignmentsData.filter(a => a.teacher === name).forEach(a => {
-      const L = studentsData.filter(s => normalizeLevel(s.level) === a.level && String(s.group) === String(a.group)).sort((x, y) => (x.surname || '').localeCompare(y.surname || '', 'ar'));
-      let sn = (a.level + ' ' + a.group + ' - ' + a.subject).replace(/[:\\/?*\[\]]/g, '').slice(0, 31), k = 2; while (used.has(sn)) sn = sn.slice(0, 28) + ' ' + k++; used.add(sn);
-      XLSX.utils.book_append_sheet(wb, schoolSheet(['حجز نقاط التلاميذ — الأستاذ(ة): ' + name, 'الفوج التربوي: ' + gl(a.level, a.group) + ' | الفصل: ' + term + ' | المادة: ' + a.subject + ' | السنة الدراسية: ' + (a.year || S.year)], GB_HEAD, gbSheetRows(term, a.subject, L), GB_W), sn);
+      const L = gbListFor(a.level, a.group);
+      let sn = (a.level + ' ' + a.group + ' - ' + a.subject).replace(/[:\\\/?*\[\]]/g, '').slice(0, 31), k = 2; while (used.has(sn)) sn = sn.slice(0, 28) + ' ' + k++; used.add(sn);
+      XLSX.utils.book_append_sheet(wb, gbSheet(['حجز نقاط التلاميذ — الأستاذ(ة): ' + name, 'الفوج التربوي: ' + gl(a.level, a.group) + ' | الفصل: ' + term + ' | المادة: ' + a.subject + ' | السنة الدراسية: ' + (a.year || S.year)], gbSheetRows(term, a.subject, L)), sn);
     });
-    saveBook(wb, 'حجز_النقاط_' + name.replace(/[\\/:*?"<>|]/g, '') + '.xlsx');
+    saveBook(wb, 'حجز_النقاط_' + name.replace(/[\\\/:*?"<>|]/g, '') + '.xlsx');
   }
+
+  /* ===== التمدرس بالأرقام: مؤشرات إضافية + نتائج عامة من النقاط ===== */
+  const _rnv = window.renderNumbersView;
+  window.renderNumbersView = function () {
+    _rnv();
+    const p = $('panelNumbersStats'); if (!p) return; let x = $('numbersExtra');
+    if (!x) { x = document.createElement('div'); x.id = 'numbersExtra'; x.className = 'mt-6'; p.appendChild(x); }
+    const tot = studentsData.length || 1, isF = s => !String(s.gender || '').includes('ذكر');
+    let r1 = '', r2 = '';
+    LV.forEach(l => {
+      const A = studentsData.filter(s => normalizeLevel(s.level) === l), f = A.filter(isF).length, n = getGroupCount(l);
+      r1 += '<tr><td class="p-2 border font-bold">' + l + '</td><td class="p-2 border text-center">' + (A.length * 100 / tot).toFixed(1) + '%</td><td class="p-2 border text-center">' + (A.length ? (f * 100 / A.length).toFixed(1) : '0.0') + '%</td><td class="p-2 border text-center">' + struckStudents.filter(s => normalizeLevel(s.level) === l).length + '</td><td class="p-2 border text-center">' + A.filter(s => s.status === 'داخلي' || s.status === 'نصف داخلي').length + '</td></tr>';
+      for (let g = 1; g <= n; g++) { const B = A.filter(s => String(s.group) === String(g)); r2 += '<tr><td class="p-2 border font-bold">' + gl(l, g) + '</td><td class="p-2 border text-center">' + B.length + '</td><td class="p-2 border text-center">' + (B.length - B.filter(isF).length) + '</td><td class="p-2 border text-center">' + B.filter(isF).length + '</td></tr>'; }
+    });
+    const reg = studentsData.filter(s => normalizeLevel(s.level) === 'رابعة' && s.examReg === 'مسجل').length;
+    x.innerHTML = '<h4 class="font-bold text-sm text-edu-blue mb-2">مؤشرات إضافية حسب المستوى</h4><div class="overflow-x-auto"><table class="w-full text-xs border-collapse mb-4"><thead class="bg-slate-100"><tr><th class="p-2 border">المستوى</th><th class="p-2 border">النسبة من المجموع</th><th class="p-2 border">نسبة الإناث</th><th class="p-2 border">المشطوبون</th><th class="p-2 border">داخلي / نصف داخلي</th></tr></thead><tbody>' + r1 + '</tbody></table></div>' +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2">التوزيع حسب الفوج التربوي</h4><div class="overflow-x-auto"><table class="w-full text-xs border-collapse mb-3"><thead class="bg-slate-100"><tr><th class="p-2 border">الفوج</th><th class="p-2 border">العدد</th><th class="p-2 border">ذكور</th><th class="p-2 border">إناث</th></tr></thead><tbody>' + r2 + '</tbody></table></div>' +
+      '<p class="text-xs font-bold text-slate-700">مترشحو شهادة التعليم المتوسط المسجلون: ' + reg + ' من ' + studentsData.filter(s => normalizeLevel(s.level) === 'رابعة').length + '</p>';
+  };
+  const _snt = window.switchNumbersTab;
+  window.switchNumbersTab = function (tab) {
+    _snt(tab); if (tab !== 'general') return;
+    const A = studentsData.map(s => ({ s, a: annAvg(s.id) })).filter(x => x.a !== '');
+    if ($('genAvg')) $('genAvg').textContent = A.length ? f2(mean(A.map(x => x.a))) : '—';
+    if ($('genPass')) $('genPass').textContent = A.length ? (A.filter(x => x.a >= 10).length * 100 / A.length).toFixed(1) + '%' : '—';
+    const p = $('panelNumbersGeneral'); let x = $('genExtra'); if (!x) { x = document.createElement('div'); x.id = 'genExtra'; p.insertBefore(x, p.lastElementChild); }
+    let r = '';
+    LV.forEach(l => TERMS.forEach(t => { const B = studentsData.filter(s => normalizeLevel(s.level) === l).map(s => termAvg(t, s.id)).filter(v => v !== ''); if (B.length) r += '<tr><td class="p-2 border font-bold">' + l + '</td><td class="p-2 border">' + t + '</td><td class="p-2 border text-center">' + B.length + '</td><td class="p-2 border text-center font-bold">' + f2(mean(B)) + '</td><td class="p-2 border text-center">' + (B.filter(v => v >= 10).length * 100 / B.length).toFixed(1) + '%</td><td class="p-2 border text-center">' + B.filter(v => v >= 16).length + '</td></tr>'; }));
+    x.innerHTML = r ? '<div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead class="bg-slate-100"><tr><th class="p-2 border">المستوى</th><th class="p-2 border">الفصل</th><th class="p-2 border">عدد التلاميذ</th><th class="p-2 border">المعدل</th><th class="p-2 border">نسبة ≥ 10</th><th class="p-2 border">ممتاز ≥ 16</th></tr></thead><tbody>' + r + '</tbody></table></div>' : '';
+  };
 
   /* ---------- 5) ربط التنقل ---------- */
   const _nav = window.navigateTo;
@@ -6390,221 +6700,6 @@
 })();
 
 </script>
-<script>
-/* ===== تحديث: إصلاح استيراد الموظفين والنقاط، حفظ تلقائي نهائي، أرقام بصيغة 0.00، تحسينات التمدرس بالأرقام ===== */
-(function () {
-  const P = window._P, G = window._gradesData, S = P.S, h = P.h, toast = P.toast, gl = P.gl, TERMS = P.TERMS, LV = P.LV, $ = id => document.getElementById(id);
-  const nz = s => String(s == null ? '' : s).replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u0652\u0640]/g, '');
-  const key = s => nz(s).toLowerCase().replace(/[\s_:\/\-.()]/g, '');
-  const autosave = () => { try { window.saveToDB(); } catch (e) {} };
-
-  /* ---------- قراءة جدول Excel بكشف تلقائي لصف العناوين ---------- */
-  function readRows(file, cb) {
-    const rd = new FileReader();
-    rd.onload = e => {
-      try { cb(XLSX.read(new Uint8Array(e.target.result), { type: 'array', cellDates: true, codepage: 65001 })); }
-      catch (err) { console.error(err); toast('تعذّر قراءة الملف — تأكد أنه Excel أو CSV صالح'); }
-    };
-    rd.readAsArrayBuffer(file);
-  }
-  const cellText = v => {
-    if (v instanceof Date) { const d = new Date(v.getTime() + 12 * 3600 * 1000), p = n => String(n).padStart(2, '0'); return p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear(); }
-    return String(v == null ? '' : v).trim();
-  };
-  function mapHeader(row, defs) {
-    const m = {};
-    row.forEach((c, i) => {
-      const k = key(c); if (!k) return;
-      for (const [f, re] of defs) if (!(f in m) && re.test(k)) { m[f] = i; break; }
-    });
-    return m;
-  }
-  function findTable(ws, defs, need) {
-    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true });
-    for (let i = 0; i < Math.min(rows.length, 60); i++) {
-      const m = mapHeader(rows[i], defs);
-      if (need(m)) return { rows, hi: i, m };
-    }
-    return null;
-  }
-
-  /* ---------- استيراد بيانات الموظفين (مصحَّح) ---------- */
-  const STAFF_DEFS = [
-    ['full', /^(الاسمواللقب|اللقبوالاسم|الاسماللقب|اللقبالاسم|fullname|nometprenom)/],
-    ['birthPlace', /مكانالميلاد|birthplace|lieu/], ['birthDate', /تاريخالميلاد|birthdate|dateofbirth|datenaiss|^الميلاد$/],
-    ['surname', /اللقب|surname|lastname|^nom$/], ['name', /^(الاسم|اسم|name|firstname|prenom)/],
-    ['id', /رقمالتعريف|رقمالموظف|الرقمالوظيفي|^id$|matricule|المعرف|^رقم$|^الرقم$/],
-    ['address', /العنوان|address|adresse/], ['phone', /هاتف|phone|^tel|mobile|جوال|نقال/],
-    ['ccp', /ccp|بريدي|الحساب/], ['role', /الصفه|الرتبه|الوظيفه|الصنف|^role|grade|poste/], ['subject', /الماده|التخصص|subject|specialite/]
-  ];
-  window.importStaffData = function (e) {
-    const file = e.target.files[0]; if (!file) return; e.target.value = '';
-    toast('جاري استيراد ملف الموظفين...');
-    readRows(file, wb => {
-      let best = null, list = [];
-      wb.SheetNames.forEach(sn => {
-        const t = findTable(wb.Sheets[sn], STAFF_DEFS, m => ('surname' in m || 'name' in m || 'full' in m) && Object.keys(m).length >= 2);
-        if (!t) return;
-        const g = (r, f) => (f in t.m ? cellText(r[t.m[f]]) : '');
-        t.rows.slice(t.hi + 1).forEach((r, i) => {
-          let surname = g(r, 'surname'), name = g(r, 'name');
-          if (!surname && !name && g(r, 'full')) { const p = g(r, 'full').split(/\s+/); surname = p.shift(); name = p.join(' '); }
-          if (!surname && !name) return;
-          list.push({
-            id: g(r, 'id') || 'USR-' + Date.now() + '-' + list.length, surname, name, birthDate: g(r, 'birthDate'), birthPlace: g(r, 'birthPlace'), address: g(r, 'address'),
-            phone: g(r, 'phone'), role: g(r, 'role') || 'أستاذ تعليم متوسط', subject: g(r, 'subject') || 'إدارة', ccp: g(r, 'ccp')
-          });
-        });
-        if (list.length && !best) best = sn;
-      });
-      if (!list.length) {
-        Swal.fire({ icon: 'error', title: 'لم يتم العثور على بيانات موظفين', html: '<div style="direction:rtl">تأكد أن الملف يحتوي صف عناوين فيه عمود <b>اللقب</b> و<b>الاسم</b> (أو «الاسم واللقب»).</div>', confirmButtonText: 'حسناً' });
-        return;
-      }
-      const seen = new Set(); list = list.filter(u => { const k = String(u.id); if (seen.has(k)) { u.id = k + '-' + seen.size; } seen.add(String(u.id)); return true; });
-      usersData = list; filteredUsers = [...usersData]; currentPage = 1;
-      renderUsersTable(); autosave();
-      toast('تم استيراد ' + list.length + ' موظف وحفظهم تلقائياً');
-    });
-  };
-
-  /* ---------- حجز النقاط ---------- */
-  const f2 = v => (v === '' || v == null || isNaN(v)) ? '' : (Math.round(+v * 100) / 100).toFixed(2);
-  const gk = (t, s, id) => t + '|' + s + '|' + id;
-  const av = e => (e && ['c', 'h', 'e'].every(k => e[k] !== '' && e[k] != null)) ? (((+e.c + +e.h) / 2) + 2 * +e.e) / 3 : '';
-  const num = x => { if (x === '' || x == null) return ''; const v = parseFloat(String(x).replace(',', '.').replace(/[^\d.\-]/g, '')); return isNaN(v) ? '' : Math.max(0, Math.min(20, v)); };
-  const MENT = ['ممتاز', 'جيد جداً', 'جيد', 'حسن', 'مقبول', 'ضعيف', 'ضعيف جداً'];
-  const gbList = () => {
-    const l = $('gbLevel').value, g = $('gbGroup').value;
-    return studentsData.filter(s => normalizeLevel(s.level) === l && String(s.group) === String(g)).sort((a, b) => (a.surname || '').localeCompare(b.surname || '', 'ar'));
-  };
-  let _gt; const gbPersist = () => { clearTimeout(_gt); _gt = setTimeout(autosave, 350); };
-
-  window.gbRender = function () {
-    if (!$('gbMentList')) { const d = document.createElement('datalist'); d.id = 'gbMentList'; d.innerHTML = MENT.map(x => '<option value="' + x + '">').join(''); document.body.appendChild(d); }
-    const t = $('gbTerm').value, s = $('gbSubject').value, L = gbList(), tb = $('gbBody');
-    if (!L.length) { tb.innerHTML = '<tr><td colspan="10" class="p-6 text-center text-slate-500">لا يوجد تلاميذ في هذا الفوج.</td></tr>'; return; }
-    const inp = (id, f, v) => '<input type="text" inputmode="decimal" value="' + f2(v) + '" data-id="' + h(id) + '" data-f="' + f + '" oninput="gbInput(this)" onblur="gbBlur(this)" class="w-20 border border-slate-300 p-1 text-center text-xs font-mono">';
-    tb.innerHTML = L.map((st, i) => {
-      const e = G[gk(t, s, st.id)] || {}, m = av(e);
-      return '<tr class="border-b"><td class="border p-2 text-center">' + (i + 1) + '</td><td class="border p-2 font-mono bg-slate-50">' + h(st.id) + '</td><td class="border p-2 bg-slate-50">' + h(st.surname) + '</td><td class="border p-2 bg-slate-50">' + h(st.name) + '</td><td class="border p-2 font-mono bg-slate-50">' + h(st.birthDate) + '</td>' +
-        '<td class="border p-1 text-center">' + inp(st.id, 'c', e.c) + '</td><td class="border p-1 text-center">' + inp(st.id, 'h', e.h) + '</td><td class="border p-1 text-center">' + inp(st.id, 'e', e.e) + '</td>' +
-        '<td class="border p-2 text-center font-bold font-mono ' + (m !== '' && m < 10 ? 'text-red-600' : 'text-emerald-700') + '" data-m>' + f2(m) + '</td>' +
-        '<td class="border p-1 text-center"><input type="text" list="gbMentList" value="' + h(e.t || '') + '" data-id="' + h(st.id) + '" onchange="gbMent(this)" class="w-28 border border-slate-300 p-1 text-center text-xs"></td></tr>';
-    }).join('');
-  };
-  window.gbInput = function (el) {
-    const raw = el.value.replace(',', '.'); let v = raw === '' ? '' : parseFloat(raw);
-    if (v !== '' && isNaN(v)) { el.value = ''; v = ''; }
-    if (v !== '' && v > 20) { v = 20; el.value = '20'; }
-    if (v !== '' && v < 0) { v = 0; el.value = '0'; }
-    const k = gk($('gbTerm').value, $('gbSubject').value, el.dataset.id), e = G[k] = G[k] || { c: '', h: '', e: '' };
-    e[el.dataset.f] = v; const m = av(e), c = el.closest('tr').querySelector('[data-m]');
-    c.textContent = f2(m); c.className = 'border p-2 text-center font-bold font-mono ' + (m !== '' && m < 10 ? 'text-red-600' : 'text-emerald-700');
-    gbPersist();
-  };
-  window.gbBlur = function (el) { el.value = f2(el.value.replace(',', '.')); };
-  window.gbMent = function (el) {
-    const k = gk($('gbTerm').value, $('gbSubject').value, el.dataset.id), e = G[k] = G[k] || { c: '', h: '', e: '' };
-    e.t = el.value.trim(); gbPersist();
-  };
-
-  window.gbImport = function (ev) {
-    const file = ev.target.files[0]; if (!file) return; ev.target.value = '';
-    const DEFS = [['id', /رقمالتعريف|^id$|^رقم$|matricule/], ['surname', /اللقب|surname|^nom$/], ['name', /^(الاسم|اسم|name|prenom)/],
-      ['c', /التقييم|التقويم|المستمر/], ['h', /الفروض|الفرض/], ['e', /الاختبار|الامتحان/], ['t', /التقدير|الملاحظه/]];
-    readRows(file, wb => {
-      let upd = 0, scanned = 0, last = null;
-      wb.SheetNames.forEach(sn => {
-        const t = findTable(wb.Sheets[sn], DEFS, m => ('id' in m || ('surname' in m && 'name' in m)) && ('c' in m || 'h' in m || 'e' in m));
-        if (!t) return;
-        const meta = nz(t.rows.slice(0, t.hi).map(r => r.join(' ')).join(' ') + ' ' + sn);
-        const term = TERMS.find(x => meta.includes(nz(x))) || $('gbTerm').value;
-        const subj = CURRICULUM_SUBJECTS.find(x => meta.includes(nz(x))) || $('gbSubject').value;
-        const got = (r, f) => (f in t.m ? r[t.m[f]] : '');
-        const hit = [];
-        t.rows.slice(t.hi + 1).forEach(r => {
-          scanned++;
-          const id = cellText(got(r, 'id')), sn2 = nz(cellText(got(r, 'surname')) + cellText(got(r, 'name'))).replace(/\s/g, '');
-          const st = studentsData.find(s => id && (String(s.id) === id || (/^\d+$/.test(id) && /^\d+$/.test(String(s.id)) && +s.id === +id))) ||
-            (sn2 && studentsData.find(s => nz((s.surname || '') + (s.name || '')).replace(/\s/g, '') === sn2));
-          if (!st) return;
-          const k = gk(term, subj, st.id), en = G[k] = G[k] || { c: '', h: '', e: '' };
-          ['c', 'h', 'e'].forEach(f => { if (f in t.m) { const x = num(got(r, f)); if (x !== '' || got(r, f) === '') en[f] = x === '' ? en[f] : x; } });
-          const tm = cellText(got(r, 't')); if (tm) en.t = tm;
-          hit.push(st); upd++;
-        });
-        if (hit.length) {
-          const cnt = {}; hit.forEach(s => { const k2 = normalizeLevel(s.level) + '|' + s.group; cnt[k2] = (cnt[k2] || 0) + 1; });
-          const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0].split('|');
-          last = { term, subj, level: top[0], group: top[1] };
-        }
-      });
-      autosave();
-      if (!upd) { Swal.fire({ icon: 'error', title: 'لم تُستورد أي نقاط', html: '<div style="direction:rtl">تمت قراءة ' + scanned + ' سطر ولم يتطابق أي تلميذ. تأكد أن عمود <b>رقم التعريف</b> (أو اللقب والاسم) مطابق لقائمة التلاميذ وأن الأعمدة: التقييم المستمر، الفروض، الاختبار.</div>', confirmButtonText: 'حسناً' }); return; }
-      $('gbTerm').value = last.term;
-      if (![...$('gbSubject').options].some(o => o.value === last.subj)) $('gbSubject').add(new Option(last.subj, last.subj));
-      $('gbSubject').value = last.subj; $('gbLevel').value = last.level; gbLevelChange(); $('gbGroup').value = String(last.group); gbRender();
-      toast('تم استيراد نقاط ' + upd + ' تلميذ وحفظها تلقائياً');
-    });
-  };
-
-  const GB_HEAD = ['رقم التعريف', 'اللقب', 'الاسم', 'تاريخ الميلاد', 'التقييم المستمر /20', 'معدل الفروض /20', 'الاختبار /20', 'المعدل', 'التقديرات'];
-  const GB_W = [16, 16, 16, 14, 14, 14, 12, 10, 14];
-  const nn = v => (v === '' || v == null || isNaN(v)) ? '' : Math.round(+v * 100) / 100;
-  const rowsX = (t, s, L) => L.map(st => { const e = G[gk(t, s, st.id)] || {}, m = av(e); return [String(st.id), st.surname, st.name, st.birthDate || '', nn(e.c), nn(e.h), nn(e.e), nn(m), e.t || '']; });
-  const sheetX = (lines, rows) => { const ws = P.schoolSheet(lines, GB_HEAD, rows, GB_W); Object.keys(ws).forEach(a => { if (a[0] !== '!' && ws[a].t === 'n') ws[a].z = '0.00'; }); return ws; };
-  window.gbExport = function () {
-    const t = $('gbTerm').value, s = $('gbSubject').value, L = gbList(); if (!L.length) { toast('لا توجد بيانات'); return; }
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, sheetX(['حجز نقاط التلاميذ', 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value) + ' | الفصل: ' + t + ' | المادة: ' + s + ' | السنة الدراسية: ' + S.year], rowsX(t, s, L)), 'النقاط');
-    P.saveBook(wb, 'نقاط_' + $('gbLevel').value + '_' + $('gbGroup').value + '_' + s + '.xlsx');
-  };
-  window.gbPrint = function () {
-    const t = $('gbTerm').value, s = $('gbSubject').value, L = gbList(); if (!L.length) { toast('لا توجد بيانات للطباعة'); return; }
-    const body = '<table><thead><tr><th>ر</th>' + GB_HEAD.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
-      rowsX(t, s, L).map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map((c, j) => '<td>' + (j >= 4 && j <= 7 ? f2(c) : h(c)) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
-      '<div class="sg"><span>الأستاذ(ة): ......................</span><span>مدير المؤسسة</span></div>';
-    printOfficialDoc('وثيقة المراقبة — حجز نقاط التلاميذ', body, 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value) + ' — ' + t + ' — المادة: ' + s);
-  };
-  window.teacherBook = function (name, term) {
-    const wb = XLSX.utils.book_new(), used = new Set();
-    assignmentsData.filter(a => a.teacher === name).forEach(a => {
-      const L = studentsData.filter(s => normalizeLevel(s.level) === a.level && String(s.group) === String(a.group)).sort((x, y) => (x.surname || '').localeCompare(y.surname || '', 'ar'));
-      let sn = (a.level + ' ' + a.group + ' - ' + a.subject).replace(/[:\\/?*\[\]]/g, '').slice(0, 31), k = 2; while (used.has(sn)) sn = sn.slice(0, 28) + ' ' + k++; used.add(sn);
-      XLSX.utils.book_append_sheet(wb, sheetX(['حجز نقاط التلاميذ — الأستاذ(ة): ' + name, 'الفوج التربوي: ' + gl(a.level, a.group) + ' | الفصل: ' + term + ' | المادة: ' + a.subject + ' | السنة الدراسية: ' + (a.year || S.year)], rowsX(term, a.subject, L)), sn);
-    });
-    P.saveBook(wb, 'حجز_النقاط_' + name.replace(/[\\/:*?"<>|]/g, '') + '.xlsx');
-  };
-
-  /* ---------- حفظ تلقائي نهائي شامل ---------- */
-  window.entrySaveFinal = function () { autosave(); };
-  window.updateEntryButtons = function () {
-    const b = $('btnEntryCancel'); if (b) b.disabled = !entryUndo;
-    const i = $('entryPendingInfo'); if (i) i.textContent = entryUndo ? 'تم الحفظ النهائي تلقائياً — يمكنك «إلغاء» لاسترجاع القائمة السابقة' : '';
-  };
-  setInterval(() => { if (window._dbLoaded) autosave(); }, 8000);
-
-  /* ---------- التمدرس بالأرقام: مؤشرات إضافية ---------- */
-  const _rn = window.renderNumbersView;
-  window.renderNumbersView = function () {
-    _rn();
-    const cards = $('numbersCards'), tb = $('numbersTableBody'); if (!cards || !tb) return;
-    const n = studentsData.length, m = studentsData.filter(s => /ذكر|^m$/i.test(s.gender || '')).length, f = n - m;
-    const pc = (a, b) => b ? (a * 100 / b).toFixed(1) + '%' : '—';
-    const groups = LV.reduce((a, l) => a + (parseInt(groupsPerLevel[l], 10) || 0), 0);
-    const t4 = studentsData.filter(s => normalizeLevel(s.level) === 'رابعة'), reg = t4.filter(s => s.examReg === 'مسجل').length;
-    const teachers = usersData.filter(isTeacherUser).length, asg = new Set(assignmentsData.filter(a => a.teacher).map(a => a.level + '|' + a.group + '|' + a.subject)).size;
-    const ext = studentsData.filter(s => (s.status || 'خارجي') !== 'خارجي').length;
-    tb.innerHTML += '<tr class="bg-slate-100 font-bold"><td class="p-3 border">المجموع</td><td class="p-3 border font-mono text-center">' + groups + '</td><td class="p-3 border font-mono text-center text-edu-blue">' + n + '</td><td class="p-3 border font-mono text-center">' + m + '</td><td class="p-3 border font-mono text-center">' + f + '</td><td class="p-3 border font-mono text-center">' + (groups ? (n / groups).toFixed(1) : '—') + '</td></tr>';
-    let x = $('numbersExtra'); if (!x) { x = document.createElement('div'); x.id = 'numbersExtra'; x.className = 'grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4'; cards.parentNode.insertBefore(x, cards.nextSibling); }
-    const c = (a, b, s) => '<div class="bg-white border border-slate-200 p-3"><div class="text-xs text-slate-500">' + a + '</div><div class="text-xl font-extrabold text-edu-blue font-mono">' + b + '</div>' + (s ? '<div class="text-xs text-slate-500">' + s + '</div>' : '') + '</div>';
-    x.innerHTML = c('نسبة الذكور', pc(m, n), m + ' تلميذ') + c('نسبة الإناث', pc(f, n), f + ' تلميذة') + c('عدد الأفواج', groups, 'متوسط ' + (groups ? (n / groups).toFixed(1) : '—') + ' تلميذ/فوج') +
-      c('مترشحو السنة الرابعة', t4.length, 'المسجلون: ' + reg + ' (' + pc(reg, t4.length) + ')') + c('عدد الأساتذة', teachers, 'نسبة التأطير: ' + (teachers ? (n / teachers).toFixed(1) : '—') + ' تلميذ/أستاذ') +
-      c('المواد المسندة', asg, 'من أصل ' + groups * CURRICULUM_SUBJECTS.length + ' مادة/فوج') + c('غير الخارجيين', ext, pc(ext, n)) + c('التلاميذ المشطوبون', struckStudents.length, '');
-  };
-  try { if (!$('view-numbers').classList.contains('hidden')) renderNumbersView(); } catch (e) {}
-})();
-</script>
 </body>
 </html>
+
