@@ -460,11 +460,11 @@
                     <div class="space-y-4">
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-2">اسم المستخدم</label>
-                            <input type="text" id="dzairUser" value="100010571039680000" class="w-full text-sm p-3 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue font-mono" style="border-radius:0;">
+                            <input type="text" id="dzairUser" value="" placeholder="اسم المستخدم" class="w-full text-sm p-3 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue font-mono" style="border-radius:0;" autocomplete="off">
                         </div>
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-2">كلمة المرور</label>
-                            <input type="password" id="dzairPass" value="alger2026" class="w-full text-sm p-3 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue" style="border-radius:0;">
+                            <input type="password" id="dzairPass" value="" placeholder="كلمة المرور" class="w-full text-sm p-3 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue" style="border-radius:0;" autocomplete="off">
                         </div>
                         <p id="dzairError" class="text-xs text-red-600 font-bold hidden text-center"></p>
                     </div>
@@ -778,9 +778,12 @@
                             </div>
                             <div class="mt-auto"><button onclick="triggerAction('strikes')" class="square-btn px-6 py-1.5 bg-edu-blue text-white font-bold text-xs flex items-center gap-1"><i class="fa-solid fa-right-to-bracket"></i> الدخول</button></div>
                         </div>
-                        <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
-                            <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">تحيين معلومات الموظفين</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-folder-open"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                        <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm border border-slate-200 cursor-pointer" onclick="navigateTo('users')">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-slate-800 text-base">تحيين معلومات الموظفين</h3>
+                                <div class="w-12 h-12 rounded-full bg-sky-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-folder-open"></i></div>
+                            </div>
+                            <div class="mt-auto"><button onclick="event.stopPropagation(); navigateTo('users')" class="square-btn px-6 py-1.5 bg-edu-blue text-white font-bold text-xs flex items-center gap-1"><i class="fa-solid fa-right-to-bracket"></i> الدخول</button></div>
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">التعريف الوطني</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-id-card"></i></div></div>
@@ -1863,6 +1866,9 @@
                         <div class="flex flex-wrap gap-2 mb-4">
                             <button onclick="gbCoefs()" class="square-btn bg-amber-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-scale-balanced"></i> معاملات المواد</button>
                             <button onclick="gbPrintCouncil()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة قرارات المجلس</button>
+                            <button onclick="announceResultsToParents()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2 shadow-sm" style="background:#b91c1c;">
+                                <i class="fa-solid fa-bullhorn"></i> إعلان النتائج في فضاء الأولياء
+                            </button>
                         </div>
                         <datalist id="gbDecList"><option value="تهنئة"><option value="تشجيع"><option value="لوحة الشرف"><option value="إنذار في العمل"><option value="إنذار في السلوك"><option value="توبيخ"><option value="يستفيد من الدعم"></datalist>
                         <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
@@ -1946,13 +1952,27 @@
                         </div>
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end gap-3">
-                        <button onclick="saveToDB(); showToast('تم حفظ التغييرات على حسابات الأولياء')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-floppy-disk"></i> حفظ
-                        </button>
-                        <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-xmark"></i> إلغاء
-                        </button>
+                    <div id="parentsResultsBanner" class="hidden mb-4 p-3 bg-red-50 border border-red-300 text-red-800 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
+                        <span id="parentsResultsText"><i class="fa-solid fa-bullhorn ml-1"></i> تم إعلان نتائج مجالس الأقسام في فضاء الأولياء</span>
+                        <button onclick="revokeResultsAnnouncement()" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-3 py-1.5 text-[11px] font-bold">إلغاء الإعلان</button>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="activateAllStudentAccounts()" class="square-btn bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-user-check"></i> تفعيل كل حسابات التلاميذ
+                            </button>
+                            <button onclick="deactivateAllStudentAccounts()" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-user-slash"></i> تعطيل الكل
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="saveToDB(); showToast('تم حفظ التغييرات على حسابات الأولياء')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> حفظ
+                            </button>
+                            <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-xmark"></i> إلغاء
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2925,7 +2945,7 @@
             else if (viewId === 'entry') { filteredStudents = [...studentsData]; studentsCurrentPage = 1; renderStudentsTable(); }
             else if (viewId === 'october-status') { octoberCurrentPage = 1; renderOctoberStatusTable(); }
             else if (viewId === 'assign-subjects') renderAssignSubjectsTable();
-            else if (viewId === 'parents') renderParentsTable();
+            else if (viewId === 'parents') { renderParentsTable(); if (typeof refreshParentsResultsBanner === 'function') refreshParentsResultsBanner(); }
             else if (viewId === 'absences') renderAbsencesSelect();
             else if (viewId === 'strikes') renderStrikesTable();
             else if (viewId === 'installation') renderInstallationTable();
@@ -4902,6 +4922,107 @@
             showToast(`تم ${p.active ? 'تفعيل' : 'تعطيل'} حساب الولي بنجاح`);
         }
 
+        // ========== تفعيل كل حسابات التلاميذ + إعلان النتائج ==========
+        function activateAllStudentAccounts() {
+            syncParentsFromStudents();
+            if (!parentsData.length) { showToast('لا توجد حسابات تلاميذ/أولياء'); return; }
+            showConfirm('تفعيل الكل', 'سيتم تفعيل جميع حسابات التلاميذ (' + parentsData.length + '). هل تريد المتابعة؟', () => {
+                parentsData.forEach(p => { p.active = true; });
+                saveToDB();
+                filterParents();
+                showToast('تم تفعيل جميع حسابات التلاميذ (' + parentsData.length + ')');
+            });
+        }
+        function deactivateAllStudentAccounts() {
+            syncParentsFromStudents();
+            if (!parentsData.length) { showToast('لا توجد حسابات'); return; }
+            showConfirm('تعطيل الكل', 'سيتم تعطيل جميع الحسابات. هل تريد المتابعة؟', () => {
+                parentsData.forEach(p => { p.active = false; });
+                saveToDB();
+                filterParents();
+                showToast('تم تعطيل جميع الحسابات');
+            });
+        }
+        function getResultsAnnouncement() {
+            try { return JSON.parse(localStorage.getItem('edu_results_announced') || 'null'); } catch (e) { return null; }
+        }
+        function setResultsAnnouncement(obj) {
+            try {
+                if (obj) localStorage.setItem('edu_results_announced', JSON.stringify(obj));
+                else localStorage.removeItem('edu_results_announced');
+            } catch (e) {}
+        }
+        function refreshParentsResultsBanner() {
+            const ban = document.getElementById('parentsResultsBanner');
+            const txt = document.getElementById('parentsResultsText');
+            if (!ban) return;
+            const a = getResultsAnnouncement();
+            if (a && a.published) {
+                ban.classList.remove('hidden');
+                if (txt) txt.innerHTML = '<i class="fa-solid fa-bullhorn ml-1"></i> تم إعلان نتائج مجالس الأقسام — ' +
+                    (a.term || '') + ' — ' + (a.level || '') + ' فوج ' + (a.group || '') +
+                    (a.at ? (' — بتاريخ ' + a.at) : '');
+            } else {
+                ban.classList.add('hidden');
+            }
+        }
+        function announceResultsToParents() {
+            const term = (document.getElementById('gbTerm') || {}).value || '';
+            const level = (document.getElementById('gbLevel') || {}).value || '';
+            const group = (document.getElementById('gbGroup') || {}).value || '';
+            const L = (typeof gbList === 'function') ? gbList() : [];
+            showConfirm('إعلان النتائج', 'سيتم إعلان نتائج مجلس القسم (' + term + ' — ' + level + ' فوج ' + group + ') في فضاء الأولياء. هل تريد المتابعة؟', () => {
+                const payload = {
+                    published: true,
+                    term, level, group,
+                    count: L.length,
+                    at: new Date().toLocaleDateString('ar-DZ'),
+                    decisions: L.map(st => {
+                        const k = term + '|' + st.id;
+                        const c = (typeof councilData !== 'undefined' && councilData[k]) ? councilData[k] : {};
+                        const m = (typeof termAvg === 'function') ? termAvg(term, st.id) : '';
+                        return {
+                            id: st.id,
+                            surname: st.surname,
+                            name: st.name,
+                            avg: m,
+                            decision: c.d || '',
+                            note: c.o || ''
+                        };
+                    })
+                };
+                setResultsAnnouncement(payload);
+                try {
+                    // ربط بحسابات الأولياء المفعّلة
+                    if (typeof parentsData !== 'undefined') {
+                        parentsData.forEach(p => {
+                            if (String(p.level || '') === String(level) && String(p.group || '') === String(group)) {
+                                p.resultsPublished = true;
+                                p.resultsTerm = term;
+                            }
+                        });
+                        if (typeof saveToDB === 'function') saveToDB();
+                    }
+                } catch (e) {}
+                refreshParentsResultsBanner();
+                showToast('تم إعلان النتائج في فضاء الأولياء بنجاح');
+            });
+        }
+        function revokeResultsAnnouncement() {
+            showConfirm('إلغاء الإعلان', 'هل تريد إلغاء إعلان النتائج من فضاء الأولياء؟', () => {
+                setResultsAnnouncement(null);
+                try {
+                    if (typeof parentsData !== 'undefined') {
+                        parentsData.forEach(p => { p.resultsPublished = false; delete p.resultsTerm; });
+                        if (typeof saveToDB === 'function') saveToDB();
+                    }
+                } catch (e) {}
+                refreshParentsResultsBanner();
+                showToast('تم إلغاء إعلان النتائج');
+            });
+        }
+
+
         function toggleParentStatus(id) {
             openParentActivateModal(id);
         }
@@ -5697,6 +5818,10 @@
 
         function openDzairSSOModal() {
             document.getElementById('dzairError').classList.add('hidden');
+            const u = document.getElementById('dzairUser');
+            const p = document.getElementById('dzairPass');
+            if (u) u.value = '';
+            if (p) p.value = '';
             document.getElementById('dzairSSOOverlay').classList.remove('hidden');
         }
         function closeDzairSSOModal() {
@@ -6611,16 +6736,60 @@
   }
   function transcript(st, ctx, level, group, bar) {
     const cell = v => v === '' ? '—' : f2(v);
-    let rows = ctx.subs.map(s => { const ms = TERMS.map(t => avg(gradesData[gk(t, s, st.id)])); return '<tr><td style="text-align:right">' + h(s) + '</td><td>' + coef(s) + '</td>' + ms.map(m => '<td>' + cell(m) + '</td>').join('') + '<td><b>' + cell(mean(ms)) + '</b></td></tr>'; }).join('');
+    const det = (t, s) => gradesData[gk(t, s, st.id)] || {};
+    // جدول تفصيلي على أسلوب كشف النقاط الجزائري: تقييم مستمر + فروض + اختبار + معدل المادة لكل فصل
+    let rows = '';
+    ctx.subs.forEach(s => {
+      const ms = TERMS.map(t => avg(det(t, s)));
+      const annual = mean(ms);
+      // صف رئيسي: المادة + المعامل + معدلات الفصول + السنوي
+      rows += '<tr>' +
+        '<td style="text-align:right;font-weight:700">' + h(s) + '</td>' +
+        '<td>' + coef(s) + '</td>' +
+        ms.map(m => '<td><b>' + cell(m) + '</b></td>').join('') +
+        '<td style="background:#f8fafc"><b>' + cell(annual) + '</b></td></tr>';
+      // صف تفصيلي صغير: مستمر / فروض / اختبار لكل فصل (حسب المناهج الجزائرية)
+      rows += '<tr style="font-size:10px;color:#334155;background:#fafafa">' +
+        '<td style="text-align:right;padding:2px 6px" colspan="2">تقييم مستمر · فروض · اختبار</td>' +
+        TERMS.map(t => {
+          const e = det(t, s);
+          return '<td style="padding:2px 4px">' + cell(e.c) + ' · ' + cell(e.h) + ' · ' + cell(e.e) + '</td>';
+        }).join('') +
+        '<td style="background:#f8fafc;padding:2px 4px">—</td></tr>';
+    });
     const ta = TERMS.map(t => termAvg(t, st.id)), an = mean(ta);
-    rows += '<tr style="background:#f1f5f9;font-weight:700"><td colspan="2">معدل الفصل</td>' + ta.map(x => '<td>' + cell(x) + '</td>').join('') + '<td>' + cell(an) + '</td></tr>' +
-      '<tr><td colspan="2">الترتيب في الفوج</td>' + ctx.rk.map(m => '<td>' + (m[st.id] || '—') + '</td>').join('') + '</tr>' +
-      '<tr><td colspan="2">قرار مجلس القسم</td>' + TERMS.map(t => '<td>' + h((councilData[t + '|' + st.id] || {}).d || '—') + '</td>').join('') + '<td>' + h(finalDec(st.id, an) || '—') + '</td></tr>';
-    return '<p class="c">' + S.rep + '</p><p class="c">' + S.min + '</p><div style="display:flex;justify-content:space-between;font-weight:700"><span>' + S.dir + '</span><span>' + S.name + '</span><span>السنة الدراسية: ' + ctx.year + '</span></div>' +
-      '<h2 class="c" style="font-size:16px;margin:10px 0;border-bottom:2px solid #000;display:inline-block;padding:0 14px;position:relative;right:50%;transform:translateX(50%)">كشف النقاط الفردي</h2>' +
-      '<table><tr><td>رقم التعريف: <b>' + h(st.id) + '</b></td><td>اللقب والاسم: <b>' + h(st.surname + ' ' + st.name) + '</b></td><td>تاريخ الميلاد: <b>' + h(st.birthDate || '') + '</b></td><td>القسم: <b>' + gl(level, group) + '</b></td></tr></table>' +
-      '<table><thead><tr><th>المادة</th><th>المعامل</th>' + TERMS.map(t => '<th>' + t + '</th>').join('') + '<th>المعدل السنوي للمادة</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="sg"><span>ولي التلميذ</span><span>مدير المؤسسة</span></div>' + (bar ? docBarBlock() : '');
+    rows += '<tr style="background:#e2e8f0;font-weight:700"><td colspan="2">المعدل الفصلي / السنوي</td>' +
+      ta.map(x => '<td>' + cell(x) + '</td>').join('') + '<td>' + cell(an) + '</td></tr>';
+    rows += '<tr><td colspan="2">الترتيب في الفوج</td>' +
+      ctx.rk.map(m => '<td>' + (m[st.id] || '—') + '</td>').join('') + '</tr>';
+    rows += '<tr><td colspan="2">قرار مجلس القسم</td>' +
+      TERMS.map(t => '<td>' + h((councilData[t + '|' + st.id] || {}).d || '—') + '</td>').join('') +
+      '<td>' + h(finalDec(st.id, an) || '—') + '</td></tr>';
+    const absNote = (typeof absencesList !== 'undefined' && Array.isArray(absencesList))
+      ? absencesList.filter(a => String(a.studentId || a.id || '') === String(st.id)).length : 0;
+    return '<div style="border:1px solid #000;padding:8px 10px;margin-bottom:4px">' +
+      '<p class="c" style="margin:0">' + S.rep + '</p>' +
+      '<p class="c" style="margin:0">' + S.min + '</p>' +
+      '<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:6px;font-size:11px">' +
+      '<span>' + S.dir + '</span><span>' + S.name + '</span><span>السنة الدراسية: ' + h(ctx.year) + '</span></div></div>' +
+      '<h2 class="c" style="font-size:15px;margin:10px 0 6px;border-bottom:2px solid #000;display:inline-block;padding:0 16px;position:relative;right:50%;transform:translateX(50%)">كشف النقاط الفردي</h2>' +
+      '<p class="c" style="font-size:11px;margin:0 0 8px">وفق التنظيم التربوي الجاري به العمل — التعليم المتوسط</p>' +
+      '<table style="margin-bottom:8px"><tr>' +
+      '<td>رقم التعريف: <b>' + h(st.id) + '</b></td>' +
+      '<td>اللقب والاسم: <b>' + h((st.surname || '') + ' ' + (st.name || '')) + '</b></td>' +
+      '<td>تاريخ الميلاد: <b>' + h(st.birthDate || '—') + '</b></td>' +
+      '<td>الفوج التربوي: <b>' + h(gl(level, group)) + '</b></td></tr>' +
+      '<tr><td>الجنس: <b>' + h(st.gender || '—') + '</b></td>' +
+      '<td>مكان الميلاد: <b>' + h(st.birthPlace || '—') + '</b></td>' +
+      '<td>الصفة: <b>' + h(st.status || 'خارجي') + '</b></td>' +
+      '<td>غيابات مسجّلة: <b>' + absNote + '</b></td></tr></table>' +
+      '<table><thead><tr>' +
+      '<th style="width:22%">المادة</th><th style="width:7%">المعامل</th>' +
+      TERMS.map(t => '<th>' + t + '</th>').join('') +
+      '<th>المعدل السنوي</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p style="font-size:10px;margin:8px 0 0;color:#334155">ملاحظة: معدل المادة = ((التقييم المستمر + معدل الفروض) / 2 + 2 × الاختبار) / 3 — وفق المعادلة المعتمدة في حجز النقاط.</p>' +
+      '<div class="sg" style="margin-top:22px"><span>ولي التلميذ</span><span>الأستاذ الرئيسي / المستشار</span><span>مدير المؤسسة</span></div>' +
+      (bar ? docBarBlock() : '');
   }
   const t4 = () => { const level = $('gbT4Level').value, group = $('gbT4Group').value, L = gbListFor(level, group); return { level, group, L, ctx: trCtx(L, $('gbT4Year').value) }; };
   window.gbDoTranscripts = function () {
@@ -6695,6 +6864,7 @@
   window.navigateTo = function (v) {
     _nav(v);
     if (v === 'grade-booking') gbInit();
+    if (v === 'parents' && typeof refreshParentsResultsBanner === 'function') refreshParentsResultsBanner();
   };
   document.addEventListener('DOMContentLoaded', () => { try { const a = $('assignFLevel'); if (a && !a.options.length) a.innerHTML = '<option value="">-- كل المستويات --</option>' + LV.map(l => '<option value="' + l + '">' + l + '</option>').join(''); } catch (e) {} });
 })();
