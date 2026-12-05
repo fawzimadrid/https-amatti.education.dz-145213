@@ -1027,7 +1027,7 @@
                         <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md">
                             <div class="flex justify-between items-start">
                                 <h3 class="font-bold text-slate-800 text-base">الامتحانات الرسمية</h3>
-                                <div class="w-12 h-12 rounded-full bg-violet-600 text-white flex items-center justify-center text-xl shadow">
+                                <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl shadow">
                                     <i class="fa-solid fa-file-pen"></i>
                                 </div>
                             </div>
@@ -1580,6 +1580,9 @@
                             </select>
                             <button onclick="openAssignModal()" class="square-btn w-full bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3">
                                 <i class="fa-solid fa-plus"></i> إسناد المواد
+                            </button>
+                            <button onclick="autoAssignTeachersBySubject()" class="square-btn w-full bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3" title="يسند الأساتذة تلقائياً حسب مادتهم لكل فوج دون تكرار">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> إسناد آلي للأساتذة حسب المادة
                             </button>
                             <button onclick="addSubstituteFromSide()" class="square-btn w-full bg-white text-amber-800 px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3" style="border:2px solid #c2410c !important;">
                                 <i class="fa-solid fa-user-plus"></i> إضافة استخلاف / تكملة نصاب
@@ -6859,6 +6862,131 @@
     x.innerHTML = r ? '<div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead class="bg-slate-100"><tr><th class="p-2 border">المستوى</th><th class="p-2 border">الفصل</th><th class="p-2 border">عدد التلاميذ</th><th class="p-2 border">المعدل</th><th class="p-2 border">نسبة ≥ 10</th><th class="p-2 border">ممتاز ≥ 16</th></tr></thead><tbody>' + r + '</tbody></table></div>' : '';
   };
 
+
+  /* ---------- إسناد آلي للأساتذة حسب المادة (بدون تكرار) ---------- */
+  window.autoAssignTeachersBySubject = function () {
+    const year = (($('assignSideYear') || {}).value) || S.year;
+    const groupFilter = (($('assignSideGroup') || {}).value) || '';
+    const teachers = usersData.filter(isTeacher);
+    if (!teachers.length) {
+      toast('لا يوجد أساتذة — استورد بيانات الموظفين أولاً');
+      return;
+    }
+    const bySubj = {};
+    teachers.forEach(u => {
+      const raw = String(u.subject || '').trim();
+      if (!raw || nz(raw) === nz('إدارة')) return;
+      let key = CURRICULUM_SUBJECTS.find(cs => nz(cs) === nz(raw) || nz(raw).includes(nz(cs)) || nz(cs).includes(nz(raw)));
+      if (!key) key = raw;
+      if (!bySubj[key]) bySubj[key] = [];
+      bySubj[key].push(u);
+    });
+    const targets = [];
+    if (groupFilter) {
+      const parts = groupFilter.split('-');
+      const l = parts[0], g = parts[1];
+      if (l && g) targets.push({ level: l, group: String(g) });
+    } else {
+      LV.forEach(l => {
+        const n = typeof getGroupCount === 'function' ? getGroupCount(l) : 4;
+        for (let i = 1; i <= n; i++) targets.push({ level: l, group: String(i) });
+      });
+    }
+    if (!targets.length) {
+      toast('لا توجد أفواج للإسناد — اختر فوجاً أو أدخل تلاميذ/خريطة تربوية');
+      return;
+    }
+    let added = 0, skipped = 0, noTeacher = 0;
+    const rr = {};
+    const existsAssign = (level, group, subject) =>
+      assignmentsData.some(a =>
+        a.level === level &&
+        String(a.group) === String(group) &&
+        (a.subject || '') === subject &&
+        (a.year || S.year) === year
+      );
+    targets.forEach(({ level, group }) => {
+      CURRICULUM_SUBJECTS.forEach(subj => {
+        if (existsAssign(level, group, subj)) {
+          skipped++;
+          return;
+        }
+        let pool = bySubj[subj];
+        if (!pool || !pool.length) {
+          const fk = Object.keys(bySubj).find(k => nz(k) === nz(subj) || nz(k).includes(nz(subj)) || nz(subj).includes(nz(k)));
+          if (fk) pool = bySubj[fk];
+        }
+        if (!pool || !pool.length) {
+          noTeacher++;
+          return;
+        }
+        if (rr[subj] == null) rr[subj] = 0;
+        const u = pool[rr[subj] % pool.length];
+        rr[subj]++;
+        const teacherName = ((u.surname || '') + ' ' + (u.name || '')).trim();
+        assignmentsData.push({
+          level,
+          group: String(group),
+          subject: subj,
+          teacher: teacherName,
+          responsible: teacherName,
+          teacherId: u.id || '',
+          year,
+          isResponsible: false
+        });
+        added++;
+      });
+    });
+    if (added === 0) {
+      if (skipped && !noTeacher) toast('جميع المواد مسندة مسبقاً — لا تكرار في الجدول');
+      else if (noTeacher) toast('لا يوجد أساتذة بمواد مطابقة لمواد المنهاج — راجع عمود المادة في ملفات الموظفين');
+      else toast('تعذّر الإسناد الآلي');
+      return;
+    }
+    saveToDB();
+    if (typeof renderAssignSubjectsTable === 'function') renderAssignSubjectsTable();
+    const extra = [];
+    if (skipped) extra.push('تُجاهل مكرر: ' + skipped);
+    if (noTeacher) extra.push('مواد بلا أستاذ: ' + noTeacher);
+    toast('إسناد آلي حسب المادة: أُضيف ' + added + (extra.length ? ' · ' + extra.join(' · ') : ''));
+  };
+
+  /* منع التكرار عند الإسناد اليدوي أيضاً */
+  const _saveAssignmentOrig = window.saveAssignment;
+  window.saveAssignment = function () {
+    const teacherVal = (document.getElementById('assignTeacherSelect') || {}).value || '';
+    const groupVal = (document.getElementById('assignGroupSelect') || {}).value || '';
+    if (!teacherVal || !groupVal) {
+      toast('يرجى اختيار الأستاذ والفوج');
+      return;
+    }
+    const parts = teacherVal.split('|');
+    const id = parts[0] || '';
+    const teacherName = parts[1] || '';
+    const subject = parts[2] || '';
+    const gp = groupVal.split('-');
+    const level = gp[0], group = gp[1];
+    const yearEl = document.getElementById('assignSideYear');
+    const year = (yearEl && yearEl.value) ? yearEl.value : S.year;
+    const exists = assignmentsData.some(a =>
+      a.level === level &&
+      String(a.group) === String(group) &&
+      (a.subject || '') === (subject || '') &&
+      (a.year || S.year) === year
+    );
+    if (exists) {
+      toast('هذه المادة مسندة مسبقاً لهذا الفوج — لا تكرار');
+      return;
+    }
+    assignmentsData.push({
+      level, group, subject: subject || '', teacher: teacherName || '', responsible: teacherName || '', teacherId: id, year
+    });
+    saveToDB();
+    if (typeof renderAssignSubjectsTable === 'function') renderAssignSubjectsTable();
+    if (typeof closeAssignModal === 'function') closeAssignModal();
+    toast('تم إسناد المادة بنجاح');
+  };
+
   /* ---------- 5) ربط التنقل ---------- */
   const _nav = window.navigateTo;
   window.navigateTo = function (v) {
@@ -6872,4 +7000,3 @@
 </script>
 </body>
 </html>
-
