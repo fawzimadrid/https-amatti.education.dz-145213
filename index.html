@@ -325,6 +325,17 @@
         #entryStats .chip { background: #eff6ff; color: #1e3a8a; padding: 3px 10px; font-weight: 700; }
         #entryStats .chip.warn { background: #fef3c7; color: #92400e; }
         button:disabled { cursor: not-allowed; }
+        /* أرقام بنمط Times New Roman */
+        .font-mono, .font-numbers, td.font-mono, th.font-mono,
+        #usersTableBody td:nth-child(1), #usersTableBody td:nth-child(4), #usersTableBody td:nth-child(7), #usersTableBody td:nth-child(10),
+        #studentsTableBody td:nth-child(1), #studentsTableBody td:nth-child(5),
+        #gbBody td:nth-child(2), #gbBody input[type="text"],
+        #gbCouncilBody td:nth-child(2), #gbFinalBody td:nth-child(2),
+        #numbersTableBody td, #numbersCards .text-2xl, #entryStats .chip,
+        #gsSummaryCards .text-2xl, #gsLevelsBody td, #gsOpsBody td,
+        #assignTableBody td:nth-child(5), #bemPassRate, #bemAvg, #bemCount, #bemExcellent, #genAvg, #genPass, #genTotal {
+            font-family: "Times New Roman", Times, serif !important;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100 text-slate-800" oncontextmenu="return false;">
@@ -593,13 +604,13 @@
         <div class="max-w-[95vw] mx-auto px-4 py-2 flex flex-wrap justify-between items-center text-sm md:text-base font-semibold">
 
             <div class="flex items-center space-x-3 space-x-reverse">
-                <img src="https://www.education.gov.dz/wp-content/uploads/2023/07/mmmmmm.png" 
+                <img src="https://amatti.education.dz/assets/img/logo_white.png" 
                      alt="شعار وزارة التربية الوطنية" 
-                     class="h-12 w-auto object-contain bg-white/10 p-1 border border-white/20"
+                     class="h-12 w-auto object-contain"
                      onerror="this.onerror=null; this.src='https://placehold.co/120x50/0066b2/ffffff?text=التربية+الوطنية';">
-                <div class="flex flex-col">
-                    <span class="text-xs text-blue-100 font-normal">الجمهورية الجزائرية الديمقراطية الشعبية</span>
-                    <span class="text-sm md:text-base font-bold">مديرية التربية للجزائر غرب | متوسطة الشهيد خالد مكاوي -سطاوالي-</span>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-sm md:text-base font-bold">مديرية التربية للجزائر غرب</span>
+                    <span class="text-xs md:text-sm font-semibold text-blue-100">متوسطة الشهيد خالد مكاوي (سطاوالي)</span>
                 </div>
             </div>
             <div class="flex items-center space-x-4 space-x-reverse text-xs md:text-sm mt-2 md:mt-0 flex-wrap gap-2">
@@ -646,7 +657,7 @@
                     <i class="fa-solid fa-users-gear"></i>
                     تسيير المستخدمين
                 </button>
-                <button onclick="triggerAction('schooling')" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 text-sm font-bold shadow-sm transition flex items-center gap-2">
+                <button onclick="triggerAction('schooling')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2 text-sm font-bold shadow-sm transition flex items-center gap-2">
                     <i class="fa-solid fa-graduation-cap"></i>
                     التمدرس
                 </button>
@@ -660,7 +671,7 @@
                         <i class="fa-solid fa-map"></i>
                         الخريطة التربوية
                     </button>
-                    <button onclick="openOfficialDoc('التوزيعات السنوية 2026-2027')" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
+                    <button onclick="openOfficialDoc('التوزيعات السنوية 2026-2027')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-calendar-days"></i>
                         التوزيعات السنوية 2026-2027
                     </button>
@@ -680,6 +691,10 @@
                         <i class="fa-solid fa-user-slash"></i>
                         التلاميذ المشطوبين
                     </button>
+                    <button onclick="navigateTo('general-stats')" class="square-btn bg-cyan-700 hover:bg-cyan-800 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        الإحصائيات العامة
+                    </button>
                 </div>
 
                 <!-- Cards Grid - فقط ملفات المستخدمين ومتابعة الإضرابات مفعّلتان -->
@@ -690,7 +705,7 @@
                         <div class="square-card bg-white p-5 flex flex-col justify-between h-40 border-l border-slate-200 hover:bg-slate-50 cursor-pointer" onclick="triggerAction('schooling')" style="border-radius:0;">
                             <div class="flex justify-between items-start">
                                 <h3 class="font-bold text-slate-800 text-base">التمدرس</h3>
-                                <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl shadow">
+                                <div class="w-12 h-12 rounded-full bg-edu-blue text-white flex items-center justify-center text-xl shadow">
                                     <i class="fa-solid fa-graduation-cap"></i>
                                 </div>
                             </div>
@@ -838,7 +853,7 @@
                                 <i class="fa-solid fa-file-excel"></i> استيراد بيانات الموظفين (Excel)
                             </button>
 <button onclick="openStaffEditor('')" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-user-plus"></i> إضافة موظف</button>
-<button onclick="exportStaffExcel()" class="square-btn bg-indigo-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-export"></i> تصدير بيانات الموظفين</button>
+<button onclick="exportStaffExcel()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-export"></i> تصدير بيانات الموظفين</button>
 <button onclick="deleteAllTeachers()" class="square-btn bg-orange-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-user-slash"></i> حذف جميع الأساتذة</button>
 <button onclick="deleteAllStaff()" class="square-btn bg-red-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-trash-can"></i> حذف جميع الموظفين</button>
                         </div>
@@ -1027,7 +1042,7 @@
                         <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md">
                             <div class="flex justify-between items-start">
                                 <h3 class="font-bold text-slate-800 text-base">الامتحانات الرسمية</h3>
-                                <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl shadow">
+                                <div class="w-12 h-12 rounded-full bg-edu-blue text-white flex items-center justify-center text-xl shadow">
                                     <i class="fa-solid fa-file-pen"></i>
                                 </div>
                             </div>
@@ -1111,7 +1126,7 @@
                                 <div class="text-xs text-slate-500 mt-1">المعدل العام</div>
                             </div>
                             <div class="bg-white border border-slate-200 p-4 text-center">
-                                <div class="text-2xl font-extrabold text-indigo-600" id="bemCount">0</div>
+                                <div class="text-2xl font-extrabold text-edu-blue" id="bemCount">0</div>
                                 <div class="text-xs text-slate-500 mt-1">عدد المترشحين</div>
                             </div>
                             <div class="bg-white border border-slate-200 p-4 text-center">
@@ -1139,7 +1154,7 @@
                             </div>
                             <div class="bg-white border border-slate-200 p-4">
                                 <div class="text-xs text-slate-500">عدد التلاميذ المسجلين</div>
-                                <div class="text-xl font-bold text-indigo-600 mt-1" id="genTotal">0</div>
+                                <div class="text-xl font-bold text-edu-blue mt-1" id="genTotal">0</div>
                             </div>
                         </div>
                         <p class="text-xs text-slate-500 text-center py-6">النتائج العامة تعتمد على بيانات النقاط عند تفعيل حجز النقاط.</p>
@@ -1170,7 +1185,7 @@
                             <button onclick="setTimetableMode('teacher')" id="btnTtTeacher" class="square-btn bg-slate-400 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-chalkboard-user"></i> جدول الأستاذ
                             </button>
-                            <button onclick="generateTimetable()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="generateTimetable()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> توليد الجداول
                             </button>
                             <button onclick="printTimetable()" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
@@ -1249,7 +1264,7 @@
                             <p class="text-xs text-slate-500 mt-1 border-t border-slate-200 pt-1">استيراد التلاميذ (حفظ نهائي تلقائي) · التصفية حسب المستوى والفوج · التفويج الآلي · تعديل البيانات · طباعة القوائم والشهادات</p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <button onclick="autoAssignGroups()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="autoAssignGroups()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-robot"></i> التفويج الآلي
                             </button>
                             <button id="btnEntryCancel" onclick="entryCancelChanges()" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-1 disabled:opacity-50" title="التراجع عن آخر العمليات غير المؤكدة">
@@ -1354,7 +1369,7 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end gap-3 flex-wrap">
-                        <button onclick="printNominalList()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
+                        <button onclick="printNominalList()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-print"></i> طباعة القوائم الاسمية
                         </button>
                         <span class="text-[11px] text-emerald-700 font-bold flex items-center gap-1 ml-auto"><i class="fa-solid fa-circle-check"></i> الحفظ تلقائي ونهائي بمجرد الاستيراد وعند كل تعديل</span>
@@ -1379,7 +1394,7 @@
                             <p class="text-xs text-slate-500 mt-1 border-t border-slate-200 pt-1">قوائم السنة الرابعة متوسط فقط · تسجيل المترشحين · طباعة القائمة الاسمية · تصدير Excel</p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <button onclick="printCandidatesList()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="printCandidatesList()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-print"></i> طباعة القائمة الاسمية للمترشحين
                             </button>
                             <button onclick="exportCandidatesExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
@@ -1517,7 +1532,7 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end gap-3">
-                        <button onclick="printNominalList()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
+                        <button onclick="printNominalList()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-print"></i> طباعة القوائم الاسمية
                         </button>
                         <button onclick="showToast('تم اعتماد حالة أول أكتوبر بنجاح'); saveToDB();" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
@@ -1581,7 +1596,7 @@
                             <button onclick="openAssignModal()" class="square-btn w-full bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3">
                                 <i class="fa-solid fa-plus"></i> إسناد المواد
                             </button>
-                            <button onclick="autoAssignTeachersBySubject()" class="square-btn w-full bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3" title="يسند الأساتذة تلقائياً حسب مادتهم لكل فوج دون تكرار">
+                            <button onclick="autoAssignTeachersBySubject()" class="square-btn w-full bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> إسناد آلي للأساتذة حسب المادة
                             </button>
                             <button onclick="addSubstituteFromSide()" class="square-btn w-full bg-white text-amber-800 px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3" style="border:2px solid #c2410c !important;">
@@ -1671,13 +1686,13 @@
                                     <option value="اللغة الأمازيغية">اللغة الأمازيغية</option>
                                     <option value="اللغة الفرنسية">اللغة الفرنسية</option>
                                     <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
-                                    <option value="التربية الاسلامية">التربية الاسلامية</option>
+                                    <option value="التربية الإسلامية">التربية الإسلامية</option>
                                     <option value="التربية المدنية">التربية المدنية</option>
                                     <option value="التاريخ والجغرافيا">التاريخ والجغرافيا</option>
                                     <option value="الرياضيات">الرياضيات</option>
                                     <option value="علوم الطبيعة والحياة">علوم الطبيعة والحياة</option>
                                     <option value="علوم فيزيائية وتكنولوجيا">علوم فيزيائية وتكنولوجيا</option>
-                                    <option value="الاعلام الالي">الاعلام الالي</option>
+                                    <option value="الإعلام الآلي">الإعلام الآلي</option>
                                     <option value="التربية التشكيلية">التربية التشكيلية</option>
                                     <option value="التربية الموسيقية">التربية الموسيقية</option>
                                     <option value="التربية البدنية والرياضية">التربية البدنية والرياضية</option>
@@ -1831,6 +1846,75 @@
             </div>
 
             <!-- 10. حجز النقاط -->
+
+            <!-- الإحصائيات العامة -->
+            <div id="view-general-stats" class="view-page hidden">
+                <div class="bg-white border border-slate-300 p-4 md:p-6">
+                    <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
+                        <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie"></i> الإحصائيات العامة
+                        </h2>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <select id="gsYearSelect" onchange="renderGeneralStats()" class="text-xs p-2 bg-white border border-slate-300" style="border-radius:0;">
+                                <option value="2026-2027" selected>2026-2027</option>
+                                <option value="2025-2026">2025-2026</option>
+                                <option value="2024-2025">2024-2025</option>
+                            </select>
+                            <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-house"></i> الرئيسية
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات ملخص -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" id="gsSummaryCards"></div>
+
+                    <!-- جداول المستويات -->
+                    <h3 class="font-bold text-sm text-edu-blue mb-2">توزيع التلاميذ حسب المستوى</h3>
+                    <div class="overflow-x-auto border border-slate-200 mb-6">
+                        <table class="w-full text-right text-sm border-collapse">
+                            <thead class="bg-slate-100">
+                                <tr>
+                                    <th class="p-3 border">المستوى</th>
+                                    <th class="p-3 border">عدد الأفواج</th>
+                                    <th class="p-3 border">عدد التلاميذ</th>
+                                    <th class="p-3 border">ذكور</th>
+                                    <th class="p-3 border">إناث</th>
+                                    <th class="p-3 border">النسبة %</th>
+                                    <th class="p-3 border">متوسط الفوج</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gsLevelsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- الرسوم البيانية الدائرية -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6" id="gsPieCharts"></div>
+
+                    <!-- متابعة العمليات -->
+                    <h3 class="font-bold text-sm text-edu-blue mb-2">متابعة العمليات والتسجيلات</h3>
+                    <div class="overflow-x-auto border border-slate-200 mb-4">
+                        <table class="w-full text-right text-sm border-collapse">
+                            <thead class="bg-slate-100">
+                                <tr>
+                                    <th class="p-3 border">العملية</th>
+                                    <th class="p-3 border">العدد / الحالة</th>
+                                    <th class="p-3 border">التفاصيل</th>
+                                    <th class="p-3 border">نسبة الإنجاز</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gsOpsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="flex justify-end gap-3 mt-4">
+                        <button onclick="exportGeneralStatsExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-file-excel"></i> تصدير الإحصائيات
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <div id="view-grade-booking" class="view-page hidden">
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
                     <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
@@ -1846,7 +1930,12 @@
                         <button type="button" id="gbT3" onclick="gbTab(3)" class="square-btn px-5 py-2.5 text-xs font-bold">القرار النهائي</button>
                         <button type="button" id="gbT4" onclick="gbTab(4)" class="square-btn px-5 py-2.5 text-xs font-bold">طباعة كشف النقاط الفردي</button>
                     </div>
-                    <div id="gbFilters" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                    <div id="gbFilters" class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
+                        <div><label class="block text-xs font-bold mb-1">السنة الدراسية</label><select id="gbYear" onchange="gbYearChange()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0">
+                            <option value="2026-2027" selected>2026-2027</option>
+                            <option value="2025-2026">2025-2026</option>
+                            <option value="2024-2025">2024-2025</option>
+                        </select></div>
                         <div id="gbWrapTerm"><label class="block text-xs font-bold mb-1">الفصل</label><select id="gbTerm" onchange="gbRefresh()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                         <div><label class="block text-xs font-bold mb-1">المستوى</label><select id="gbLevel" onchange="gbLevelChange()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                         <div><label class="block text-xs font-bold mb-1">الفوج التربوي</label><select id="gbGroup" onchange="gbRefresh()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
@@ -1857,7 +1946,7 @@
                         <div class="flex flex-wrap gap-2 mb-4">
                             <input type="file" id="gbFile" accept=".xlsx,.xls,.csv" class="hidden" onchange="gbImport(event)">
                             <button onclick="document.getElementById('gbFile').click()" class="square-btn bg-teal-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-import"></i> استيراد نقاط التلاميذ</button>
-                            <button onclick="gbExport()" class="square-btn bg-indigo-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+                            <button onclick="gbExport()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
                             <button onclick="gbPrint()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة وثيقة المراقبة</button>
                         </div>
                         <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
@@ -1875,7 +1964,7 @@
                         </div>
                         <datalist id="gbDecList"><option value="تهنئة"><option value="تشجيع"><option value="لوحة الشرف"><option value="إنذار في العمل"><option value="إنذار في السلوك"><option value="توبيخ"><option value="يستفيد من الدعم"></datalist>
                         <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
-                            <thead><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">عدد المواد</th><th class="border p-2">معدل الفصل</th><th class="border p-2">الترتيب</th><th class="border p-2">قرار المجلس</th><th class="border p-2">الملاحظات</th></tr></thead>
+                            <thead id="gbCouncilHead"><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">معدل الفصل</th><th class="border p-2">الترتيب</th><th class="border p-2">قرار المجلس</th><th class="border p-2">الملاحظات</th></tr></thead>
                             <tbody id="gbCouncilBody"></tbody></table></div>
                     </div>
 
@@ -2513,13 +2602,13 @@
                                 <option value="اللغة الأمازيغية">اللغة الأمازيغية</option>
                                 <option value="اللغة الفرنسية">اللغة الفرنسية</option>
                                 <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
-                                <option value="التربية الاسلامية">التربية الاسلامية</option>
+                                <option value="التربية الإسلامية">التربية الإسلامية</option>
                                 <option value="التربية المدنية">التربية المدنية</option>
                                 <option value="التاريخ والجغرافيا">التاريخ والجغرافيا</option>
                                 <option value="الرياضيات">الرياضيات</option>
                                 <option value="علوم الطبيعة والحياة">علوم الطبيعة والحياة</option>
                                 <option value="علوم فيزيائية وتكنولوجيا">علوم فيزيائية وتكنولوجيا</option>
-                                <option value="الاعلام الالي">الاعلام الالي</option>
+                                <option value="الإعلام الآلي">الإعلام الآلي</option>
                                 <option value="التربية التشكيلية">التربية التشكيلية</option>
                                 <option value="التربية الموسيقية">التربية الموسيقية</option>
                                 <option value="التربية البدنية والرياضية">التربية البدنية والرياضية</option>
@@ -2694,7 +2783,7 @@
                         </table>
                     </div>
                     <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-slate-200">
-                        <button onclick="printSchoolCertificate()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 text-xs font-bold flex items-center gap-2">
+                        <button onclick="printSchoolCertificate()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2.5 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-certificate"></i> طباعة الشهادة المدرسية 2026/2027
                         </button>
                         <button onclick="saveEditStudent()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
@@ -2761,7 +2850,7 @@
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-lg font-bold text-edu-blue">محضر تنصيب</h3>
                 <div class="flex gap-2">
-                    <button onclick="window.print()" class="square-btn bg-indigo-600 text-white px-4 py-1.5 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة</button>
+                    <button onclick="window.print()" class="square-btn bg-edu-blue text-white px-4 py-1.5 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة</button>
                     <button onclick="closeInstallationPrint()" class="square-btn bg-slate-300 px-4 py-1.5 text-xs font-bold">إغلاق</button>
                 </div>
             </div>
@@ -2955,6 +3044,7 @@
             else if (viewId === 'pedagogical-map') renderPedagogicalMap();
             else if (viewId === 'timetable') { setTimetableMode(timetableMode || 'student'); renderTimetableView(); }
             else if (viewId === 'numbers') renderNumbersView();
+            else if (viewId === 'general-stats' && typeof renderGeneralStats === 'function') renderGeneralStats();
             else if (viewId === 'official-exams') { examsPage = 1; renderOfficialExams(); }
             try { refreshAllGroupFilters(); } catch (e) {}
         }
@@ -3491,8 +3581,8 @@
         }
         const CURRICULUM_SUBJECTS = [
             'اللغة العربية', 'اللغة الأمازيغية', 'اللغة الفرنسية', 'اللغة الإنجليزية',
-            'التربية الاسلامية', 'التربية المدنية', 'التاريخ والجغرافيا', 'الرياضيات',
-            'علوم الطبيعة والحياة', 'علوم فيزيائية وتكنولوجيا', 'الاعلام الالي',
+            'التربية الإسلامية', 'التربية المدنية', 'التاريخ والجغرافيا', 'الرياضيات',
+            'علوم الطبيعة والحياة', 'علوم فيزيائية وتكنولوجيا', 'الإعلام الآلي',
             'التربية التشكيلية', 'التربية الموسيقية', 'التربية البدنية والرياضية'
         ];
 
@@ -4404,7 +4494,7 @@
                 stats.innerHTML = card('إجمالي مترشحي الرابعة متوسط', all.length, 'text-edu-blue')
                     + card('المسجلون', reg, 'text-emerald-700')
                     + card('غير المسجلين', all.length - reg, 'text-red-800')
-                    + card('نسبة التسجيل', pct + '%', 'text-indigo-600')
+                    + card('نسبة التسجيل', pct + '%', 'text-edu-blue')
                     + card('ذكور', males, 'text-slate-700')
                     + card('إناث', all.length - males, 'text-slate-700');
             }
@@ -4690,13 +4780,14 @@
             const role = document.getElementById('filterRole').value;
             const subject = document.getElementById('filterSubject').value;
             const search = document.getElementById('filterSearch').value.trim().toLowerCase();
+            const norm = (typeof normSubj === 'function') ? normSubj : (s => String(s||'').trim());
             filteredUsers = usersData.filter(u => {
                 const matchRole = !role || u.role === role;
-                const matchSubject = !subject || u.subject === subject;
+                const matchSubject = !subject || norm(u.subject || '') === norm(subject) || (u.subject || '') === subject;
                 const matchSearch = !search || 
                     (u.name && u.name.toLowerCase().includes(search)) || 
                     (u.surname && u.surname.toLowerCase().includes(search)) || 
-                    (u.id && u.id.includes(search));
+                    (u.id && String(u.id).includes(search));
                 return matchRole && matchSubject && matchSearch;
             });
             currentPage = 1;
@@ -5221,14 +5312,14 @@
             'اللغة الفرنسية': 3,
             'اللغة الإنجليزية': 3,
             'التربية الإسلامية': 1,
-            'التربية الاسلامية': 1,
+            'التربية الإسلامية': 1,
             'التربية المدنية': 1,
             'التاريخ والجغرافيا': 3,
             'الرياضيات': 4,
             'علوم الطبيعة والحياة': 3,
             'علوم فيزيائية وتكنولوجيا': 3,
             'الإعلام الآلي': 1,
-            'الاعلام الالي': 1,
+            'الإعلام الآلي': 1,
             'التربية التشكيلية': 1,
             'التربية الموسيقية': 1,
             'التربية البدنية والرياضية': 2
@@ -6211,7 +6302,7 @@
                         <i class="fa-solid fa-file-export"></i> تصدير قاعدة البيانات
                     </button>
                     <div class="or-circle">or</div>
-                    <label class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 text-sm font-bold flex items-center gap-2 cursor-pointer">
+                    <label class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-6 py-3 text-sm font-bold flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-file-import"></i> استيراد قاعدة البيانات
                         <input type="file" accept=".json,application/json" class="hidden" onchange="importUnifiedDB(event)">
                     </label>
@@ -6505,6 +6596,7 @@
             role: pick(r, ['الصفة', 'الرتبة', 'الوظيفة', 'المنصب', 'الصفة الرتبة', 'role', 'grade', 'fonction']),
             subject, ccp: toAsciiDigits(pick(r, ['رقم الحساب البريدي', 'الحساب البريدي', 'رقم الحساب', 'ccp']))
           };
+          if (o.subject && typeof normalizeSubject === 'function') o.subject = normalizeSubject(o.subject);
           if (!o.role) o.role = subject ? 'أستاذ تعليم متوسط' : 'عون إداري';
           if (!o.id) o.id = hashId(nz(surname + name + o.birthDate));
           const ex = usersData.find(u => String(u.id) === String(o.id) || (nz(u.surname + u.name) === nz(surname + name) && (u.birthDate || '') === (o.birthDate || '')));
@@ -6533,6 +6625,8 @@
   window.swSave = function () {
     const g = k => $('sw_' + k).value.trim(), o = {}, msg = $('swMsg');
     ['id', 'surname', 'name', 'birthDate', 'birthPlace', 'address', 'phone', 'ccp', 'role', 'subject'].forEach(k => o[k] = g(k));
+    if (o.subject && typeof normSubj === 'function') o.subject = normSubj(o.subject);
+    else if (o.subject && typeof normalizeSubject === 'function') o.subject = normalizeSubject(o.subject);
     const say = (t, ok) => { msg.textContent = t; msg.className = 'text-xs font-bold mb-3 p-2 ' + (ok ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'); };
     if (!o.surname && !o.name) { say('أدخل اللقب أو الاسم', false); return; }
     if (!o.id) o.id = 'USR-' + Date.now();
@@ -6552,9 +6646,10 @@
   const _save = window.saveToDB;
   window.saveToDB = function () { _save(); try { localStorage.setItem(LS.g, JSON.stringify(gradesData)); localStorage.setItem(LS.c, JSON.stringify(councilData)); localStorage.setItem(LS.f, JSON.stringify(finalData)); localStorage.setItem(LS.k, JSON.stringify(coefData)); } catch (e) {} };
   let _gt; const autoSave = () => { clearTimeout(_gt); const b = $('gbAuto'); if (b) b.textContent = '… جارٍ الحفظ'; _gt = setTimeout(() => { window.saveToDB(); const b2 = $('gbAuto'); if (b2) b2.textContent = '✓ تم الحفظ تلقائياً'; }, 350); };
-  const DEF_COEF = { 'اللغة العربية': 5, 'الرياضيات': 4, 'اللغة الفرنسية': 3, 'اللغة الإنجليزية': 2, 'التاريخ والجغرافيا': 2, 'علوم الطبيعة والحياة': 2, 'علوم فيزيائية وتكنولوجيا': 2, 'التربية الاسلامية': 2, 'اللغة الأمازيغية': 2 };
+  const DEF_COEF = { 'اللغة العربية': 5, 'الرياضيات': 4, 'اللغة الفرنسية': 3, 'اللغة الإنجليزية': 2, 'التاريخ والجغرافيا': 2, 'علوم الطبيعة والحياة': 2, 'علوم فيزيائية وتكنولوجيا': 2, 'التربية الإسلامية': 2, 'اللغة الأمازيغية': 2 };
   const coef = s => +(coefData[s] != null ? coefData[s] : (DEF_COEF[s] || 1));
-  const gk = (t, s, id) => t + '|' + s + '|' + id;
+  let currentGbYear = '2026-2027';
+  const gk = (t, s, id) => (typeof currentGbYear !== 'undefined' && currentGbYear ? currentGbYear + '|' : '') + t + '|' + s + '|' + id;
   const num = v => { if (v === '' || v == null) return ''; const x = parseFloat(toAsciiDigits(v).replace(',', '.')); return isNaN(x) ? '' : x; };
   const f2 = v => (v === '' || v == null || isNaN(v)) ? '' : (Math.round(v * 100) / 100).toFixed(2);
   const avg = e => (e && e.c !== '' && e.h !== '' && e.e !== '' && e.c != null && e.h != null && e.e != null) ? (((+e.c + +e.h) / 2) + 2 * +e.e) / 3 : '';
@@ -6818,7 +6913,7 @@
       '<div class="flex flex-wrap items-end gap-3 mb-4"><div><label class="block text-xs font-bold mb-1">الفصل</label><select id="bkTerm" class="border border-slate-300 p-2 text-xs">' + TERMS.map(t => '<option>' + t + '</option>').join('') + '</select></div>' +
       '<button onclick="bkAll()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-download"></i> تحميل جميع الملفات (' + bkNames.length + ')</button></div>' +
       '<table class="w-full text-xs text-right border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2">الأستاذ</th><th class="border p-2">الأفواج والمواد المسندة</th><th class="border p-2">تحميل</th></tr></thead><tbody>' +
-      bkNames.map((n, i) => { const A = assignmentsData.filter(a => a.teacher === n); return '<tr><td class="border p-2 font-bold">' + h(n) + '</td><td class="border p-2">' + A.map(a => h(gl(a.level, a.group) + ' — ' + a.subject)).join('<br>') + '</td><td class="border p-2 text-center"><button onclick="bkOne(' + i + ')" class="square-btn bg-indigo-600 text-white px-3 py-1 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تحميل</button></td></tr>'; }).join('') + '</tbody></table>', { w: 1000 });
+      bkNames.map((n, i) => { const A = assignmentsData.filter(a => a.teacher === n); return '<tr><td class="border p-2 font-bold">' + h(n) + '</td><td class="border p-2">' + A.map(a => h(gl(a.level, a.group) + ' — ' + a.subject)).join('<br>') + '</td><td class="border p-2 text-center"><button onclick="bkOne(' + i + ')" class="square-btn bg-edu-blue text-white px-3 py-1 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تحميل</button></td></tr>'; }).join('') + '</tbody></table>', { w: 1000 });
   };
   window.bkOne = i => teacherBook(bkNames[i], $('bkTerm').value);
   window.bkAll = () => { bkNames.forEach((n, i) => setTimeout(() => teacherBook(n, $('bkTerm') ? $('bkTerm').value : TERMS[0]), i * 700)); toast('جاري تحميل ' + bkNames.length + ' ملف'); };
@@ -6863,128 +6958,340 @@
   };
 
 
-  /* ---------- إسناد آلي للأساتذة حسب المادة (بدون تكرار) ---------- */
-  window.autoAssignTeachersBySubject = function () {
-    const year = (($('assignSideYear') || {}).value) || S.year;
-    const groupFilter = (($('assignSideGroup') || {}).value) || '';
-    const teachers = usersData.filter(isTeacher);
-    if (!teachers.length) {
-      toast('لا يوجد أساتذة — استورد بيانات الموظفين أولاً');
-      return;
+  /* ========== توسيعات: إسناد آلي + توحيد المواد + إحصائيات عامة + سنوات + قرارات المجالس ========== */
+  const OFFICIAL_SUBJS = ['اللغة العربية','اللغة الأمازيغية','اللغة الفرنسية','اللغة الإنجليزية','التربية الإسلامية','التربية المدنية','التاريخ والجغرافيا','الرياضيات','علوم الطبيعة والحياة','علوم فيزيائية وتكنولوجيا','الإعلام الآلي','التربية التشكيلية','التربية الموسيقية','التربية البدنية والرياضية'];
+  function normSubj(s) {
+    if (!s) return '';
+    if (typeof normalizeSubject === 'function') return normalizeSubject(s);
+    const t = String(s).trim().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه');
+    if (/عربي/.test(t) && !/امازيغ|أمازيغ/.test(t)) return 'اللغة العربية';
+    if (/امازيغ|أمازيغ/.test(t)) return 'اللغة الأمازيغية';
+    if (/فرنس/.test(t)) return 'اللغة الفرنسية';
+    if (/انجل|إنجل/.test(t)) return 'اللغة الإنجليزية';
+    if (/اسلام|إسلام/.test(t)) return 'التربية الإسلامية';
+    if (/مدني/.test(t) && !/بدني/.test(t)) return 'التربية المدنية';
+    if (/تاريخ|جغراف/.test(t)) return 'التاريخ والجغرافيا';
+    if (/رياضيات/.test(t) || (/رياض/.test(t) && !/بدني/.test(t))) return 'الرياضيات';
+    if (/طبيعة|حياة/.test(t)) return 'علوم الطبيعة والحياة';
+    if (/فيزي|تكنو/.test(t)) return 'علوم فيزيائية وتكنولوجيا';
+    if (/اعلام|إعلام|آلي|الي/.test(t)) return 'الإعلام الآلي';
+    if (/تشكي/.test(t)) return 'التربية التشكيلية';
+    if (/موسيق/.test(t)) return 'التربية الموسيقية';
+    if (/بدني|رياض/.test(t)) return 'التربية البدنية والرياضية';
+    return String(s).trim();
+  }
+  // توحيد قائمة المواد الرسمية في المنصة
+  try {
+    if (typeof CURRICULUM_SUBJECTS !== 'undefined') {
+      CURRICULUM_SUBJECTS.length = 0;
+      OFFICIAL_SUBJS.forEach(s => CURRICULUM_SUBJECTS.push(s));
     }
+  } catch(e) {}
+
+  /* إسناد آلي للأساتذة حسب المادة — بدون تكرار في الجدول */
+  window.autoAssignTeachersBySubject = function () {
+    const year = ($('assignSideYear') || {}).value || S.year || '2026-2027';
+    const groupFilter = ($('assignSideGroup') || {}).value || '';
+    const teachers = (usersData || []).filter(u => typeof isTeacherUser === 'function' ? isTeacherUser(u) : !!u.subject);
+    if (!teachers.length) { toast('لا يوجد أساتذة في ملفات المستخدمين — استورد البيانات أولاً'); return; }
+    // خريطة مادة → قائمة أساتذة (بدون تكرار)
     const bySubj = {};
     teachers.forEach(u => {
-      const raw = String(u.subject || '').trim();
-      if (!raw || nz(raw) === nz('إدارة')) return;
-      let key = CURRICULUM_SUBJECTS.find(cs => nz(cs) === nz(raw) || nz(raw).includes(nz(cs)) || nz(cs).includes(nz(raw)));
-      if (!key) key = raw;
-      if (!bySubj[key]) bySubj[key] = [];
-      bySubj[key].push(u);
+      const sub = normSubj(u.subject || '');
+      if (!sub || sub === 'إدارة') return;
+      if (!bySubj[sub]) bySubj[sub] = [];
+      const name = ((u.surname || '') + ' ' + (u.name || '')).trim();
+      if (name && !bySubj[sub].some(t => t.name === name)) bySubj[sub].push({ id: u.id, name, subject: sub });
     });
-    const targets = [];
+    // الأفواج المستهدفة
+    let targets = [];
     if (groupFilter) {
-      const parts = groupFilter.split('-');
-      const l = parts[0], g = parts[1];
-      if (l && g) targets.push({ level: l, group: String(g) });
+      const [l, g] = groupFilter.split('-');
+      targets.push({ level: l, group: g });
     } else {
       LV.forEach(l => {
-        const n = typeof getGroupCount === 'function' ? getGroupCount(l) : 4;
+        const n = (typeof getGroupCount === 'function' ? getGroupCount(l) : 4);
         for (let i = 1; i <= n; i++) targets.push({ level: l, group: String(i) });
       });
     }
-    if (!targets.length) {
-      toast('لا توجد أفواج للإسناد — اختر فوجاً أو أدخل تلاميذ/خريطة تربوية');
-      return;
-    }
-    let added = 0, skipped = 0, noTeacher = 0;
-    const rr = {};
-    const existsAssign = (level, group, subject) =>
-      assignmentsData.some(a =>
-        a.level === level &&
-        String(a.group) === String(group) &&
-        (a.subject || '') === subject &&
-        (a.year || S.year) === year
-      );
+    let added = 0, updated = 0;
     targets.forEach(({ level, group }) => {
-      CURRICULUM_SUBJECTS.forEach(subj => {
-        if (existsAssign(level, group, subj)) {
-          skipped++;
-          return;
+      OFFICIAL_SUBJS.forEach(subj => {
+        const pool = bySubj[subj] || [];
+        if (!pool.length) return;
+        // لا تكرار: إن وُجد إسناد لهذه المادة+الفوج+السنة لا نضيف
+        const existingIdx = assignmentsData.findIndex(a =>
+          a.level === level && String(a.group) === String(group) &&
+          normSubj(a.subject) === subj && (a.year || S.year) === year
+        );
+        // توزيع دائري حسب عدد الأفواج لتجنب نفس الأستاذ لكل الأفواج إن أمكن
+        const pick = pool[(parseInt(group, 10) - 1) % pool.length];
+        if (existingIdx >= 0) {
+          if (!assignmentsData[existingIdx].teacher) {
+            assignmentsData[existingIdx].teacher = pick.name;
+            assignmentsData[existingIdx].subject = subj;
+            updated++;
+          }
+        } else {
+          assignmentsData.push({
+            level, group: String(group), subject: subj,
+            teacher: pick.name, year, isResponsible: false, responsible: ''
+          });
+          added++;
         }
-        let pool = bySubj[subj];
-        if (!pool || !pool.length) {
-          const fk = Object.keys(bySubj).find(k => nz(k) === nz(subj) || nz(k).includes(nz(subj)) || nz(subj).includes(nz(k)));
-          if (fk) pool = bySubj[fk];
-        }
-        if (!pool || !pool.length) {
-          noTeacher++;
-          return;
-        }
-        if (rr[subj] == null) rr[subj] = 0;
-        const u = pool[rr[subj] % pool.length];
-        rr[subj]++;
-        const teacherName = ((u.surname || '') + ' ' + (u.name || '')).trim();
-        assignmentsData.push({
-          level,
-          group: String(group),
-          subject: subj,
-          teacher: teacherName,
-          responsible: teacherName,
-          teacherId: u.id || '',
-          year,
-          isResponsible: false
-        });
-        added++;
       });
     });
-    if (added === 0) {
-      if (skipped && !noTeacher) toast('جميع المواد مسندة مسبقاً — لا تكرار في الجدول');
-      else if (noTeacher) toast('لا يوجد أساتذة بمواد مطابقة لمواد المنهاج — راجع عمود المادة في ملفات الموظفين');
-      else toast('تعذّر الإسناد الآلي');
-      return;
-    }
-    saveToDB();
-    if (typeof renderAssignSubjectsTable === 'function') renderAssignSubjectsTable();
-    const extra = [];
-    if (skipped) extra.push('تُجاهل مكرر: ' + skipped);
-    if (noTeacher) extra.push('مواد بلا أستاذ: ' + noTeacher);
-    toast('إسناد آلي حسب المادة: أُضيف ' + added + (extra.length ? ' · ' + extra.join(' · ') : ''));
-  };
-
-  /* منع التكرار عند الإسناد اليدوي أيضاً */
-  const _saveAssignmentOrig = window.saveAssignment;
-  window.saveAssignment = function () {
-    const teacherVal = (document.getElementById('assignTeacherSelect') || {}).value || '';
-    const groupVal = (document.getElementById('assignGroupSelect') || {}).value || '';
-    if (!teacherVal || !groupVal) {
-      toast('يرجى اختيار الأستاذ والفوج');
-      return;
-    }
-    const parts = teacherVal.split('|');
-    const id = parts[0] || '';
-    const teacherName = parts[1] || '';
-    const subject = parts[2] || '';
-    const gp = groupVal.split('-');
-    const level = gp[0], group = gp[1];
-    const yearEl = document.getElementById('assignSideYear');
-    const year = (yearEl && yearEl.value) ? yearEl.value : S.year;
-    const exists = assignmentsData.some(a =>
-      a.level === level &&
-      String(a.group) === String(group) &&
-      (a.subject || '') === (subject || '') &&
-      (a.year || S.year) === year
-    );
-    if (exists) {
-      toast('هذه المادة مسندة مسبقاً لهذا الفوج — لا تكرار');
-      return;
-    }
-    assignmentsData.push({
-      level, group, subject: subject || '', teacher: teacherName || '', responsible: teacherName || '', teacherId: id, year
+    // تنظيف التكرارات المحتملة (مادة مكررة بنفس الفوج)
+    const seen = new Set();
+    assignmentsData = assignmentsData.filter(a => {
+      const k = (a.year || S.year) + '|' + a.level + '|' + a.group + '|' + normSubj(a.subject);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      a.subject = normSubj(a.subject);
+      return true;
     });
     saveToDB();
-    if (typeof renderAssignSubjectsTable === 'function') renderAssignSubjectsTable();
-    if (typeof closeAssignModal === 'function') closeAssignModal();
-    toast('تم إسناد المادة بنجاح');
+    renderAssignSubjectsTable();
+    toast('الإسناد الآلي: جديد ' + added + ' · محدّث ' + updated + ' — بدون تكرار');
+  };
+
+  /* تحسين عرض جدول الإسناد: توحيد المواد ومنع التكرار */
+  const _renderAssign = window.renderAssignSubjectsTable;
+  window.renderAssignSubjectsTable = function () {
+    // تطبيع المواد الموجودة
+    assignmentsData.forEach(a => { a.subject = normSubj(a.subject); });
+    // إزالة التكرار الصريح
+    const seen = new Set();
+    const cleaned = [];
+    assignmentsData.forEach(a => {
+      const k = (a.year || S.year) + '|' + a.level + '|' + a.group + '|' + a.subject;
+      if (seen.has(k)) return;
+      seen.add(k);
+      cleaned.push(a);
+    });
+    if (cleaned.length !== assignmentsData.length) {
+      assignmentsData.length = 0;
+      cleaned.forEach(a => assignmentsData.push(a));
+      saveToDB();
+    }
+    if (typeof _renderAssign === 'function') _renderAssign();
+    else {
+      // fallback مبسّط
+      const tbody = $('assignTableBody');
+      if (!tbody) return;
+      const yearFilter = ($('assignSideYear') || {}).value || '';
+      const groupFilter = ($('assignSideGroup') || {}).value || '';
+      let list = assignmentsData.slice();
+      if (yearFilter) list = list.filter(a => (a.year || S.year) === yearFilter);
+      if (groupFilter) {
+        const [l, g] = groupFilter.split('-');
+        list = list.filter(a => a.level === l && String(a.group) === String(g));
+        const have = new Set(list.map(a => a.subject));
+        OFFICIAL_SUBJS.forEach(s => {
+          if (!have.has(s)) list.push({ level: l, group: g, subject: s, teacher: '', year: yearFilter || S.year, _placeholder: true });
+        });
+      }
+      tbody.innerHTML = list.map(a => {
+        const i = a._placeholder ? -1 : assignmentsData.indexOf(a);
+        return '<tr class="border-b hover:bg-slate-50"><td class="p-3 border font-bold text-edu-blue">' + gl(a.level, a.group) + '</td><td class="p-3 border font-semibold">' + h(a.subject) + '</td><td class="p-3 border">' + (a.teacher ? h(a.teacher) : '<span class="text-slate-400">غير مسند</span>') + '</td><td class="p-3 border text-center">—</td><td class="p-3 border font-mono text-center">' + (a.year || S.year) + '</td><td class="p-3 border text-center">' + (i >= 0 ? '<button onclick="removeAssignment(' + i + ')" class="square-btn bg-red-500 text-white px-2 py-1 text-xs"><i class="fa-solid fa-trash-can"></i></button>' : '') + '</td></tr>';
+      }).join('') || '<tr><td colspan="6" class="text-center p-6 text-slate-500">اختر الفوج من القائمة الجانبية</td></tr>';
+    }
+  };
+
+  /* تصفية الموظفين حسب المادة مع التطبيع */
+  const _filterUsers = window.filterUsers;
+  window.filterUsers = function () {
+    if (typeof _filterUsers === 'function') {
+      // نطبّق التصفية اليدوية للمواد بعد استدعاء الأصلي إن أمكن
+      const subj = ($('filterSubject') || {}).value || '';
+      if (subj) {
+        // استدعاء الأصلي أولاً ثم إعادة تصفية المادة
+        const role = ($('filterRole') || {}).value || '';
+        const q = (($('filterSearch') || {}).value || '').trim().toLowerCase();
+        filteredUsers = usersData.filter(u => {
+          if (role && u.role !== role) return false;
+          if (subj && normSubj(u.subject || '') !== normSubj(subj) && (u.subject || '') !== subj) return false;
+          if (q) {
+            const hay = ((u.surname||'') + ' ' + (u.name||'') + ' ' + (u.id||'') + ' ' + (u.subject||'')).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        currentPage = 1;
+        if (typeof renderUsersTable === 'function') renderUsersTable();
+        return;
+      }
+      _filterUsers();
+    }
+  };
+
+  /* ---- حجز النقاط: دعم السنة الدراسية ---- */
+  const origGk = (t, s, id) => t + '|' + s + '|' + id;
+  // نعيد تعريف مفتاح النقاط ليشمل السنة
+  window.gbYearChange = function () {
+    currentGbYear = ($('gbYear') || {}).value || '2026-2027';
+    gbRefresh();
+  };
+  // تغليف gk داخل سياق السنة
+  const yearGk = (t, s, id) => currentGbYear + '|' + t + '|' + s + '|' + id;
+  // عند التهيئة
+  const _gbInit = window.gbInit;
+  window.gbInit = function () {
+    if ($('gbYear')) currentGbYear = $('gbYear').value || '2026-2027';
+    if (typeof _gbInit === 'function') _gbInit();
+    // ملء المواد الرسمية فقط
+    if ($('gbSubject')) {
+      $('gbSubject').innerHTML = OFFICIAL_SUBJS.map(s => '<option>' + s + '</option>').join('');
+    }
+  };
+
+  /* قرارات مجالس الأقسام: عرض جميع المواد + معدل الفصل */
+  window.gbRenderCouncil = function () {
+    const t = ($('gbTerm') || {}).value || TERMS[0];
+    const L = gbList();
+    const tb = $('gbCouncilBody');
+    const thead = $('gbCouncilHead');
+    if (!tb) return;
+    if (!L.length) {
+      tb.innerHTML = '<tr><td colspan="20" class="p-6 text-center text-slate-500">لا يوجد تلاميذ في هذا الفوج.</td></tr>';
+      return;
+    }
+    // أعمدة المواد
+    const subs = OFFICIAL_SUBJS.slice();
+    if (thead) {
+      thead.innerHTML = '<tr class="bg-slate-100">' +
+        '<th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th>' +
+        subs.map(s => '<th class="border p-1 text-[10px] min-w-[52px]">' + h(s.replace('اللغة ','').replace('التربية ','').replace('علوم ','').slice(0, 10)) + '</th>').join('') +
+        '<th class="border p-2 font-extrabold text-edu-blue">معدل الفصل</th><th class="border p-2">الترتيب</th><th class="border p-2">قرار المجلس</th><th class="border p-2">الملاحظات</th></tr>';
+    }
+    const rk = rankMap(L, id => termAvg(t, id));
+    tb.innerHTML = L.map((st, i) => {
+      const m = termAvg(t, st.id);
+      const c = councilData[t + '|' + st.id] || {};
+      const subCells = subs.map(s => {
+        const av = avg(gradesData[gk(t, s, st.id)]);
+        return '<td class="border p-1 text-center text-xs ' + (av !== '' && av < 10 ? 'text-red-600 font-bold' : '') + '">' + (av === '' ? '—' : f2(av)) + '</td>';
+      }).join('');
+      return '<tr class="border-b"><td class="border p-2 text-center">' + (i + 1) + '</td>' +
+        '<td class="border p-2 font-mono bg-slate-50">' + h(st.id) + '</td>' +
+        '<td class="border p-2 bg-slate-50">' + h(st.surname) + '</td>' +
+        '<td class="border p-2 bg-slate-50">' + h(st.name) + '</td>' +
+        subCells +
+        '<td class="border p-2 text-center font-extrabold ' + (m !== '' && m < 10 ? 'text-red-600' : 'text-emerald-700') + '">' + f2(m) + '</td>' +
+        '<td class="border p-2 text-center">' + (rk[st.id] || '—') + '</td>' +
+        '<td class="border p-1"><input list="gbDecList" value="' + h(c.d || '') + '" data-id="' + h(st.id) + '" data-f="d" oninput="gbCouncil(this)" class="w-full border border-slate-300 p-1 text-xs"></td>' +
+        '<td class="border p-1"><input value="' + h(c.o || '') + '" data-id="' + h(st.id) + '" data-f="o" oninput="gbCouncil(this)" class="w-full border border-slate-300 p-1 text-xs"></td></tr>';
+    }).join('');
+  };
+
+  /* ---- الإحصائيات العامة ---- */
+  function pieSVG(pct, color, label) {
+    const r = 42, c = 2 * Math.PI * r;
+    const dash = Math.max(0, Math.min(100, pct)) / 100 * c;
+    return '<div class="bg-white border border-slate-200 p-4 text-center">' +
+      '<svg width="110" height="110" viewBox="0 0 110 110" class="mx-auto">' +
+      '<circle cx="55" cy="55" r="' + r + '" fill="none" stroke="#e2e8f0" stroke-width="12"/>' +
+      '<circle cx="55" cy="55" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="12" stroke-dasharray="' + dash + ' ' + c + '" stroke-linecap="round" transform="rotate(-90 55 55)"/>' +
+      '<text x="55" y="58" text-anchor="middle" font-family="Times New Roman,serif" font-size="16" font-weight="bold" fill="#0f172a">' + pct.toFixed(0) + '%</text>' +
+      '</svg><div class="text-xs font-bold text-slate-700 mt-1">' + label + '</div></div>';
+  }
+  window.renderGeneralStats = function () {
+    const year = ($('gsYearSelect') || {}).value || '2026-2027';
+    const tot = studentsData.length || 0;
+    const males = studentsData.filter(s => String(s.gender || '').includes('ذكر')).length;
+    const females = tot - males;
+    const struck = (struckStudents || []).length;
+    const staff = (usersData || []).length;
+    const teachers = (usersData || []).filter(u => typeof isTeacherUser === 'function' ? isTeacherUser(u) : !!u.subject).length;
+    const assigned = (assignmentsData || []).filter(a => a.teacher).length;
+    const fourth = studentsData.filter(s => normalizeLevel(s.level) === 'رابعة');
+    const bemReg = fourth.filter(s => s.examReg === 'مسجل').length;
+    // بطاقات
+    const cards = $('gsSummaryCards');
+    if (cards) {
+      const chip = (title, val, color) => '<div class="bg-white border border-slate-200 p-4 text-center"><div class="text-2xl font-extrabold font-numbers" style="color:' + color + '">' + val + '</div><div class="text-xs text-slate-500 mt-1">' + title + '</div></div>';
+      cards.innerHTML = chip('إجمالي التلاميذ', tot, '#0066b2') + chip('الموظفون / الأساتذة', staff + ' / ' + teachers, '#047857') + chip('إسنادات المواد', assigned, '#0d9488') + chip('المشطوبون', struck, '#b91c1c');
+    }
+    // جدول المستويات
+    const tbody = $('gsLevelsBody');
+    if (tbody) {
+      let rows = '';
+      LV.forEach(l => {
+        const A = studentsData.filter(s => normalizeLevel(s.level) === l);
+        const m = A.filter(s => String(s.gender || '').includes('ذكر')).length;
+        const n = typeof getGroupCount === 'function' ? getGroupCount(l) : Math.max(1, ...A.map(s => parseInt(s.group,10)||0));
+        const pct = tot ? (A.length * 100 / tot) : 0;
+        const avgG = n ? (A.length / n) : 0;
+        rows += '<tr><td class="p-3 border font-bold">' + l + '</td><td class="p-3 border text-center font-numbers">' + n + '</td><td class="p-3 border text-center font-numbers font-bold">' + A.length + '</td><td class="p-3 border text-center font-numbers">' + m + '</td><td class="p-3 border text-center font-numbers">' + (A.length - m) + '</td><td class="p-3 border text-center font-numbers">' + pct.toFixed(1) + '%</td><td class="p-3 border text-center font-numbers">' + avgG.toFixed(1) + '</td></tr>';
+      });
+      tbody.innerHTML = rows || '<tr><td colspan="7" class="p-6 text-center text-slate-500">لا توجد بيانات تلاميذ</td></tr>';
+    }
+    // دوائر نسبية
+    const pies = $('gsPieCharts');
+    if (pies) {
+      const fPct = tot ? (females * 100 / tot) : 0;
+      const mPct = tot ? (males * 100 / tot) : 0;
+      const bemPct = fourth.length ? (bemReg * 100 / fourth.length) : 0;
+      const assignPct = OFFICIAL_SUBJS.length && LV.length ? Math.min(100, assigned / (OFFICIAL_SUBJS.length * Math.max(1, LV.reduce((a,l)=>a+(typeof getGroupCount==='function'?getGroupCount(l):4),0))) * 100) : 0;
+      // تقدير إنجاز حجز النقاط
+      let gradeKeys = 0, gradeFilled = 0;
+      try {
+        Object.keys(gradesData || {}).forEach(k => {
+          gradeKeys++;
+          const e = gradesData[k];
+          if (e && (e.c !== '' || e.h !== '' || e.e !== '')) gradeFilled++;
+        });
+      } catch(e) {}
+      const gradePct = gradeKeys ? (gradeFilled * 100 / gradeKeys) : 0;
+      pies.innerHTML =
+        pieSVG(mPct, '#0066b2', 'نسبة الذكور') +
+        pieSVG(fPct, '#0d9488', 'نسبة الإناث') +
+        pieSVG(bemPct, '#b45309', 'تسجيلات شهادة التعليم المتوسط') +
+        pieSVG(assignPct, '#047857', 'نسبة إسناد المواد') +
+        pieSVG(gradePct, '#0369a1', 'تقدم حجز النقاط') +
+        pieSVG(struck && tot ? (struck * 100 / (tot + struck)) : 0, '#991b1b', 'نسبة المشطوبين');
+    }
+    // جدول العمليات
+    const ops = $('gsOpsBody');
+    if (ops) {
+      const parentsN = (parentsData || []).length;
+      const strikesN = (strikesData || []).length;
+      const grantNote = 'قيد التفعيل';
+      ops.innerHTML =
+        '<tr><td class="p-3 border font-bold">الدخول المدرسي (التلاميذ)</td><td class="p-3 border font-numbers">' + tot + '</td><td class="p-3 border">مستوردون ومحفوظون</td><td class="p-3 border font-numbers">' + (tot ? '100%' : '0%') + '</td></tr>' +
+        '<tr><td class="p-3 border font-bold">إسناد المواد</td><td class="p-3 border font-numbers">' + assigned + '</td><td class="p-3 border">إسناد فعّال للأساتذة</td><td class="p-3 border font-numbers">' + assignPct.toFixed(0) + '%</td></tr>' +
+        '<tr><td class="p-3 border font-bold">الامتحانات الرسمية (BEM)</td><td class="p-3 border font-numbers">' + bemReg + ' / ' + fourth.length + '</td><td class="p-3 border">مسجلون من السنة الرابعة</td><td class="p-3 border font-numbers">' + bemPct.toFixed(0) + '%</td></tr>' +
+        '<tr><td class="p-3 border font-bold">حجز النقاط</td><td class="p-3 border font-numbers">' + gradeFilled + ' سجل</td><td class="p-3 border">نقاط مدخلة</td><td class="p-3 border font-numbers">' + gradePct.toFixed(0) + '%</td></tr>' +
+        '<tr><td class="p-3 border font-bold">المنحة المدرسية</td><td class="p-3 border">' + grantNote + '</td><td class="p-3 border">التسجيلات الخاصة بالمنحة</td><td class="p-3 border">—</td></tr>' +
+        '<tr><td class="p-3 border font-bold">فضاء الأولياء</td><td class="p-3 border font-numbers">' + parentsN + '</td><td class="p-3 border">حسابات مسجّلة</td><td class="p-3 border">—</td></tr>' +
+        '<tr><td class="p-3 border font-bold">متابعة الإضرابات</td><td class="p-3 border font-numbers">' + strikesN + '</td><td class="p-3 border">سجلات</td><td class="p-3 border">—</td></tr>' +
+        '<tr><td class="p-3 border font-bold">التلاميذ المشطوبون</td><td class="p-3 border font-numbers">' + struck + '</td><td class="p-3 border">قائمة الشطب</td><td class="p-3 border">—</td></tr>';
+    }
+  };
+  window.exportGeneralStatsExcel = function () {
+    if (typeof schoolSheet === 'function' && typeof saveBook === 'function') {
+      const rows = [];
+      LV.forEach(l => {
+        const A = studentsData.filter(s => normalizeLevel(s.level) === l);
+        const m = A.filter(s => String(s.gender || '').includes('ذكر')).length;
+        rows.push([l, A.length, m, A.length - m]);
+      });
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, schoolSheet(['الإحصائيات العامة', 'السنة الدراسية: ' + (($('gsYearSelect')||{}).value || S.year)],
+        ['المستوى', 'العدد', 'ذكور', 'إناث'], rows, [14, 10, 10, 10]), 'الإحصائيات');
+      saveBook(wb, 'الإحصائيات_العامة.xlsx');
+      toast('تم تصدير الإحصائيات');
+    } else toast('تعذّر التصدير');
+  };
+
+  /* ربط التنقل */
+  const __nav = window.navigateTo;
+  window.navigateTo = function (v) {
+    __nav(v);
+    if (v === 'grade-booking') { if (typeof gbInit === 'function') gbInit(); }
+    if (v === 'general-stats') renderGeneralStats();
+    if (v === 'assign-subjects') renderAssignSubjectsTable();
+    if (v === 'parents' && typeof refreshParentsResultsBanner === 'function') refreshParentsResultsBanner();
   };
 
   /* ---------- 5) ربط التنقل ---------- */
