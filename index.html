@@ -1908,7 +1908,7 @@
             </div>
 
             <div id="view-grade-booking" class="view-page hidden">
-                <div class="bg-white border border-slate-300 p-4 md:p-6">
+                <div class="bg-white border border-slate-300 p-3 md:p-4" style="width:100%; max-width:100%; overflow:hidden;">
                     <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
                         <div>
                             <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2"><i class="fa-solid fa-pen-to-square"></i> حجز النقاط</h2>
@@ -1951,13 +1951,10 @@
                             </button>
                         </div>
                         <datalist id="gbDecList"><option value="تهنئة"><option value="تشجيع"><option value="لوحة الشرف"><option value="إنذار في العمل"><option value="إنذار في السلوك"><option value="توبيخ"><option value="يستفيد من الدعم"></datalist>
-                        <div class="bg-white border border-slate-300 p-3" style="overflow:auto; max-width:100%;">
-                            <div class="overflow-x-auto" style="max-width:100%;">
-                                <table class="w-full text-xs text-right border-collapse" style="min-width:100%;">
-                                    <thead id="gbCouncilHead"><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">معدل الفصل</th><th class="border p-2">الترتيب</th><th class="border p-2">قرار المجلس</th><th class="border p-2">الملاحظات</th></tr></thead>
-                                    <tbody id="gbCouncilBody"></tbody>
-                                </table>
-                            </div>
+                        <div class="bg-white border border-slate-300 p-2" style="overflow-x:auto; max-width:100%;">
+                            <table class="w-full text-xs text-right border-collapse" style="min-width:100%;">
+                            <thead id="gbCouncilHead"><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">معدل الفصل</th><th class="border p-2">الترتيب</th><th class="border p-2">قرار المجلس</th><th class="border p-2">الملاحظات</th></tr></thead>
+                            <tbody id="gbCouncilBody"></tbody></table>
                         </div>
                     </div>
 
@@ -1973,21 +1970,20 @@
 
                     <div id="gbP4" class="hidden">
                         <div class="flex flex-col md:flex-row gap-4">
-                            <aside class="bg-white p-4 md:w-80 shrink-0" style="border:2px solid #94a3b8">
-                                <div class="mb-3"><label class="block text-xs font-bold mb-1">السنة الدراسية</label><select id="gbT4Year" onchange="gbT4Init()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
-                                <div class="mb-3"><label class="block text-xs font-bold mb-1">الفترة / الفصل</label>
-                                    <select id="gbT4Period" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0">
-                                        <option value="الفصل الأول">الفصل الأول 2026-2027</option>
-                                        <option value="الفصل الثاني">الفصل الثاني 2026-2027</option>
-                                        <option value="الفصل الثالث">الفصل الثالث 2026-2027</option>
-                                    </select>
-                                </div>
+                            <aside class="bg-white p-4 md:w-72 shrink-0" style="border:2px solid #94a3b8">
+                                <div class="mb-3"><label class="block text-xs font-bold mb-1">السنة الدراسية</label><select id="gbT4Year" onchange="if(typeof gbT4Init==='function')gbT4Init();" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
+                                <div class="mb-3"><label class="block text-xs font-bold mb-1">الفترة / الفصل</label><select id="gbT4Period" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0">
+                                    <option value="الفصل الأول">الفصل الأول 2026-2027</option>
+                                    <option value="الفصل الثاني">الفصل الثاني 2026-2027</option>
+                                    <option value="الفصل الثالث">الفصل الثالث 2026-2027</option>
+                                    <option value="السنوي">المعدل السنوي (كل الفصول)</option>
+                                </select></div>
                                 <div class="mb-3"><label class="block text-xs font-bold mb-1">المستوى</label><select id="gbT4Level" onchange="gbT4Level()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                                 <div><label class="block text-xs font-bold mb-1">الفوج التربوي</label><select id="gbT4Group" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                             </aside>
                             <div class="flex-1 flex flex-col items-center justify-center gap-3 p-8 bg-slate-50 border border-slate-200">
                                 <i class="fa-solid fa-file-lines text-4xl text-slate-400"></i>
-                                <p class="text-xs text-slate-600">اختر السنة الدراسية والفترة والمستوى والفوج ثم اضغط على الزر.</p>
+                                <p class="text-xs text-slate-600 text-center">اختر السنة الدراسية والفترة والمستوى والفوج ثم اضغط على الزر.<br>يُنشأ كشف نقاط رسمي وفق تنظيم وزارة التربية الوطنية.</p>
                                 <button onclick="gbDoTranscripts()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-8 py-3 text-sm font-bold"><i class="fa-solid fa-list-check"></i> إنجاز كشوف النقاط</button>
                             </div>
                         </div>
@@ -6937,128 +6933,166 @@
   window.gbT4Init = function () {
     const y = $('gbT4Year'); if (!y.options.length) populateYearSelects(); else y.value = getActiveYear();
     const l = $('gbT4Level'); if (!l.options.length) { l.innerHTML = LV.map(x => '<option>' + x + '</option>').join(''); fillGroups('gbT4Group', l.value, false); }
+    // تحديث تسميات الفترة حسب السنة المختارة
     const per = $('gbT4Period');
     if (per) {
-      const yr = (y && y.value) || getActiveYear();
+      const yr = ($('gbT4Year') || {}).value || getActiveYear();
       const cur = per.value;
       per.innerHTML =
         '<option value="الفصل الأول">الفصل الأول ' + yr + '</option>' +
         '<option value="الفصل الثاني">الفصل الثاني ' + yr + '</option>' +
-        '<option value="الفصل الثالث">الفصل الثالث ' + yr + '</option>';
+        '<option value="الفصل الثالث">الفصل الثالث ' + yr + '</option>' +
+        '<option value="السنوي">المعدل السنوي (كل الفصول)</option>';
       if ([...per.options].some(o => o.value === cur)) per.value = cur;
     }
   };
   window.gbT4Level = () => fillGroups('gbT4Group', $('gbT4Level').value, false);
-  const TRCSS = '.tr-pg{font-family:Cairo,sans-serif;direction:rtl;color:#000;font-size:12px;padding:10px}' +
-    '.tr-pg .c{text-align:center;font-weight:700;margin:2px 0}' +
-    '.tr-pg .tbl-frame{border:2px solid #6b7280;padding:0;margin-top:10px}' +
-    '.tr-pg table.grades{width:100%;border-collapse:collapse;margin:0}' +
-    '.tr-pg table.grades th,.tr-pg table.grades td{border:1px solid #000;padding:5px 7px;text-align:center;vertical-align:middle}' +
-    '.tr-pg table.grades th{background:#e5e7eb;font-weight:700;font-size:11px}' +
-    '.tr-pg table.info{width:100%;border-collapse:collapse;margin-bottom:6px}' +
-    '.tr-pg table.info td{border:1px solid #000;padding:4px 6px;font-size:11px}' +
-    '.tr-pg .subj-name{font-weight:700;text-align:right}' +
-    '.tr-pg .subj-teacher{display:block;font-size:9px;font-weight:400;color:#334155;margin-top:2px}' +
-    '.tr-pg .sg{display:flex;justify-content:space-between;margin-top:22px;font-weight:700}' +
-    '.pb{page-break-after:always}.pb:last-child{page-break-after:auto}';
-  function teacherFor(subj, level, group) {
-    try {
-      const a = (assignmentsData || []).find(x =>
-        normSubj(x.subject || '') === normSubj(subj) &&
-        normalizeLevel(x.level) === normalizeLevel(level) &&
-        String(x.group) === String(group) &&
-        (x.teacher || '').trim()
-      );
-      return a ? (a.teacher || '').trim() : '';
-    } catch (e) { return ''; }
-  }
-  function trCtx(L, year, period) {
+
+  // CSS مُحسَّن للطباعة: تباعد صغير، إطار رمادي، حدود عادية، حجم مضغوط لصفحة واحدة
+  const TRCSS =
+    '.tr-pg{font-family:Cairo,sans-serif;direction:rtl;color:#000;font-size:10.5px;padding:6px 8px;box-sizing:border-box}' +
+    '.tr-pg .c{text-align:center;font-weight:700;margin:1px 0}' +
+    '.tr-pg .tbl-wrap{border:1.5px solid #64748b;padding:2px;margin-top:6px;background:#fff}' +
+    '.tr-pg table.main{width:100%;border-collapse:collapse;margin:0}' +
+    '.tr-pg table.main th,.tr-pg table.main td{border:1px solid #475569;padding:3px 5px;text-align:center;vertical-align:middle}' +
+    '.tr-pg table.main th{background:#e2e8f0;font-weight:700;font-size:10px}' +
+    '.tr-pg table.info{width:100%;border-collapse:collapse;margin:4px 0 6px;font-size:10.5px}' +
+    '.tr-pg table.info td{border:1px solid #94a3b8;padding:3px 6px}' +
+    '.tr-pg .subj{text-align:right;font-weight:700;font-size:10.5px}' +
+    '.tr-pg .tname{display:block;font-weight:400;font-size:9px;color:#334155;margin-top:1px}' +
+    '.tr-pg .sg{display:flex;justify-content:space-between;margin-top:14px;font-weight:700;font-size:11px}' +
+    '.tr-pg .note{font-size:9px;margin:5px 0 0;color:#334155}' +
+    '.pb{page-break-after:always}.pb:last-child{page-break-after:auto}' +
+    '@media print{.tr-pg{padding:4px 6px;font-size:10px}}';
+
+  function trCtx(L, year) {
     const subs = (typeof OFFICIAL_SUBJS !== 'undefined' ? OFFICIAL_SUBJS : CURRICULUM_SUBJECTS).slice();
-    const term = period || TERMS[0];
+    const used = subs.filter(s => L.some(st => TERMS.some(t => avg(gradesData[gk(t, s, st.id)]) !== '')));
     return {
       year,
-      period: term,
-      isThird: term === 'الفصل الثالث',
-      subs,
-      rkTerm: rankMap(L, id => termAvg(term, id)),
-      rkAnn: rankMap(L, annAvg)
+      subs: used.length ? used : subs,
+      rk: TERMS.map(t => rankMap(L, id => termAvg(t, id))).concat([rankMap(L, annAvg)])
     };
   }
-  function transcript(st, ctx, level, group, bar) {
-    const cell = v => v === '' || v == null ? '—' : f2(v);
+
+  /** اسم الأستاذ المسند للمادة + المستوى + الفوج */
+  function teacherFor(subject, level, group) {
+    try {
+      const a = (assignmentsData || []).find(x =>
+        normSubj(x.subject || '') === normSubj(subject) &&
+        String(x.level) === String(level) &&
+        String(x.group) === String(group) &&
+        x.teacher
+      );
+      return a ? a.teacher : '';
+    } catch (e) { return ''; }
+  }
+
+  /**
+   * كشف نقاط رسمي وفق تنظيم وزارة التربية الوطنية (التعليم المتوسط)
+   * - الفصل 1 و 2: المادة | التقييم المستمر | معدل الفروض | الاختبار | المعدل | المجموع | التقديرات
+   * - الفصل 3: نفس الأعمدة + الاستدراك + المعدل السنوي
+   * - السنوي: عرض ملخص الفصول الثلاثة + السنوي
+   */
+  function transcript(st, ctx, level, group, bar, period) {
+    const cell = v => (v === '' || v == null || isNaN(v)) ? '—' : f2(v);
     const det = (t, s) => gradesData[gk(t, s, st.id)] || {};
-    const term = ctx.period;
-    const isThird = !!ctx.isThird;
-    let rows = '';
-    let sumCoef = 0, sumWeighted = 0;
-    ctx.subs.forEach(s => {
-      const e = det(term, s);
-      const m = avg(e);
-      const c = coef(s);
-      const total = (m !== '' && m != null) ? (m * c) : '';
-      if (m !== '' && m != null) { sumCoef += c; sumWeighted += m * c; }
-      const teacher = teacherFor(s, level, group);
-      const appreciation = (e.t || '').trim();
-      // الاستدراك للفصل الثالث فقط (إن وُجد في البيانات)
-      const makeUp = isThird ? (e.r != null && e.r !== '' ? e.r : '') : null;
-      rows += '<tr>' +
-        '<td class="subj-name">' + h(s) +
-          (teacher ? '<span class="subj-teacher">' + h(teacher) + '</span>' : '') +
-        '</td>' +
-        '<td>' + c + '</td>' +
-        '<td>' + cell(e.c) + '</td>' +
-        '<td>' + cell(e.h) + '</td>' +
-        '<td>' + cell(e.e) + '</td>' +
-        '<td><b>' + cell(m) + '</b></td>' +
-        '<td>' + cell(total) + '</td>' +
-        (isThird ? '<td>' + cell(makeUp) + '</td>' : '') +
-        '<td>' + h(appreciation || '—') + '</td>' +
-      '</tr>';
-    });
-    const termM = termAvg(term, st.id);
-    const an = annAvg(st.id);
-    const councilDec = (councilData[term + '|' + st.id] || {}).d || '';
-    const finalD = finalDec(st.id, an);
-    // صف المعدل الفصلي
-    rows += '<tr style="background:#e2e8f0;font-weight:700">' +
-      '<td colspan="5" style="text-align:right">معدل الفصل</td>' +
-      '<td>' + cell(termM) + '</td>' +
-      '<td>' + (sumCoef ? f2(sumWeighted) : '—') + '</td>' +
-      (isThird ? '<td>—</td>' : '') +
-      '<td>' + (ctx.rkTerm[st.id] ? ('الترتيب: ' + ctx.rkTerm[st.id]) : '—') + '</td>' +
-    '</tr>';
-    if (isThird) {
-      rows += '<tr style="background:#f1f5f9;font-weight:700">' +
-        '<td colspan="5" style="text-align:right">المعدل السنوي</td>' +
-        '<td>' + cell(an) + '</td>' +
-        '<td>—</td><td>—</td>' +
-        '<td>' + (ctx.rkAnn[st.id] ? ('الترتيب السنوي: ' + ctx.rkAnn[st.id]) : '—') + '</td>' +
-      '</tr>';
-      rows += '<tr><td colspan="5" style="text-align:right;font-weight:700">القرار النهائي</td>' +
-        '<td colspan="' + (isThird ? 4 : 3) + '">' + h(finalD || '—') + '</td></tr>';
-    } else {
-      rows += '<tr><td colspan="5" style="text-align:right;font-weight:700">قرار مجلس القسم</td>' +
-        '<td colspan="3">' + h(councilDec || '—') + '</td></tr>';
-    }
+    const periodLabel = period || 'السنوي';
+    const year = ctx.year || S.year;
     const absNote = (typeof absencesList !== 'undefined' && Array.isArray(absencesList))
       ? absencesList.filter(a => String(a.studentId || a.id || '') === String(st.id)).length : 0;
-    const headCols =
-      '<th style="width:20%">المادة</th>' +
-      '<th style="width:7%">المعامل</th>' +
-      '<th>التقييم المستمر</th>' +
-      '<th>معدل الفروض</th>' +
-      '<th>الاختبار</th>' +
-      '<th>المعدل</th>' +
-      '<th>المجموع</th>' +
-      (isThird ? '<th>الاستدراك</th>' : '') +
-      '<th>التقديرات</th>';
-    return '<div style="border:1px solid #000;padding:8px 10px;margin-bottom:4px">' +
-      '<p class="c" style="margin:0">' + S.rep + '</p>' +
-      '<p class="c" style="margin:0">' + S.min + '</p>' +
-      '<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:6px;font-size:11px">' +
-      '<span>' + S.dir + '</span><span>' + S.name + '</span><span>السنة الدراسية: ' + h(ctx.year) + '</span></div></div>' +
-      '<h2 class="c" style="font-size:15px;margin:10px 0 8px;border-bottom:2px solid #000;display:inline-block;padding:0 16px;position:relative;right:50%;transform:translateX(50%)">كشف النقاط</h2>' +
-      '<p class="c" style="font-size:12px;margin:0 0 8px;font-weight:700">' + h(term) + ' — ' + h(ctx.year) + '</p>' +
+
+    let headCols = '';
+    let rows = '';
+    let footerRows = '';
+
+    if (periodLabel === 'السنوي') {
+      // جدول ملخص سنوي: المادة + معامل + معدلات الفصول + سنوي + مجموع سنوي
+      headCols =
+        '<th style="width:18%">المادة</th><th style="width:6%">المعامل</th>' +
+        TERMS.map(t => '<th>' + t + '</th>').join('') +
+        '<th>المعدل السنوي</th><th>المجموع</th><th>التقديرات</th>';
+      ctx.subs.forEach(s => {
+        const tch = teacherFor(s, level, group);
+        const ms = TERMS.map(t => avg(det(t, s)));
+        const annual = mean(ms);
+        const cf = coef(s);
+        const total = annual === '' ? '' : annual * cf;
+        const ment = (det(TERMS[2], s).t || det(TERMS[1], s).t || det(TERMS[0], s).t || '');
+        rows += '<tr>' +
+          '<td class="subj">' + h(s) + (tch ? '<span class="tname">' + h(tch) + '</span>' : '') + '</td>' +
+          '<td>' + cf + '</td>' +
+          ms.map(m => '<td><b>' + cell(m) + '</b></td>').join('') +
+          '<td style="background:#f1f5f9"><b>' + cell(annual) + '</b></td>' +
+          '<td>' + cell(total) + '</td>' +
+          '<td style="font-size:9.5px">' + h(ment || '—') + '</td></tr>';
+      });
+      const ta = TERMS.map(t => termAvg(t, st.id));
+      const an = mean(ta);
+      footerRows =
+        '<tr style="background:#e2e8f0;font-weight:700"><td colspan="2">المعدل الفصلي / السنوي</td>' +
+        ta.map(x => '<td>' + cell(x) + '</td>').join('') +
+        '<td><b>' + cell(an) + '</b></td><td></td><td></td></tr>' +
+        '<tr><td colspan="2">الترتيب في الفوج</td>' +
+        ctx.rk.map(m => '<td>' + (m[st.id] || '—') + '</td>').join('') +
+        '<td></td></tr>' +
+        '<tr><td colspan="2">قرار مجلس القسم</td>' +
+        TERMS.map(t => '<td style="font-size:9.5px">' + h((councilData[t + '|' + st.id] || {}).d || '—') + '</td>').join('') +
+        '<td style="font-size:9.5px">' + h(finalDec(st.id, an) || '—') + '</td><td></td></tr>';
+    } else {
+      // فصل واحد
+      const isT3 = periodLabel === 'الفصل الثالث';
+      headCols =
+        '<th style="width:18%">المادة</th><th style="width:6%">المعامل</th>' +
+        '<th>التقييم المستمر</th><th>معدل الفروض</th><th>الاختبار</th><th>المعدل</th>' +
+        (isT3 ? '<th>الاستدراك</th><th>المعدل السنوي</th>' : '') +
+        '<th>المجموع</th><th>التقديرات</th>';
+
+      ctx.subs.forEach(s => {
+        const tch = teacherFor(s, level, group);
+        const e = det(periodLabel, s);
+        const m = avg(e);
+        const cf = coef(s);
+        const total = m === '' ? '' : m * cf;
+        // الاستدراك: إن وُجد في الحقل t أو حقل منفصل لاحقاً — حالياً نتركه فارغاً أو من التقدير إن كان رقمياً
+        const istidrak = (e.r != null && e.r !== '') ? e.r : '';
+        const annualSub = isT3 ? mean(TERMS.map(t => avg(det(t, s)))) : '';
+        rows += '<tr>' +
+          '<td class="subj">' + h(s) + (tch ? '<span class="tname">' + h(tch) + '</span>' : '') + '</td>' +
+          '<td>' + cf + '</td>' +
+          '<td>' + cell(e.c) + '</td>' +
+          '<td>' + cell(e.h) + '</td>' +
+          '<td>' + cell(e.e) + '</td>' +
+          '<td><b>' + cell(m) + '</b></td>' +
+          (isT3 ? '<td>' + cell(istidrak) + '</td><td style="background:#f1f5f9"><b>' + cell(annualSub) + '</b></td>' : '') +
+          '<td>' + cell(total) + '</td>' +
+          '<td style="font-size:9.5px">' + h(e.t || '—') + '</td></tr>';
+      });
+
+      const mTerm = termAvg(periodLabel, st.id);
+      const an = mean(TERMS.map(t => termAvg(t, st.id)));
+      const rkTerm = rankMap(gbListFor(level, group), id => termAvg(periodLabel, id));
+      footerRows =
+        '<tr style="background:#e2e8f0;font-weight:700"><td colspan="2">معدل الفصل</td>' +
+        '<td colspan="' + (isT3 ? '4' : '3') + '"></td><td><b>' + cell(mTerm) + '</b></td>' +
+        (isT3 ? '<td></td><td><b>' + cell(an) + '</b></td>' : '') +
+        '<td></td><td></td></tr>' +
+        '<tr><td colspan="2">الترتيب في الفوج</td><td colspan="' + (isT3 ? '6' : '4') + '" style="text-align:center">' + (rkTerm[st.id] || '—') + '</td><td></td><td></td></tr>' +
+        '<tr><td colspan="2">قرار مجلس القسم</td><td colspan="' + (isT3 ? '6' : '4') + '" style="text-align:center;font-size:10px">' +
+        h((councilData[periodLabel + '|' + st.id] || {}).d || '—') + '</td><td></td><td></td></tr>';
+    }
+
+    const titlePeriod = periodLabel === 'السنوي'
+      ? 'كشف النقاط — المعدل السنوي'
+      : 'كشف النقاط — ' + periodLabel;
+
+    return '' +
+      '<div style="border:1px solid #334155;padding:6px 8px;margin-bottom:3px">' +
+      '<p class="c" style="margin:0;font-size:11px">' + S.rep + '</p>' +
+      '<p class="c" style="margin:0;font-size:11px">' + S.min + '</p>' +
+      '<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:4px;font-size:10px">' +
+      '<span>' + S.dir + '</span><span>' + S.name + '</span><span>السنة الدراسية: ' + h(year) + '</span></div></div>' +
+      '<h2 class="c" style="font-size:13px;margin:8px 0 4px;border-bottom:2px solid #000;display:inline-block;padding:0 12px;position:relative;right:50%;transform:translateX(50%)">' + titlePeriod + '</h2>' +
       '<table class="info"><tr>' +
       '<td>رقم التعريف: <b>' + h(st.id) + '</b></td>' +
       '<td>اللقب والاسم: <b>' + h((st.surname || '') + ' ' + (st.name || '')) + '</b></td>' +
@@ -7068,29 +7102,45 @@
       '<td>مكان الميلاد: <b>' + h(st.birthPlace || '—') + '</b></td>' +
       '<td>الصفة: <b>' + h(st.status || 'خارجي') + '</b></td>' +
       '<td>غيابات مسجّلة: <b>' + absNote + '</b></td></tr></table>' +
-      '<div class="tbl-frame"><table class="grades"><thead><tr>' + headCols + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '<p style="font-size:10px;margin:8px 0 0;color:#334155">معدل المادة = ((التقييم المستمر + معدل الفروض) / 2 + 2 × الاختبار) / 3 — المجموع = المعدل × المعامل.</p>' +
+      '<div class="tbl-wrap"><table class="main"><thead><tr>' + headCols + '</tr></thead><tbody>' +
+      rows + footerRows +
+      '</tbody></table></div>' +
+      '<p class="note">معدل المادة = ((التقييم المستمر + معدل الفروض) / 2 + 2 × الاختبار) / 3 — المجموع = المعدل × المعامل.</p>' +
       '<div class="sg"><span>ولي التلميذ</span><span>الأستاذ الرئيسي / المستشار</span><span>مدير المؤسسة</span></div>' +
       (bar ? docBarBlock() : '');
   }
+
   const t4 = () => {
-    const level = $('gbT4Level').value, group = $('gbT4Group').value, L = gbListFor(level, group);
-    const year = ($('gbT4Year') || {}).value || getActiveYear();
-    const period = ($('gbT4Period') || {}).value || TERMS[0];
-    return { level, group, L, ctx: trCtx(L, year, period) };
+    const level = $('gbT4Level').value, group = $('gbT4Group').value;
+    const L = gbListFor(level, group);
+    const period = ($('gbT4Period') || {}).value || 'السنوي';
+    return { level, group, L, period, ctx: trCtx(L, $('gbT4Year').value) };
   };
+
   window.gbDoTranscripts = function () {
-    const { level, group, L, ctx } = t4(); if (!L.length) { toast('لا يوجد تلاميذ في هذا الفوج'); return; }
-    openWin('gbTrWin', 'كشوف النقاط — ' + gl(level, group) + ' — ' + ctx.period + ' — ' + ctx.year,
-      '<style>' + TRCSS + '</style><div class="flex flex-wrap items-center gap-3 mb-3"><button onclick="gbPrintTranscripts()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-file-pdf"></i> طباعة كشوف النقاط PDF</button><span class="text-xs font-bold text-slate-600">' + L.length + ' كشف — ' + h(ctx.period) + ' — في نافذة الطباعة اختر «حفظ بصيغة PDF»</span></div>' +
-      L.map(st => '<div class="tr-pg" style="border:1px solid #94a3b8;margin-bottom:14px;background:#fff">' + transcript(st, ctx, level, group, false) + '</div>').join(''), { w: 1100 });
+    const { level, group, L, period, ctx } = t4();
+    if (!L.length) { toast('لا يوجد تلاميذ في هذا الفوج'); return; }
+    openWin('gbTrWin', 'كشوف النقاط — ' + gl(level, group) + ' — ' + (period === 'السنوي' ? 'سنوي' : period) + ' — ' + ctx.year,
+      '<style>' + TRCSS + '</style>' +
+      '<div class="flex flex-wrap items-center gap-3 mb-3">' +
+      '<button onclick="gbPrintTranscripts()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-file-pdf"></i> طباعة كشوف النقاط PDF</button>' +
+      '<span class="text-xs font-bold text-slate-600">' + L.length + ' كشف — الفترة: ' + h(period === 'السنوي' ? 'المعدل السنوي' : period) + ' — في نافذة الطباعة اختر «حفظ بصيغة PDF»</span></div>' +
+      L.map(st => '<div class="tr-pg" style="border:1px solid #94a3b8;margin-bottom:12px;background:#fff">' + transcript(st, ctx, level, group, false, period) + '</div>').join(''),
+      { w: 1100 });
   };
+
   window.gbPrintTranscripts = function () {
-    const { level, group, L, ctx } = t4(); if (!L.length) return;
-    const w = window.open('', '_blank'); if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
-    w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>كشوف النقاط — ' + h(gl(level, group)) + ' — ' + h(ctx.period) + '</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:10mm}body{margin:0}' + TRCSS + '</style></head><body>' +
-      L.map(st => '<div class="tr-pg pb">' + transcript(st, ctx, level, group, true) + '</div>').join('') + '</body></html>');
-    w.document.close(); setTimeout(() => w.print(), 700);
+    const { level, group, L, period, ctx } = t4();
+    if (!L.length) return;
+    const w = window.open('', '_blank');
+    if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
+    w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>كشوف النقاط — ' + h(gl(level, group)) + '</title>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
+      '<style>@page{size:A4;margin:8mm}body{margin:0}' + TRCSS + '</style></head><body>' +
+      L.map(st => '<div class="tr-pg pb">' + transcript(st, ctx, level, group, true, period) + '</div>').join('') +
+      '</body></html>');
+    w.document.close();
+    setTimeout(() => w.print(), 700);
   };
 
   /* قوائم الحجز Excel لكل أستاذ — نافذة داخل نافذة، ثابتة */
