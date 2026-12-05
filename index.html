@@ -614,6 +614,13 @@
                 </div>
             </div>
             <div class="flex items-center space-x-4 space-x-reverse text-xs md:text-sm mt-2 md:mt-0 flex-wrap gap-2">
+                <label class="bg-edu-darkblue px-3 py-1.5 flex items-center gap-2" title="تتغير كل بيانات المنصة حسب السنة الدراسية المختارة">
+                    <i class="fa-solid fa-calendar-days text-yellow-300"></i> السنة الدراسية
+                    <select id="globalYearSelect" onchange="switchSchoolYear(this.value)" class="text-xs p-1 bg-white text-slate-900 font-bold" style="border-radius:0;">
+                        <option value="2026-2027" selected>2026-2027</option>
+                        <option value="2025-2026">2025-2026</option>
+                    </select>
+                </label>
                 <span class="bg-emerald-800 px-3 py-1.5 flex items-center gap-1.5" title="حماية بيانات المنصة مفعّلة">
                     <i class="fa-solid fa-shield-halved text-emerald-300"></i> حماية البيانات
                 </span>
@@ -671,9 +678,9 @@
                         <i class="fa-solid fa-map"></i>
                         الخريطة التربوية
                     </button>
-                    <button onclick="openOfficialDoc('التوزيعات السنوية 2026-2027')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
+                    <button onclick="openOfficialDoc('التوزيعات السنوية ' + getActiveYear())" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-calendar-days"></i>
-                        التوزيعات السنوية 2026-2027
+                        التوزيعات السنوية <span class="js-year">2026-2027</span>
                     </button>
                     <button onclick="openOfficialDoc('المناهج الدراسية')" class="square-btn bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-book-open"></i>
@@ -1071,11 +1078,7 @@
                             <i class="fa-solid fa-chart-column"></i> التمدرس بالأرقام
                         </h2>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <select id="numbersYearSelect" onchange="renderNumbersStats()" class="text-xs p-2 bg-white border border-slate-300" style="border-radius:0;">
-                                <option value="">-- الرجاء الاختيار --</option>
-                                <option value="2025-2026">2025-2026</option>
-                                <option value="2026-2027" selected>2026-2027</option>
-                            </select>
+                            <select id="numbersYearSelect" onchange="switchSchoolYear(this.value)" class="text-xs p-2 bg-white border border-slate-300" style="border-radius:0;"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select>
                             <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-xmark"></i> العودة
                             </button>
@@ -1176,7 +1179,7 @@
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
                     <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-days"></i> الجداول الزمنية - السنة الدراسية 2026-2027
+                            <i class="fa-solid fa-calendar-days"></i> الجداول الزمنية - السنة الدراسية <span class="js-year">2026-2027</span>
                         </h2>
                         <div class="flex gap-2 flex-wrap">
                             <button onclick="setTimetableMode('student')" id="btnTtStudent" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
@@ -1284,10 +1287,7 @@
                     <div class="bg-blue-50 p-4 mb-4 grid grid-cols-1 md:grid-cols-3 gap-4" style="border:none !important; box-shadow:none !important; outline:none !important;">
                         <div>
                             <label class="block text-xs font-bold text-slate-800 mb-1">السنة الدراسية الحالية</label>
-                            <select id="filterSchoolYear" onchange="filterStudents()" class="w-full text-xs p-2 bg-white focus:outline-none focus:border-edu-blue" style="border:1px solid #cbd5e1; border-radius:0;">
-                                <option value="">-- الرجاء اختيار السنة الدراسية --</option>
-                                <option value="2026-2027" selected>2026-2027</option>
-                            </select>
+                            <select id="filterSchoolYear" onchange="switchSchoolYear(this.value)" class="w-full text-xs p-2 bg-white focus:outline-none focus:border-edu-blue" style="border:1px solid #cbd5e1; border-radius:0;"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-800 mb-1">المستوى</label>
@@ -1567,11 +1567,7 @@
                         <!-- القائمة الجانبية -->
                         <div class="lg:w-64 flex-shrink-0 bg-white border border-slate-200 p-4">
                             <label class="block text-xs font-bold text-slate-700 mb-1">السنة الدراسية</label>
-                            <select id="assignSideYear" onchange="renderAssignSubjectsTable()" class="w-full text-xs p-2 border border-slate-300 bg-white mb-3 focus:outline-none focus:border-edu-blue" style="border-radius:0;">
-                                <option value="">-- الرجاء الاختيار --</option>
-                                <option value="2026-2027" selected>2026-2027</option>
-                                <option value="2025-2026">2025-2026</option>
-                            </select>
+                            <select id="assignSideYear" onchange="switchSchoolYear(this.value)" class="w-full text-xs p-2 border border-slate-300 bg-white mb-3 focus:outline-none focus:border-edu-blue" style="border-radius:0;"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select>
                             <label class="block text-xs font-bold text-slate-700 mb-1">الفوج التربوي</label>
                             <select id="assignSideGroup" onchange="renderAssignSubjectsTable()" class="w-full text-xs p-2 border border-slate-300 bg-white mb-4 focus:outline-none focus:border-edu-blue" style="border-radius:0;">
                                 <option value="">-- اختر الفوج التربوي --</option>
@@ -1855,11 +1851,7 @@
                             <i class="fa-solid fa-chart-pie"></i> الإحصائيات العامة
                         </h2>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <select id="gsYearSelect" onchange="renderGeneralStats()" class="text-xs p-2 bg-white border border-slate-300" style="border-radius:0;">
-                                <option value="2026-2027" selected>2026-2027</option>
-                                <option value="2025-2026">2025-2026</option>
-                                <option value="2024-2025">2024-2025</option>
-                            </select>
+                            <select id="gsYearSelect" onchange="switchSchoolYear(this.value)" class="text-xs p-2 bg-white border border-slate-300" style="border-radius:0;"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select>
                             <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-house"></i> الرئيسية
                             </button>
@@ -1931,11 +1923,7 @@
                         <button type="button" id="gbT4" onclick="gbTab(4)" class="square-btn px-5 py-2.5 text-xs font-bold">طباعة كشف النقاط الفردي</button>
                     </div>
                     <div id="gbFilters" class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
-                        <div><label class="block text-xs font-bold mb-1">السنة الدراسية</label><select id="gbYear" onchange="gbYearChange()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0">
-                            <option value="2026-2027" selected>2026-2027</option>
-                            <option value="2025-2026">2025-2026</option>
-                            <option value="2024-2025">2024-2025</option>
-                        </select></div>
+                        <div><label class="block text-xs font-bold mb-1">السنة الدراسية</label><select id="gbYear" onchange="switchSchoolYear(this.value)" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select></div>
                         <div id="gbWrapTerm"><label class="block text-xs font-bold mb-1">الفصل</label><select id="gbTerm" onchange="gbRefresh()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                         <div><label class="block text-xs font-bold mb-1">المستوى</label><select id="gbLevel" onchange="gbLevelChange()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                         <div><label class="block text-xs font-bold mb-1">الفوج التربوي</label><select id="gbGroup" onchange="gbRefresh()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
@@ -2784,7 +2772,7 @@
                     </div>
                     <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-slate-200">
                         <button onclick="printSchoolCertificate()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2.5 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-certificate"></i> طباعة الشهادة المدرسية 2026/2027
+                            <i class="fa-solid fa-certificate"></i> طباعة الشهادة المدرسية <span class="js-year-slash">2026/2027</span>
                         </button>
                         <button onclick="saveEditStudent()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> حفظ
@@ -2894,14 +2882,84 @@
     <div id="nominalPrintArea" class="hidden print-area"></div>
 
     <script>
-        // ========== قاعدة البيانات المحلية (localStorage) ==========
+        // ========== نظام السنوات الدراسية + قاعدة البيانات المحلية (localStorage) ==========
+        // السنوات المتاحة في كل قوائم المنصة (لا غير). لإضافة سنة مستقبلاً يكفي إضافتها هنا.
+        const SCHOOL_YEARS = ['2025-2026', '2026-2027'];
+        const DEFAULT_SCHOOL_YEAR = '2026-2027';
+        const ACTIVE_YEAR_KEY = 'edu_active_year';
         const DB_KEY = 'edu_platform_db_v1';
+        const USERS_KEY = 'edu_platform_users_v1'; // الموظفون مشتركون بين السنوات
+        // المفاتيح التي تُحفظ منفصلة لكل سنة دراسية (يُضاف لها اللاحقة @السنة تلقائياً)
+        const YEARLY_KEYS = ['edu_platform_db_v1', 'edu_timetable', 'edu_exemptions', 'edu_exam_guard',
+            'edu_results_announced', 'edu_grades_v1', 'edu_council_v1', 'edu_final_v1', 'edu_coef_v1'];
+
+        const _lsGet = Storage.prototype.getItem, _lsSet = Storage.prototype.setItem, _lsDel = Storage.prototype.removeItem;
+        let ACTIVE_YEAR = (function () {
+            try { const v = _lsGet.call(localStorage, ACTIVE_YEAR_KEY); return SCHOOL_YEARS.indexOf(v) !== -1 ? v : DEFAULT_SCHOOL_YEAR; }
+            catch (e) { return DEFAULT_SCHOOL_YEAR; }
+        })();
+        function getActiveYear() { return ACTIVE_YEAR; }
+        function yKey(k, y) { return k + '@' + (y || ACTIVE_YEAR); }
+        function yearSp() { return ACTIVE_YEAR.replace('-', ' - '); }
+
+        // كل قراءة/كتابة لهذه المفاتيح تُوجَّه تلقائياً إلى نسخة السنة الدراسية النشطة،
+        // لذلك تبقى جميع الدوال القديمة تعمل كما هي لكن على بيانات السنة المختارة فقط.
+        try {
+            Storage.prototype.getItem = function (k) { return _lsGet.call(this, (this === localStorage && YEARLY_KEYS.indexOf(k) !== -1) ? yKey(k) : k); };
+            Storage.prototype.setItem = function (k, v) { return _lsSet.call(this, (this === localStorage && YEARLY_KEYS.indexOf(k) !== -1) ? yKey(k) : k, v); };
+            Storage.prototype.removeItem = function (k) { return _lsDel.call(this, (this === localStorage && YEARLY_KEYS.indexOf(k) !== -1) ? yKey(k) : k); };
+        } catch (e) { console.warn('year storage shim failed', e); }
+
+        // ترحيل بيانات النسخة القديمة (قبل فصل السنوات): كل ما كان مسجَّلاً يعود للسنة 2026-2027،
+        // والإسنادات/النقاط التي كانت موسومة بسنة 2025-2026 تنتقل إلى تلك السنة. النسخة القديمة تبقى كما هي احتياطاً.
+        function migrateLegacyToYears() {
+            try {
+                if (_lsGet.call(localStorage, 'edu_years_migrated_v1')) return;
+                const Y_CUR = DEFAULT_SCHOOL_YEAR, Y_OLD = '2025-2026';
+                const put = (k, y, v) => { if (_lsGet.call(localStorage, yKey(k, y)) == null) _lsSet.call(localStorage, yKey(k, y), v); };
+                const yearLike = y => /^\d{4}-\d{4}$/.test(y);
+                YEARLY_KEYS.forEach(k => {
+                    const v = _lsGet.call(localStorage, k);
+                    if (v == null) return;
+                    if (k === 'edu_platform_db_v1') {
+                        const o = JSON.parse(v);
+                        if (Array.isArray(o.usersData) && _lsGet.call(localStorage, USERS_KEY) == null) _lsSet.call(localStorage, USERS_KEY, JSON.stringify(o.usersData));
+                        delete o.usersData;
+                        const cur = Object.assign({}, o), old = {};
+                        if (Array.isArray(o.assignmentsData)) {
+                            cur.assignmentsData = o.assignmentsData.filter(a => a && (!a.year || a.year === Y_CUR));
+                            const oa = o.assignmentsData.filter(a => a && a.year === Y_OLD);
+                            if (oa.length) old.assignmentsData = oa;
+                        }
+                        cur.schoolYear = Y_CUR;
+                        put(k, Y_CUR, JSON.stringify(cur));
+                        if (Object.keys(old).length) { old.schoolYear = Y_OLD; put(k, Y_OLD, JSON.stringify(old)); }
+                    } else if (k === 'edu_grades_v1') {
+                        const o = JSON.parse(v), by = {};
+                        SCHOOL_YEARS.forEach(y => by[y] = {});
+                        Object.keys(o).forEach(key => {
+                            const y = key.split('|')[0];
+                            if (by[y]) by[y][key] = o[key];
+                            else if (!yearLike(y)) by[Y_CUR][key] = o[key];
+                        });
+                        SCHOOL_YEARS.forEach(y => { if (Object.keys(by[y]).length) put(k, y, JSON.stringify(by[y])); });
+                    } else {
+                        put(k, Y_CUR, v);
+                    }
+                });
+                _lsSet.call(localStorage, 'edu_years_migrated_v1', '1');
+            } catch (e) { console.warn('legacy migration failed', e); }
+        }
+        migrateLegacyToYears();
 
         function loadFromDB() {
             try {
                 const raw = localStorage.getItem(DB_KEY);
-                if (!raw) return null;
-                return JSON.parse(raw);
+                const u = _lsGet.call(localStorage, USERS_KEY);
+                if (!raw && !u) return null;
+                const obj = raw ? JSON.parse(raw) : {};
+                if (u) obj.usersData = JSON.parse(u);
+                return obj;
             } catch (e) {
                 console.warn('DB load error', e);
                 return null;
@@ -2911,7 +2969,7 @@
         function saveToDB() {
             try {
                 const data = {
-                    usersData,
+                    schoolYear: ACTIVE_YEAR,
                     studentsData,
                     struckStudents,
                     parentsData,
@@ -2926,9 +2984,94 @@
                     savedAt: new Date().toISOString()
                 };
                 localStorage.setItem(DB_KEY, JSON.stringify(data));
+                _lsSet.call(localStorage, USERS_KEY, JSON.stringify(usersData));
             } catch (e) {
                 console.warn('DB save error', e);
             }
+        }
+
+        // ---- تفريغ/تحميل حالة السنة الدراسية النشطة ----
+        function resetYearState() {
+            window._dbLoaded = false;
+            studentsData = []; filteredStudents = []; struckStudents = [];
+            parentsData = []; filteredParents = []; strikesData = [];
+            examGuardData = []; assignmentsData = []; absencesList = [];
+            groupsPerLevel = { 'أولى': 5, 'ثانية': 4, 'ثالثة': 4, 'رابعة': 4 };
+            structuresData = { rooms: 18, labs: 3, workshops: 2, itRooms: 1, library: 'متوفرة', stadium: 'عملي', board: 'نصف داخلي', gym: 1 };
+            timetableData = {};
+            window._exemptions = {};
+            currentPage = 1; studentsCurrentPage = 1; octoberCurrentPage = 1; examsPage = 1; parentsCurrentPage = 1;
+        }
+
+        function loadYearState() {
+            const saved = loadFromDB();
+            if (saved) {
+                if (Array.isArray(saved.usersData)) usersData = saved.usersData;
+                if (Array.isArray(saved.studentsData)) studentsData = saved.studentsData;
+                if (Array.isArray(saved.struckStudents)) struckStudents = saved.struckStudents;
+                if (Array.isArray(saved.parentsData)) parentsData = saved.parentsData;
+                if (Array.isArray(saved.strikesData)) strikesData = saved.strikesData;
+                if (Array.isArray(saved.assignmentsData)) assignmentsData = saved.assignmentsData;
+                if (Array.isArray(saved.absencesList)) absencesList = saved.absencesList;
+                if (saved.groupsPerLevel && typeof saved.groupsPerLevel === 'object') groupsPerLevel = { ...groupsPerLevel, ...saved.groupsPerLevel };
+                if (saved.structuresData && typeof saved.structuresData === 'object') structuresData = { ...structuresData, ...saved.structuresData };
+            }
+            try { const tt = localStorage.getItem('edu_timetable'); if (tt) timetableData = JSON.parse(tt); } catch (e) {}
+            loadExtraState();
+            // كل إسناد في هذه السنة يحمل وسمها
+            assignmentsData.forEach(a => { if (a) a.year = ACTIVE_YEAR; });
+            normalizeStoredStudents();
+            if (typeof window.__reloadGradeState === 'function') window.__reloadGradeState();
+            filteredStudents = [...studentsData];
+        }
+
+        // ---- القوائم المنسدلة للسنة الدراسية: سنتان فقط، ومربوطة كلها بالسنة النشطة ----
+        const YEAR_SELECT_IDS = ['globalYearSelect', 'filterSchoolYear', 'assignSideYear', 'numbersYearSelect', 'gsYearSelect', 'gbYear', 'gbT4Year'];
+        function populateYearSelects() {
+            const opts = SCHOOL_YEARS.slice().reverse().map(y => '<option value="' + y + '">' + y + '</option>').join('');
+            YEAR_SELECT_IDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.innerHTML = opts;
+                el.value = ACTIVE_YEAR;
+                el.onchange = function () { switchSchoolYear(this.value); };
+            });
+            const ep = document.getElementById('exemptPeriod');
+            if (ep) {
+                const prev = ep.selectedIndex > 0 ? ep.selectedIndex : 1;
+                ep.innerHTML = '<option value="">-- اختر --</option>' + ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']
+                    .map(t => '<option value="' + t + ' ' + ACTIVE_YEAR + '">' + t + ' ' + ACTIVE_YEAR + '</option>').join('');
+                ep.selectedIndex = Math.min(prev, ep.options.length - 1);
+            }
+        }
+        function syncYearUI() {
+            populateYearSelects();
+            document.querySelectorAll('.js-year').forEach(e => { e.textContent = ACTIVE_YEAR; });
+            document.querySelectorAll('.js-year-slash').forEach(e => { e.textContent = ACTIVE_YEAR.replace('-', '/'); });
+        }
+
+        function bootYearState() {
+            loadYearState();
+            syncYearUI();
+        }
+
+        function switchSchoolYear(y) {
+            if (SCHOOL_YEARS.indexOf(y) === -1) return;
+            if (y === ACTIVE_YEAR) { syncYearUI(); return; }
+            try { if (window._dbLoaded) window.saveToDB(); } catch (e) {}   // حفظ السنة الحالية قبل مغادرتها
+            ACTIVE_YEAR = y;
+            try { _lsSet.call(localStorage, ACTIVE_YEAR_KEY, y); } catch (e) {}
+            resetYearState();
+            loadYearState();
+            syncYearUI();
+            let v = 'home';
+            try { v = sessionStorage.getItem('edu_current_view') || 'home'; } catch (e) {}
+            navigateTo(v);
+            try {
+                const gy = document.getElementById('gbYear'), pg = gy && gy.closest('.view-page');
+                if (pg && !pg.classList.contains('hidden') && typeof window.gbInit === 'function') window.gbInit();
+            } catch (e) {}
+            if (typeof showToast === 'function') showToast('تم التحويل إلى السنة الدراسية ' + y + ' — عُرضت بياناتها الخاصة');
         }
 
         // ========== DATA ==========
@@ -3103,7 +3246,7 @@
             const q = ((document.getElementById('entrySearch') || {}).value || '').trim().toLowerCase();
 
             filteredStudents = studentsData.filter(s => {
-                const matchYear = !year || year === '2026-2027';
+                const matchYear = !year || year === ACTIVE_YEAR;
                 const matchLevel = !level || normalizeLevel(s.level) === level;
                 const matchGroup = !group || String(s.group) === String(group);
                 const matchQ = !q || `${s.id || ''} ${s.surname || ''} ${s.name || ''}`.toLowerCase().includes(q);
@@ -3372,7 +3515,7 @@
     <div class="side-info">
       <div><strong>مديرية التربية للجزائر غرب</strong></div>
       <div><strong>متوسطة الشهيد خالد مكاوي - سطاوالي</strong></div>
-      <div>السنة الدراسية: 2026 - 2027</div>
+      <div>السنة الدراسية: ${yearSp()}</div>
     </div>
     <div class="center-head">
       <div style="font-weight:700;font-size:13px">وزارة التربية الوطنية</div>
@@ -3389,7 +3532,7 @@
     <p><strong>رقم التعريف:</strong> <span style="font-family:monospace;font-weight:700">${s.id || ''}</span></p>
     <p><strong>تاريخ ومكان الميلاد:</strong> ${s.birthDate || ''} — ${s.birthPlace || ''}</p>
     <p><strong>المستوى:</strong> ${s.level || ''} &nbsp;&nbsp;&nbsp; <strong>الفوج:</strong> ${s.group || ''} &nbsp;&nbsp;&nbsp; <strong>الصفة:</strong> ${s.status || 'خارجي'}</p>
-    <p>مسجّل(ة) بهذه المؤسسة خلال السنة الدراسية <strong>2026 / 2027</strong> ويتمتع(تتمتع) بسلوك حسن ومواظبة منتظمة.</p>
+    <p>مسجّل(ة) بهذه المؤسسة خلال السنة الدراسية <strong>${ACTIVE_YEAR.replace('-', ' / ')}</strong> ويتمتع(تتمتع) بسلوك حسن ومواظبة منتظمة.</p>
     <p>سُلمت هذه الشهادة بطلب من المعني(ة) للاستعمال القانوني.</p>
   </div>
   <div class="footer">
@@ -3606,7 +3749,7 @@
             const searchQ = ((document.getElementById('assignSearchInput') || {}).value || '').trim().toLowerCase();
 
             let list = assignmentsData.slice();
-            if (yearFilter) list = list.filter(a => (a.year || '2026-2027') === yearFilter);
+            if (yearFilter) list = list.filter(a => (a.year || ACTIVE_YEAR) === yearFilter);
             if (groupFilter) {
                 const [lvl, grp] = groupFilter.split('-');
                 list = list.filter(a => a.level === lvl && String(a.group) === String(grp));
@@ -3615,7 +3758,7 @@
             // عند اختيار فوج: إظهار جميع المواد جاهزة حتى غير المسندة
             if (groupFilter) {
                 const [lvl, grp] = groupFilter.split('-');
-                const year = yearFilter || '2026-2027';
+                const year = yearFilter || ACTIVE_YEAR;
                 const existingSubjects = new Set(list.map(a => a.subject));
                 CURRICULUM_SUBJECTS.forEach(subj => {
                     if (!existingSubjects.has(subj)) {
@@ -3657,7 +3800,7 @@
                     <td class="p-3 border font-semibold">${a.subject || ''}</td>
                     <td class="p-3 border text-edu-blue font-bold">${a.teacher || '<span class="text-slate-400 font-normal">غير مسند</span>'}</td>
                     <td class="p-3 border text-center">${respCell}</td>
-                    <td class="p-3 border font-mono text-center">${a.year || '2026-2027'}</td>
+                    <td class="p-3 border font-mono text-center">${a.year || ACTIVE_YEAR}</td>
                     <td class="p-3 border text-center">
                         ${realIdx >= 0
                             ? `<button onclick="removeAssignment(${realIdx})" class="square-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 text-xs font-bold" title="حذف"><i class="fa-solid fa-trash-can"></i></button>`
@@ -3908,7 +4051,7 @@
                 }
                 const [level, group] = groupVal.split('-');
                 const yearEl = document.getElementById('assignSideYear');
-                const year = (yearEl && yearEl.value) ? yearEl.value : '2026-2027';
+                const year = (yearEl && yearEl.value) ? yearEl.value : ACTIVE_YEAR;
                 // منع التكرار: نفس المادة + نفس الفوج + نفس الأستاذ
                 const exists = assignmentsData.some(a =>
                     a.level === level && String(a.group) === String(group) && a.subject === subject &&
@@ -3967,7 +4110,7 @@
             const [id, teacherName, subject] = teacherVal.split('|');
             const [level, group] = groupVal.split('-');
             const yearEl = document.getElementById('assignSideYear');
-            const year = (yearEl && yearEl.value) ? yearEl.value : '2026-2027';
+            const year = (yearEl && yearEl.value) ? yearEl.value : ACTIVE_YEAR;
             assignmentsData.push({
                 level, group, subject: subject || '', teacher: teacherName || '', responsible: teacherName || '', teacherId: id, year
             });
@@ -4054,7 +4197,7 @@
                         return;
                     }
                     const yearEl = document.getElementById('assignSideYear');
-                    const defaultYear = (yearEl && yearEl.value) ? yearEl.value : '2026-2027';
+                    const defaultYear = (yearEl && yearEl.value) ? yearEl.value : ACTIVE_YEAR;
                     let added = 0;
                     let skipped = 0;
                     json.forEach((row) => {
@@ -4069,7 +4212,7 @@
                         const subject = get('المادة', 'subject', 'Subject', 'المادة الدراسية');
                         const teacher = get('الأستاذ', 'الأستاذ(ة)', 'teacher', 'Teacher', 'اسم الأستاذ', 'الأستاذ المسند');
                         const responsible = get('مسؤول المادة', 'responsible', 'مسؤول') || teacher;
-                        const year = get('السنة الدراسية', 'year', 'Year') || defaultYear;
+                        const year = ACTIVE_YEAR; // يُسجَّل الإسناد في السنة الدراسية النشطة
                         if (!subject && !teacher) return;
                         // منع التكرار: نفس المستوى + الفوج + المادة (+ الأستاذ إن وُجد)
                         const exists = assignmentsData.some(a =>
@@ -4227,7 +4370,7 @@
                     <div style="text-align:right; margin: 8px 0; font-size: 12px;">
                         <p style="margin:2px; font-weight:bold;">مديرية التربية للجزائر غرب</p>
                         <p style="margin:2px; font-weight:bold;">متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                        <p style="margin:2px;">السنة الدراسية: 2026 - 2027</p>
+                        <p style="margin:2px;">السنة الدراسية: ${yearSp()}</p>
                     </div>
                     <h2 class="text-xl font-extrabold mt-4 text-edu-blue border-b-2 border-edu-blue pb-2 inline-block">محضر تنصيب</h2>
                 </div>
@@ -4293,7 +4436,7 @@
             const yearEl = document.getElementById('filterSchoolYear');
             const levelFilter = levelEl ? levelEl.value : '';
             const groupFilter = groupEl ? groupEl.value : '';
-            const yearLabel = (yearEl && yearEl.value) ? yearEl.value : '2026-2027';
+            const yearLabel = (yearEl && yearEl.value) ? yearEl.value : ACTIVE_YEAR;
 
             let list = studentsData.slice();
             if (levelFilter) list = list.filter(s => s.level === levelFilter);
@@ -4628,7 +4771,7 @@
                         <div style="text-align:right;font-size:12px;line-height:1.6">
                             <p style="margin:2px;font-weight:bold">مديرية التربية للجزائر غرب</p>
                             <p style="margin:2px;font-weight:bold">متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                            <p style="margin:2px">السنة الدراسية: 2026-2027</p>
+                            <p style="margin:2px">السنة الدراسية: ${ACTIVE_YEAR}</p>
                         </div>
                         <div style="text-align:center">
                             <p style="font-weight:bold;margin:2px">الجمهورية الجزائرية الديمقراطية الشعبية</p>
@@ -5220,7 +5363,7 @@
             tbody.innerHTML = '';
             let totalStudents = 0;
             const yearEl = document.getElementById('numbersYearSelect');
-            const yearLabel = (yearEl && yearEl.value) ? yearEl.value : '2026-2027';
+            const yearLabel = (yearEl && yearEl.value) ? yearEl.value : ACTIVE_YEAR;
             levels.forEach(lvl => {
                 const list = studentsData.filter(s => s.level === lvl);
                 const males = list.filter(s => (s.gender || '').includes('ذكر') || (s.gender || '').toLowerCase() === 'm').length;
@@ -5267,7 +5410,7 @@
             const ws = XLSX.utils.json_to_sheet(rows);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'التمدرس بالأرقام');
-            XLSX.writeFile(wb, 'التمدرس_بالأرقام_2026_2027.xlsx');
+            XLSX.writeFile(wb, 'التمدرس_بالأرقام_' + ACTIVE_YEAR.replace('-', '_') + '.xlsx');
             showToast('تم تصدير الإحصائيات');
         }
         function exportOctoberData() {
@@ -5290,7 +5433,7 @@
             const ws = XLSX.utils.json_to_sheet(rows);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'حالة أول أكتوبر');
-            XLSX.writeFile(wb, 'حالة_أول_أكتوبر_2026-2027.xlsx');
+            XLSX.writeFile(wb, 'حالة_أول_أكتوبر_' + ACTIVE_YEAR + '.xlsx');
             showToast('تم تصدير البيانات بنجاح');
         }
 
@@ -5602,7 +5745,7 @@
                     <div style="text-align:right;line-height:1.5">
                         <p style="font-weight:bold;margin:2px">مديرية التربية للجزائر غرب</p>
                         <p style="font-weight:bold;margin:2px">متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                        <p style="margin:2px">السنة الدراسية: 2026 - 2027</p>
+                        <p style="margin:2px">السنة الدراسية: ${yearSp()}</p>
                     </div>
                     <div style="text-align:center"><p style="font-weight:bold">الجمهورية الجزائرية الديمقراطية الشعبية</p><p>وزارة التربية الوطنية</p></div>
                 </div>
@@ -5632,7 +5775,7 @@
                     html: '<div style="text-align:right;direction:rtl;font-size:13px;line-height:1.8">' +
                         '<p><strong>مديرية التربية للجزائر غرب</strong></p>' +
                         '<p>متوسطة الشهيد خالد مكاوي - سطاوالي</p>' +
-                        '<p>السنة الدراسية: 2026 - 2027</p>' +
+                        '<p>السنة الدراسية: ' + yearSp() + '</p>' +
                         '<hr style="margin:12px 0">' +
                         '<p>هذه الوثيقة الرسمية («' + title + '») متاحة للتحميل والاطلاع من المنصة الرقمية للمؤسسة.</p>' +
                         '<p class="text-slate-500" style="font-size:11px;margin-top:8px">المحتوى يُحدَّث وفق التوجيهات الرسمية لوزارة التربية الوطنية.</p></div>',
@@ -5713,7 +5856,7 @@
             const html = `<div style="font-family:Cairo,sans-serif;direction:rtl;padding:16px;font-size:12px">
                 <p style="text-align:center;font-weight:bold">الجمهورية الجزائرية الديمقراطية الشعبية — وزارة التربية الوطنية</p>
                 <p style="text-align:center">مديرية التربية للجزائر غرب — متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                <h3 style="text-align:center;border-bottom:2px solid #000;display:inline-block">جدول الحراسة للاختبار — 2026/2027</h3>
+                <h3 style="text-align:center;border-bottom:2px solid #000;display:inline-block">جدول الحراسة للاختبار — ${ACTIVE_YEAR.replace('-', '/')}</h3>
                 <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:11px">
                     <thead><tr style="background:#eee">
                         <th style="border:1px solid #000;padding:5px">ر</th>
@@ -5755,7 +5898,7 @@
                         <p style="margin:2px;font-weight:bold">متوسطة الشهيد خالد مكاوي - سطاوالي</p>
                     </div>
                     <h2 style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin:16px 0">${title}</h2>
-                    <p>السنة الدراسية: 2026 / 2027</p>
+                    <p>السنة الدراسية: ${ACTIVE_YEAR.replace('-', ' / ')}</p>
                     <p>نحن الممضي أسفله مدير المؤسسة، نُعلم ولي أمر التلميذ(ة):</p>
                     <p><strong>اللقب والاسم:</strong> ${student.surname || ''} ${student.name || ''}</p>
                     <p><strong>رقم التعريف:</strong> ${student.id || ''}</p>
@@ -5880,28 +6023,7 @@
                 document.getElementById('mainHeader').classList.remove('hidden');
                 document.getElementById('mainContent').classList.remove('hidden');
                 try { sessionStorage.setItem('edu_logged_in', '1'); } catch(e) {}
-                const saved = loadFromDB();
-                if (saved) {
-                    if (Array.isArray(saved.usersData)) usersData = saved.usersData;
-                    if (Array.isArray(saved.studentsData)) studentsData = saved.studentsData;
-                    if (Array.isArray(saved.struckStudents)) struckStudents = saved.struckStudents;
-                    if (Array.isArray(saved.parentsData)) parentsData = saved.parentsData;
-                    if (Array.isArray(saved.strikesData)) strikesData = saved.strikesData;
-                    if (Array.isArray(saved.assignmentsData)) assignmentsData = saved.assignmentsData;
-                    if (Array.isArray(saved.absencesList)) absencesList = saved.absencesList;
-                    if (saved.groupsPerLevel && typeof saved.groupsPerLevel === 'object') {
-                        groupsPerLevel = { ...groupsPerLevel, ...saved.groupsPerLevel };
-                    }
-                    if (saved.structuresData && typeof saved.structuresData === 'object') {
-                        structuresData = { ...structuresData, ...saved.structuresData };
-                    }
-                }
-                try {
-                    const tt = localStorage.getItem('edu_timetable');
-                    if (tt) timetableData = JSON.parse(tt);
-                } catch(e) {}
-                loadExtraState();
-                normalizeStoredStudents();
+                bootYearState();
                 navigateTo('home');
                 showToast('مرحباً — تم الدخول بنجاح إلى فضاء المؤسسة');
             } else {
@@ -5936,28 +6058,7 @@
                 document.getElementById('mainHeader').classList.remove('hidden');
                 document.getElementById('mainContent').classList.remove('hidden');
                 try { sessionStorage.setItem('edu_logged_in', '1'); } catch(e) {}
-                const saved = loadFromDB();
-                if (saved) {
-                    if (Array.isArray(saved.usersData)) usersData = saved.usersData;
-                    if (Array.isArray(saved.studentsData)) studentsData = saved.studentsData;
-                    if (Array.isArray(saved.struckStudents)) struckStudents = saved.struckStudents;
-                    if (Array.isArray(saved.parentsData)) parentsData = saved.parentsData;
-                    if (Array.isArray(saved.strikesData)) strikesData = saved.strikesData;
-                    if (Array.isArray(saved.assignmentsData)) assignmentsData = saved.assignmentsData;
-                    if (Array.isArray(saved.absencesList)) absencesList = saved.absencesList;
-                    if (saved.groupsPerLevel && typeof saved.groupsPerLevel === 'object') {
-                        groupsPerLevel = { ...groupsPerLevel, ...saved.groupsPerLevel };
-                    }
-                    if (saved.structuresData && typeof saved.structuresData === 'object') {
-                        structuresData = { ...structuresData, ...saved.structuresData };
-                    }
-                }
-                try {
-                    const tt = localStorage.getItem('edu_timetable');
-                    if (tt) timetableData = JSON.parse(tt);
-                } catch(e) {}
-                loadExtraState();
-                normalizeStoredStudents();
+                bootYearState();
                 navigateTo('home');
                 showToast('تم الدخول الموحد عبر dzaïr digital services بنجاح');
             } else {
@@ -6051,32 +6152,7 @@
                     document.getElementById('loginOverlay').classList.add('hidden');
                     document.getElementById('mainHeader').classList.remove('hidden');
                     document.getElementById('mainContent').classList.remove('hidden');
-                    const saved = loadFromDB();
-                    if (saved) {
-                        if (Array.isArray(saved.usersData)) usersData = saved.usersData;
-                        if (Array.isArray(saved.studentsData)) studentsData = saved.studentsData;
-                        if (Array.isArray(saved.struckStudents)) struckStudents = saved.struckStudents;
-                        if (Array.isArray(saved.parentsData)) parentsData = saved.parentsData;
-                        if (Array.isArray(saved.strikesData)) strikesData = saved.strikesData;
-                        if (Array.isArray(saved.assignmentsData)) assignmentsData = saved.assignmentsData;
-                        if (Array.isArray(saved.absencesList)) absencesList = saved.absencesList;
-                        if (saved.groupsPerLevel && typeof saved.groupsPerLevel === 'object') {
-                            groupsPerLevel = { ...groupsPerLevel, ...saved.groupsPerLevel };
-                        }
-                        if (saved.exemptions && typeof saved.exemptions === 'object') {
-                            window._exemptions = saved.exemptions;
-                        }
-                    }
-                    try {
-                        const tt = localStorage.getItem('edu_timetable');
-                        if (tt) timetableData = JSON.parse(tt);
-                    } catch(e) {}
-                    try {
-                        const ex = localStorage.getItem('edu_exemptions');
-                        if (ex) window._exemptions = JSON.parse(ex);
-                    } catch(e) {}
-                    loadExtraState();
-                    normalizeStoredStudents();
+                    bootYearState();
                     const lastView = sessionStorage.getItem('edu_current_view') || 'home';
                     navigateTo(lastView);
                     if (typeof renderExamGuardTable === 'function') renderExamGuardTable();
@@ -6093,14 +6169,19 @@
         }
         function exportUnifiedDB() {
             try {
+                if (window._dbLoaded) window.saveToDB();
+                const years = {};
+                SCHOOL_YEARS.forEach(y => {
+                    const o = {};
+                    YEARLY_KEYS.forEach(k => { const v = _lsGet.call(localStorage, yKey(k, y)); if (v != null) o[k] = v; });
+                    years[y] = o;
+                });
                 const payload = {
-                    version: 1,
+                    version: 2,
                     exportedAt: new Date().toISOString(),
-                    usersData, studentsData, struckStudents, examGuardData, parentsData, strikesData, assignmentsData, absencesList,
-                    groupsPerLevel: typeof groupsPerLevel !== 'undefined' ? groupsPerLevel : {},
-                    structuresData: typeof structuresData !== 'undefined' ? structuresData : {},
-                    pedagogicalMap: typeof pedagogicalMap !== 'undefined' ? pedagogicalMap : {},
-                    timetableData: typeof timetableData !== 'undefined' ? timetableData : {}
+                    activeYear: ACTIVE_YEAR,
+                    usersData,
+                    years
                 };
                 const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
                 const a = document.createElement('a');
@@ -6108,7 +6189,7 @@
                 a.download = 'edu_platform_db_' + new Date().toISOString().slice(0,10) + '.json';
                 a.click();
                 URL.revokeObjectURL(a.href);
-                showToast('تم تصدير قاعدة البيانات الموحدة بنجاح');
+                showToast('تم تصدير قاعدة البيانات الموحدة (كل السنوات الدراسية) بنجاح');
             } catch (e) {
                 showToast('فشل التصدير');
             }
@@ -6120,6 +6201,23 @@
             reader.onload = function(e) {
                 try {
                     const data = JSON.parse(e.target.result);
+                    if (data && data.years && typeof data.years === 'object') {
+                        // ملف جديد: يحوي بيانات كل سنة دراسية على حدة
+                        if (Array.isArray(data.usersData)) { try { _lsSet.call(localStorage, USERS_KEY, JSON.stringify(data.usersData)); } catch (x) {} }
+                        SCHOOL_YEARS.forEach(y => {
+                            const o = data.years[y];
+                            if (!o) return;
+                            YEARLY_KEYS.forEach(k => { if (typeof o[k] === 'string') _lsSet.call(localStorage, yKey(k, y), o[k]); });
+                        });
+                        resetYearState();
+                        loadYearState();
+                        syncYearUI();
+                        showToast('تم استيراد قاعدة البيانات الموحدة بنجاح — بيانات كل سنة دراسية محفوظة على حدة');
+                        closeAccountDBModal();
+                        navigateTo(sessionStorage.getItem('edu_current_view') || 'home');
+                        return;
+                    }
+                    // ملف قديم (سنة واحدة): يُستورد في السنة الدراسية النشطة
                     if (Array.isArray(data.usersData)) usersData = data.usersData;
                     if (Array.isArray(data.studentsData)) studentsData = data.studentsData;
                     if (Array.isArray(data.struckStudents)) struckStudents = data.struckStudents;
@@ -6316,7 +6414,7 @@
 <script>
 /* ===== طبقة الإضافات الجديدة (لا تغيّر الأقسام السابقة، تضيف وتصحّح فقط) ===== */
 (function () {
-  const S = { rep: 'الجمهورية الجزائرية الديمقراطية الشعبية', min: 'وزارة التربية الوطنية', dir: 'مديرية التربية للجزائر غرب', name: 'متوسطة الشهيد خالد مكاوي (سطاوالي)', year: '2026-2027' };
+  const S = { rep: 'الجمهورية الجزائرية الديمقراطية الشعبية', min: 'وزارة التربية الوطنية', dir: 'مديرية التربية للجزائر غرب', name: 'متوسطة الشهيد خالد مكاوي (سطاوالي)', get year() { return getActiveYear(); } };
   const h = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = id => document.getElementById(id);
   const nz = s => String(s || '').replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u0652]/g, '');
@@ -6643,12 +6741,14 @@
   const LS = { g: 'edu_grades_v1', c: 'edu_council_v1', f: 'edu_final_v1', k: 'edu_coef_v1' };
   const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
   let gradesData = ld(LS.g, {}), councilData = ld(LS.c, {}), finalData = ld(LS.f, {}), coefData = ld(LS.k, {});
+  // إعادة تحميل نقاط السنة الدراسية النشطة (تُستدعى عند تبديل السنة)
+  window.__reloadGradeState = function () { gradesData = ld(LS.g, {}); councilData = ld(LS.c, {}); finalData = ld(LS.f, {}); coefData = ld(LS.k, {}); currentGbYear = getActiveYear(); };
   const _save = window.saveToDB;
   window.saveToDB = function () { _save(); try { localStorage.setItem(LS.g, JSON.stringify(gradesData)); localStorage.setItem(LS.c, JSON.stringify(councilData)); localStorage.setItem(LS.f, JSON.stringify(finalData)); localStorage.setItem(LS.k, JSON.stringify(coefData)); } catch (e) {} };
   let _gt; const autoSave = () => { clearTimeout(_gt); const b = $('gbAuto'); if (b) b.textContent = '… جارٍ الحفظ'; _gt = setTimeout(() => { window.saveToDB(); const b2 = $('gbAuto'); if (b2) b2.textContent = '✓ تم الحفظ تلقائياً'; }, 350); };
   const DEF_COEF = { 'اللغة العربية': 5, 'الرياضيات': 4, 'اللغة الفرنسية': 3, 'اللغة الإنجليزية': 2, 'التاريخ والجغرافيا': 2, 'علوم الطبيعة والحياة': 2, 'علوم فيزيائية وتكنولوجيا': 2, 'التربية الإسلامية': 2, 'اللغة الأمازيغية': 2 };
   const coef = s => +(coefData[s] != null ? coefData[s] : (DEF_COEF[s] || 1));
-  let currentGbYear = '2026-2027';
+  let currentGbYear = getActiveYear();
   const gk = (t, s, id) => (typeof currentGbYear !== 'undefined' && currentGbYear ? currentGbYear + '|' : '') + t + '|' + s + '|' + id;
   const num = v => { if (v === '' || v == null) return ''; const x = parseFloat(toAsciiDigits(v).replace(',', '.')); return isNaN(x) ? '' : x; };
   const f2 = v => (v === '' || v == null || isNaN(v)) ? '' : (Math.round(v * 100) / 100).toFixed(2);
@@ -6823,7 +6923,7 @@
 
   /* تبويب: طباعة كشف النقاط الفردي */
   window.gbT4Init = function () {
-    const y = $('gbT4Year'); if (!y.options.length) { const a = +S.year.slice(0, 4); y.innerHTML = [a - 1, a, a + 1].map(x => '<option' + (x === a ? ' selected' : '') + '>' + x + '-' + (x + 1) + '</option>').join(''); }
+    const y = $('gbT4Year'); if (!y.options.length) populateYearSelects(); else y.value = getActiveYear();
     const l = $('gbT4Level'); if (!l.options.length) { l.innerHTML = LV.map(x => '<option>' + x + '</option>').join(''); fillGroups('gbT4Group', l.value, false); }
   };
   window.gbT4Level = () => fillGroups('gbT4Group', $('gbT4Level').value, false);
@@ -6990,7 +7090,7 @@
 
   /* إسناد آلي للأساتذة حسب المادة — بدون تكرار في الجدول */
   window.autoAssignTeachersBySubject = function () {
-    const year = ($('assignSideYear') || {}).value || S.year || '2026-2027';
+    const year = ($('assignSideYear') || {}).value || S.year;
     const groupFilter = ($('assignSideGroup') || {}).value || '';
     const teachers = (usersData || []).filter(u => typeof isTeacherUser === 'function' ? isTeacherUser(u) : !!u.subject);
     if (!teachers.length) { toast('لا يوجد أساتذة في ملفات المستخدمين — استورد البيانات أولاً'); return; }
@@ -7129,15 +7229,14 @@
   const origGk = (t, s, id) => t + '|' + s + '|' + id;
   // نعيد تعريف مفتاح النقاط ليشمل السنة
   window.gbYearChange = function () {
-    currentGbYear = ($('gbYear') || {}).value || '2026-2027';
-    gbRefresh();
+    switchSchoolYear(($('gbYear') || {}).value || getActiveYear());
   };
   // تغليف gk داخل سياق السنة
   const yearGk = (t, s, id) => currentGbYear + '|' + t + '|' + s + '|' + id;
   // عند التهيئة
   const _gbInit = window.gbInit;
   window.gbInit = function () {
-    if ($('gbYear')) currentGbYear = $('gbYear').value || '2026-2027';
+    currentGbYear = getActiveYear();
     if (typeof _gbInit === 'function') _gbInit();
     // ملء المواد الرسمية فقط
     if ($('gbSubject')) {
@@ -7196,7 +7295,7 @@
       '</svg><div class="text-xs font-bold text-slate-700 mt-1">' + label + '</div></div>';
   }
   window.renderGeneralStats = function () {
-    const year = ($('gsYearSelect') || {}).value || '2026-2027';
+    const year = ($('gsYearSelect') || {}).value || getActiveYear();
     const tot = studentsData.length || 0;
     const males = studentsData.filter(s => String(s.gender || '').includes('ذكر')).length;
     const females = tot - males;
