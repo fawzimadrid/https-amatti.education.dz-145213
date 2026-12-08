@@ -642,13 +642,6 @@
                 </div>
             </div>
             <div class="flex items-center space-x-4 space-x-reverse text-xs md:text-sm mt-2 md:mt-0 flex-wrap gap-2">
-                <label class="bg-edu-darkblue px-3 py-1.5 flex items-center gap-2" title="تتغير كل بيانات المنصة حسب السنة الدراسية المختارة">
-                    <i class="fa-solid fa-calendar-days text-yellow-300"></i> السنة الدراسية
-                    <select id="globalYearSelect" onchange="switchSchoolYear(this.value)" class="text-xs p-1 bg-white text-slate-900 font-bold" style="border-radius:0;">
-                        <option value="2026-2027" selected>2026-2027</option>
-                        <option value="2025-2026">2025-2026</option>
-                    </select>
-                </label>
                 <span class="bg-emerald-800 px-3 py-1.5 flex items-center gap-1.5" title="حماية بيانات المنصة مفعّلة">
                     <i class="fa-solid fa-shield-halved text-emerald-300"></i> حماية البيانات
                 </span>
@@ -6530,9 +6523,19 @@
                     </h3>
                     <button onclick="closeAccountDBModal()" class="text-slate-500 hover:text-red-600 text-xl font-bold px-2">&times;</button>
                 </div>
-                <p class="text-xs text-slate-600 mb-5 leading-6">
+                <p class="text-xs text-slate-600 mb-4 leading-6">
                     تصدير أو استيراد قاعدة البيانات الموحدة للمنصة (الموظفون، التلاميذ، الإسنادات، الخريطة التربوية، الجداول الزمنية...). البيانات محفوظة نهائياً عبر التخزين المحلي ولا تتغير تلقائياً.
                 </p>
+                <div class="bg-blue-50 border border-blue-200 p-3 mb-5">
+                    <label class="block text-xs font-bold text-slate-800 mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-days text-edu-blue"></i> السنة الدراسية النشطة
+                    </label>
+                    <select id="globalYearSelect" onchange="switchSchoolYear(this.value)" class="w-full text-sm p-2.5 bg-white border border-slate-300 font-bold text-slate-900" style="border-radius:0;">
+                        <option value="2026-2027" selected>2026-2027</option>
+                        <option value="2025-2026">2025-2026</option>
+                    </select>
+                    <p class="text-[11px] text-slate-500 mt-1.5">تتغير كل بيانات المنصة حسب السنة الدراسية المختارة.</p>
+                </div>
                 <div class="flex flex-wrap gap-3 justify-center items-center">
                     <button onclick="exportUnifiedDB()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 text-sm font-bold flex items-center gap-2">
                         <i class="fa-solid fa-file-export"></i> تصدير قاعدة البيانات
@@ -6585,15 +6588,15 @@
   }
   function docBarBlock(nin) {
     const code = (nin && String(nin).trim()) ? String(nin).trim() : newDocCode();
-    return '<div data-docbar style="margin-top:6px;padding-top:3px;border-top:1px dashed #555;text-align:center;font-family:Cairo,monospace,sans-serif;page-break-inside:avoid;line-height:1.15">' +
+    return '<div data-docbar style="margin-top:6px;padding-top:3px;border-top:1px solid #94a3b8;text-align:center;font-family:Cairo,monospace,sans-serif;page-break-inside:avoid;line-height:1.15">' +
       barcodeSVG(code, { width: 1.05, height: 22, fontSize: 11, displayValue: false }) +
-      '<div style="margin-top:2px;font-size:13px;font-weight:700;letter-spacing:1px;font-family:Times New Roman,Times,serif">رقم التعريف الوطني: ' + code + '</div></div>';
+      '<div style="margin-top:2px;font-size:13px;font-weight:700;letter-spacing:1px;font-family:Times New Roman,Times,serif">' + code + '</div></div>';
   }
   function medBarBlock(code) {
     const c = (code && String(code).trim()) ? String(code).trim() : newDocCode();
-    return '<div data-docbar style="margin-top:8px;padding-top:4px;border-top:1px dashed #555;text-align:center;font-family:Cairo,sans-serif;page-break-inside:avoid">' +
+    return '<div data-docbar style="margin-top:8px;padding-top:4px;border-top:1px solid #94a3b8;text-align:center;font-family:Cairo,sans-serif;page-break-inside:avoid">' +
       barcodeSVG(c, { width: 1.25, height: 30, fontSize: 12, displayValue: false }) +
-      '<div style="margin-top:2px;font-size:13px;font-weight:700;letter-spacing:0.8px;font-family:Times New Roman,Times,serif">رقم التعريف الوطني: ' + c + '</div></div>';
+      '<div style="margin-top:2px;font-size:13px;font-weight:700;letter-spacing:0.8px;font-family:Times New Roman,Times,serif">' + c + '</div></div>';
   }
   const _open = window.open;
   window.open = function () {
@@ -7110,18 +7113,24 @@
   const TRCSS = '.tr-pg{font-family:Cairo,sans-serif;direction:rtl;color:#000;font-size:10px;padding:3px 5px;box-sizing:border-box;page-break-inside:avoid;page-break-after:always}' +
     '.tr-pg:last-child{page-break-after:auto}' +
     '.tr-pg .c{text-align:center;font-weight:700;margin:1px 0}' +
-    '.tr-pg .tbl-wrap{border:1.5px solid #334155;padding:0;margin-top:3px;background:#fff;box-shadow:inset 0 0 0 1px #94a3b8}' +
+    '.tr-pg .tr-title{font-size:13px;margin:6px 0 4px;font-weight:800;letter-spacing:0.3px;border:none!important;text-decoration:none!important;border-bottom:none!important}' +
+    '.tr-pg .tr-head{border:1px solid #334155;padding:3px 5px;margin-bottom:2px}' +
+    '.tr-pg .tbl-wrap{border:2px solid #1e3a5f;padding:0;margin-top:4px;background:#fff}' +
     '.tr-pg table{width:100%;border-collapse:collapse;margin:0;table-layout:fixed}' +
-    '.tr-pg th,.tr-pg td{border:1px solid #475569;padding:2px 3px;text-align:center;vertical-align:middle;line-height:1.15}' +
-    '.tr-pg th{background:#e2e8f0;font-weight:700;font-size:8.5px}' +
+    '.tr-pg th,.tr-pg td{border:1px solid #334155;padding:3px 3px;text-align:center;vertical-align:middle;line-height:1.2}' +
+    '.tr-pg th{background:linear-gradient(180deg,#dbeafe 0%,#bfdbfe 100%);font-weight:800;font-size:8.5px;color:#0f172a}' +
+    '.tr-pg tbody tr:nth-child(even){background:#f8fafc}' +
+    '.tr-pg .sum-row{background:#e0f2fe!important}' +
     '.tr-pg .subj{text-align:right;font-weight:700;font-size:9px;padding-right:4px}' +
-    '.tr-pg .teacher{display:block;font-size:7.5px;font-weight:400;color:#334155;margin-top:0}' +
+    '.tr-pg .teacher{display:block;font-size:7.5px;font-weight:400;color:#475569;margin-top:0}' +
     '.tr-pg .num{font-family:"Times New Roman",Times,serif!important;font-weight:700;letter-spacing:0.2px;font-size:10.5px}' +
-    '.tr-pg .sg{display:flex;justify-content:space-between;margin-top:6px;font-weight:700;font-size:10px}' +
-    '.tr-pg .info-tbl td{border:1px solid #94a3b8;padding:2px 4px;text-align:right;font-size:9px}' +
-    '.tr-pg .notes-col{min-width:18%;width:18%}' +
+    '.tr-pg .sg{display:flex;justify-content:space-between;margin-top:10px;font-weight:700;font-size:10px}' +
+    '.tr-pg .sg span{min-width:28%;text-align:center}' +
+    '.tr-pg .info-tbl td{border:1px solid #64748b;padding:3px 5px;text-align:right;font-size:9px;background:#f1f5f9}' +
+    '.tr-pg .notes-col,.tr-pg .guide-col{min-width:11%;width:12%}' +
+    '.tr-pg .tr-note{font-size:7.5px;margin:3px 0 0;color:#475569}' +
     '.pb{page-break-after:always}.pb:last-child{page-break-after:auto}' +
-    '@media print{@page{size:A4;margin:6mm}.tr-pg{padding:1px 3px;font-size:9px;page-break-inside:avoid}.tr-pg th,.tr-pg td{padding:1.5px 2px}.tr-pg .num{font-size:10px}}';
+    '@media print{@page{size:A4;margin:6mm}.tr-pg{padding:1px 3px;font-size:9px;page-break-inside:avoid}.tr-pg th,.tr-pg td{padding:2px 2px}.tr-pg .num{font-size:10px}.tr-pg .tr-title{border:none!important;text-decoration:none!important}}';
   function teacherForSubject(level, group, subject) {
     try {
       const a = (assignmentsData || []).find(x =>
@@ -7167,26 +7176,19 @@
     return { year, subs, rk: TERMS.map(t => rankMap(L, id => termAvg(t, id))).concat([rankMap(L, annAvg)]) };
   }
   function transcript(st, ctx, level, group, bar, periodTerm) {
-    const cell = v => (v === '' || v == null) ? '—' : f2(v);
-    const numCell = v => {
-      if (v === '' || v == null) return '—';
-      if (v === 'معفى') return '<span class="num" style="color:#b45309">معفى</span>';
-      return '<span class="num">' + f2(v) + '</span>';
-    };
+    const cell = v => (v === '' || v == null) ? '' : f2(v);
     const det = (t, s) => gradesData[gk(t, s, st.id)] || {};
     const term = periodTerm || TERMS[0];
     const tri = termToTri(term);
     const isT3 = term === 'الفصل الثالث' || tri === 'الثلاثي الثالث';
-    // أعمدة مضغوطة + خانة تقديرات موسّعة لإزالة الفراغ الأبيض
-    let headCols = '<th style="width:16%">المادة</th><th style="width:5%">المعامل</th>' +
-      '<th style="width:9%">التقييم المستمر</th><th style="width:9%">معدل الفروض</th><th style="width:8%">الاختبار</th>';
-    if (isT3) headCols += '<th style="width:7%">الاستدراك</th>';
-    headCols += '<th style="width:8%">المعدل</th><th style="width:7%">المجموع</th><th class="notes-col" style="width:18%">التقديرات</th>';
-    if (isT3) headCols += '<th style="width:8%">المعدل السنوي</th>';
+    // أعمدة: مادة، معامل، مستمر، فروض، اختبار، [استدراك]، معدل، مجموع، تقديرات، إرشادات
+    let headCols = '<th style="width:15%">المادة</th><th style="width:5%">المعامل</th>' +
+      '<th style="width:8%">التقييم المستمر</th><th style="width:8%">معدل الفروض</th><th style="width:7%">الاختبار</th>';
+    if (isT3) headCols += '<th style="width:6%">الاستدراك</th>';
+    headCols += '<th style="width:7%">المعدل</th><th style="width:6%">المجموع</th><th class="notes-col" style="width:12%">التقديرات</th><th class="guide-col" style="width:12%">الإرشادات</th>';
 
     let rows = '';
-    let sumCoef = 0, sumWeighted = 0, sumAnnual = 0, nAnnual = 0;
-    // دائماً كل المواد الرسمية — حتى لو لم تُحجز نقاط
+    let sumCoef = 0, sumWeighted = 0;
     ctx.subs.forEach(s => {
       const exempt = isExempted(st.id, s, term);
       const e = det(term, s);
@@ -7198,56 +7200,63 @@
       let r = '<tr>' + subjCell + '<td class="num">' + c + '</td>';
       if (exempt) {
         r += '<td colspan="' + (isT3 ? 4 : 3) + '" style="font-weight:700;color:#b45309">معفى</td>';
-        r += '<td class="num">—</td><td class="num">—</td><td style="font-size:9px;text-align:right;padding:2px 4px">' + h(e.t || 'معفى') + '</td>';
+        r += '<td class="num"></td><td class="num"></td>';
+        r += '<td style="font-size:9px;text-align:right;padding:2px 4px">' + h(e.t || 'معفى') + '</td>';
+        r += '<td style="font-size:9px;text-align:right;padding:2px 4px">' + h(e.g || '') + '</td>';
       } else {
         r += '<td class="num">' + cell(e.c) + '</td><td class="num">' + cell(e.h) + '</td><td class="num">' + cell(e.e) + '</td>';
         if (isT3) r += '<td class="num">' + cell(e.r != null ? e.r : '') + '</td>';
-        r += '<td><b class="num">' + cell(m) + '</b></td><td class="num">' + cell(total) + '</td><td style="font-size:9px;text-align:right;padding:2px 4px">' + h(e.t || '') + '</td>';
-      }
-      if (isT3) {
-        const ms = TERMS.map(t => avg(det(t, s)));
-        const annual = mean(ms);
-        r += '<td><b class="num">' + cell(annual) + '</b></td>';
-        if (annual !== '') { sumAnnual += annual * c; nAnnual += c; }
+        r += '<td><b class="num">' + cell(m) + '</b></td><td class="num">' + cell(total) + '</td>';
+        r += '<td style="font-size:9px;text-align:right;padding:2px 4px">' + h(e.t || '') + '</td>';
+        r += '<td style="font-size:9px;text-align:right;padding:2px 4px">' + h(e.g || '') + '</td>';
       }
       r += '</tr>';
       rows += r;
       if (!exempt && m !== '' && m != null && typeof m === 'number') { sumCoef += c; sumWeighted += m * c; }
     });
     const termM = sumCoef ? (sumWeighted / sumCoef) : '';
-    const annM = nAnnual ? (sumAnnual / nAnnual) : annAvg(st.id);
-    const rkTerm = (ctx.rk[TERMS.indexOf(term)] || ctx.rk[0] || {})[st.id] || '—';
-    const rkAnn = (ctx.rk[3] || {})[st.id] || '—';
+    const annM = annAvg(st.id);
+    const rkTerm = (ctx.rk[TERMS.indexOf(term)] || ctx.rk[0] || {})[st.id] || '';
+    const rkAnn = (ctx.rk[3] || {})[st.id] || '';
     const absNote = (typeof absencesList !== 'undefined' && Array.isArray(absencesList))
       ? absencesList.filter(a => String(a.studentId || a.id || '') === String(st.id)).length : 0;
-    const colSpan = isT3 ? 10 : 9;
+    // عدد الأعمدة: مادة+معامل+3(أو4)+معدل+مجموع+تقديرات+إرشادات
+    const dataCols = (isT3 ? 4 : 3) + 2; // مستمر/فروض/اختبار[/استدراك] + معدل + مجموع
+    const totalCols = 2 + dataCols + 2; // + مادة + معامل + تقديرات + إرشادات
 
-    rows += '<tr style="background:#e2e8f0;font-weight:700"><td colspan="2" style="text-align:right">المعدل الفصلي</td>' +
-      '<td colspan="' + (isT3 ? 5 : 4) + '"></td><td><b class="num">' + cell(termM) + '</b></td><td colspan="2"></td>' +
-      (isT3 ? '<td><b class="num">' + cell(annM) + '</b></td>' : '') + '</tr>';
-    rows += '<tr><td colspan="2" style="text-align:right">الترتيب في الفوج</td><td colspan="' + (colSpan - 2) + '" style="text-align:center" class="num">' + rkTerm + (isT3 ? ' (سنوي: ' + rkAnn + ')' : '') + '</td></tr>';
+    // صف المعدل الفصلي (+ المعدل السنوي بعدَه في الثلاثي الثالث فقط)
+    rows += '<tr class="sum-row"><td colspan="2" style="text-align:right;font-weight:700">المعدل الفصلي</td>' +
+      '<td colspan="' + (dataCols - 1) + '"></td><td><b class="num">' + cell(termM) + '</b></td>' +
+      '<td colspan="2"></td></tr>';
+    if (isT3) {
+      rows += '<tr class="sum-row"><td colspan="2" style="text-align:right;font-weight:700">المعدل السنوي</td>' +
+        '<td colspan="' + (dataCols - 1) + '"></td><td><b class="num">' + cell(annM) + '</b></td>' +
+        '<td colspan="2"></td></tr>';
+    }
+    rows += '<tr><td colspan="2" style="text-align:right">الترتيب في الفوج</td><td colspan="' + (totalCols - 2) + '" style="text-align:center" class="num">' +
+      (rkTerm || '') + (isT3 && rkAnn ? ' (سنوي: ' + rkAnn + ')' : '') + '</td></tr>';
     const dec = (councilData[term + '|' + st.id] || {}).d || '';
-    rows += '<tr><td colspan="2" style="text-align:right">قرار مجلس القسم</td><td colspan="' + (colSpan - 2) + '" style="text-align:center">' + h(dec || (isT3 ? (finalDec(st.id, annM) || '—') : '—')) + '</td></tr>';
+    rows += '<tr><td colspan="2" style="text-align:right">قرار مجلس القسم</td><td colspan="' + (totalCols - 2) + '" style="text-align:center">' +
+      h(dec || (isT3 ? (finalDec(st.id, annM) || '') : '')) + '</td></tr>';
 
     const nin = st.id || st.nin || '';
-    return '<div style="border:1px solid #334155;padding:3px 5px;margin-bottom:1px">' +
+    return '<div class="tr-head">' +
       '<p class="c" style="margin:0;font-size:10px">' + S.rep + '</p>' +
       '<p class="c" style="margin:0;font-size:10px">' + S.min + '</p>' +
       '<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:2px;font-size:9.5px">' +
       '<span>' + S.dir + '</span><span>' + S.name + '</span><span>السنة الدراسية: ' + h(ctx.year) + '</span></div></div>' +
-      '<h2 class="c" style="font-size:12px;margin:5px 0 2px;border-bottom:2px solid #000;display:inline-block;padding:0 10px;position:relative;right:50%;transform:translateX(50%)">كشف النقاط</h2>' +
-      '<p class="c" style="font-size:10.5px;margin:0 0 3px;font-weight:800">' + h(tri) + ' — ' + h(ctx.year) + '</p>' +
+      '<h2 class="c tr-title">كشف نقاط ' + h(tri) + '</h2>' +
       '<table class="info-tbl" style="width:100%;border-collapse:collapse;margin-bottom:3px"><tr>' +
       '<td>رقم التعريف: <b class="num">' + h(st.id) + '</b></td>' +
       '<td>اللقب والاسم: <b>' + h((st.surname || '') + ' ' + (st.name || '')) + '</b></td>' +
-      '<td>تاريخ الميلاد: <b class="num">' + h(st.birthDate || '—') + '</b></td>' +
+      '<td>تاريخ الميلاد: <b class="num">' + h(st.birthDate || '') + '</b></td>' +
       '<td>الفوج التربوي: <b>' + h(gl(level, group)) + '</b></td></tr>' +
-      '<tr><td>الجنس: <b>' + h(st.gender || '—') + '</b></td>' +
-      '<td>مكان الميلاد: <b>' + h(st.birthPlace || '—') + '</b></td>' +
+      '<tr><td>الجنس: <b>' + h(st.gender || '') + '</b></td>' +
+      '<td>مكان الميلاد: <b>' + h(st.birthPlace || '') + '</b></td>' +
       '<td>الصفة: <b>' + h(st.status || 'خارجي') + '</b></td>' +
       '<td>غيابات مسجّلة: <b class="num">' + absNote + '</b></td></tr></table>' +
       '<div class="tbl-wrap"><table><thead><tr>' + headCols + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '<p style="font-size:7.5px;margin:2px 0 0;color:#334155">ملاحظة: معدل المادة = ((التقييم المستمر + معدل الفروض) / 2 + 2 × الاختبار) / 3 — المجموع = المعدل × المعامل.</p>' +
+      '<p class="tr-note">ملاحظة: معدل المادة = ((التقييم المستمر + معدل الفروض) / 2 + 2 × الاختبار) / 3 — المجموع = المعدل × المعامل.</p>' +
       '<div class="sg"><span>ولي التلميذ</span><span>الأستاذ الرئيسي / المستشار</span><span>مدير المؤسسة</span></div>' +
       (bar ? docBarBlock(nin) : '');
   }
