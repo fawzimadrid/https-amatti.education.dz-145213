@@ -332,8 +332,9 @@
             white-space: nowrap;
         }
         #gbTrPreview .tr-pg { max-width: 100%; box-sizing: border-box; }
-        #gbTrPreview .tr-pg .tbl-wrap { padding: 0 !important; margin-top: 3px !important; }
-        #gbTrPreview .tr-pg table { width: 100% !important; }
+        #gbTrPreview .tr-pg .tbl-wrap { padding: 0 !important; margin-top: 3px !important; border: none !important; box-shadow: none !important; }
+        #gbTrPreview .tr-pg table { width: 100% !important; table-layout: fixed !important; }
+        #gbTrPreview .tr-pg th, #gbTrPreview .tr-pg td { padding: 5px 6px !important; }
         #gbTrPreview .tr-pg .num {
             font-family: "Times New Roman", Times, serif !important;
             font-weight: 700;
@@ -1641,9 +1642,6 @@
                             <button onclick="document.getElementById('assignTeachersExcelInput').click()" class="square-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3">
                                 <i class="fa-solid fa-file-excel"></i> استيراد قائمة الأساتذة المسندة (Excel)
                             </button>
-                            <button onclick="exportAssignedTeachersList()" class="square-btn w-full bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3">
-                                <i class="fa-solid fa-file-export"></i> تصدير قائمة الأساتذة المسندين
-                            </button>
                             <button onclick="clearAllAssignments()" class="square-btn w-full bg-red-600 hover:bg-red-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1">
                                 <i class="fa-solid fa-trash-can"></i> إلغاء الإسناد الكلي للأساتذة
                             </button>
@@ -1652,7 +1650,8 @@
                                 <select id="assignFLevel" onchange="onAssignFilter()" class="w-full text-xs p-2 border border-slate-300 bg-white mb-2" style="border-radius:0"><option value="">-- كل المستويات --</option><option value="أولى">أولى</option><option value="ثانية">ثانية</option><option value="ثالثة">ثالثة</option><option value="رابعة">رابعة</option></select>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">تصفية حسب الفوج التربوي</label>
                                 <select id="assignFGroup" onchange="onAssignFilter()" class="w-full text-xs p-2 border border-slate-300 bg-white mb-3" style="border-radius:0"><option value="">-- الفوج --</option></select>
-                                <button onclick="downloadBookingLists()" class="square-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-file-excel"></i> تحميل قوائم الحجز (Excel)</button>
+                                <button onclick="downloadBookingLists()" class="square-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 mb-2"><i class="fa-solid fa-file-excel"></i> تحميل قوائم الحجز (Excel)</button>
+                                <button onclick="exportBemTeachersList()" class="square-btn w-full bg-teal-700 hover:bg-teal-800 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> تصدير قائمة الأساتذة للامتحانات الرسمية (BEM)</button>
                             </div>
                         </div>
 
@@ -3008,32 +3007,6 @@
                     </button>
                     <button onclick="closeExamRegModal()" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-8 py-2 text-xs font-bold flex items-center gap-2">
                         <i class="fa-solid fa-xmark"></i> إلغاء
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة معلومات التلميذ (قراءة فقط) — نافذة بيضاء داخل نافذة بيضاء -->
-    <div id="studentInfoModalOverlay" class="fixed inset-0 z-[60] hidden modal-clean-overlay flex items-center justify-center p-2 sm:p-4 no-print">
-        <div class="modal-clean-box p-0 overflow-hidden flex flex-col" style="width:95vw;max-width:820px;max-height:94vh;background:#ffffff;">
-            <div class="bg-white m-4 p-4 flex-1 overflow-y-auto" style="border:1px solid #e2e8f0;">
-                <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-200">
-                    <h3 class="text-base font-extrabold text-edu-blue flex items-center gap-2">
-                        <i class="fa-solid fa-id-card"></i> معلومات التلميذ — للمراقبة والتحقق (بدون تعديل)
-                    </h3>
-                    <button onclick="closeStudentInfoModal()" class="text-slate-500 hover:text-red-600 text-xl font-bold px-2" title="غلق">&times;</button>
-                </div>
-                <!-- النافذة البيضاء الداخلية -->
-                <div class="bg-white p-5" style="border:2px solid #94a3b8;">
-                    <div id="studentInfoInner" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3"></div>
-                    <p class="text-[11px] text-slate-500 mt-5 pt-3 border-t border-slate-200 text-center">
-                        هذه النافذة للعرض والمراقبة فقط — لا يمكن تعديل البيانات من هنا.
-                    </p>
-                </div>
-                <div class="flex items-center justify-center gap-3 mt-5">
-                    <button onclick="closeStudentInfoModal()" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-10 py-2.5 text-xs font-bold flex items-center gap-2">
-                        <i class="fa-solid fa-xmark"></i> غلق النافذة
                     </button>
                 </div>
             </div>
@@ -4832,7 +4805,7 @@
                         <td class="border border-slate-200 text-center">${regBadge(s)}</td>
                         <td class="border border-slate-200 text-center whitespace-nowrap">
                             <button onclick="openExamRegModal(${idx})" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 text-xs font-bold ml-1"><i class="fa-solid fa-user-check"></i> تسجيل</button>
-                            <button onclick="openStudentInfoModal(${idx})" class="square-btn bg-slate-700 hover:bg-slate-800 text-white px-2.5 py-1 text-xs font-bold"><i class="fa-solid fa-id-card"></i> معلومات التلميذ</button>
+                            <button onclick="openStudentInfoView(${idx})" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-2.5 py-1 text-xs font-bold" title="معلومات التلميذ (قراءة فقط)"><i class="fa-solid fa-id-card"></i> معلومات التلميذ</button>
                         </td>
                     </tr>`;
                 }).join('');
@@ -4844,6 +4817,35 @@
             const pv = document.getElementById('btnPrevExams'); if (pv) pv.disabled = examsPage === 1;
             const nx = document.getElementById('btnNextExams'); if (nx) nx.disabled = examsPage === totalPages;
         }
+        /* نافذة معلومات التلميذ — قراءة فقط للمراقبة والتأكد (نافذة بيضاء داخل نافذة بيضاء) */
+        function openStudentInfoView(idx) {
+            const s = studentsData[idx];
+            if (!s) return;
+            const item = (l, v) => '<div class="border-b border-slate-100 py-2 px-1"><span class="block text-[11px] text-slate-500 font-bold mb-0.5">' + l + '</span><span class="block text-sm font-bold text-slate-800">' + (esc(v) || '—') + '</span></div>';
+            const html = '<div class="bg-white border border-slate-200 p-4" style="border-radius:0;">' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">' +
+                item('رقم التعريف', s.id) + item('اللقب', s.surname) + item('الاسم', s.name) +
+                item('الجنس', s.gender) + item('تاريخ الميلاد', s.birthDate) + item('مكان الميلاد', s.birthPlace) +
+                item('العنوان', s.address || '') + item('المستوى', s.level) + item('رقم الفوج', s.group) +
+                item('الصفة', s.status || 'خارجي') + item('حالة التسجيل في الامتحان', (typeof examRegStatus === 'function' ? examRegStatus(s) : (s.examReg || 'غير مسجل'))) +
+                item('تاريخ آخر تسجيل', s.examRegDate || '—') +
+                '</div>' +
+                '<p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-slate-200 text-center">هذه النافذة للعرض والمراقبة فقط — لا يمكن تعديل البيانات من هنا</p>' +
+                '</div>';
+            if (typeof openWin === 'function') {
+                openWin('stuInfoWin', 'معلومات التلميذ — للتحقق والمراقبة', html, { w: 720 });
+            } else if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'معلومات التلميذ',
+                    html: '<div style="direction:rtl;text-align:right">' + html + '</div>',
+                    width: 680,
+                    confirmButtonText: 'إغلاق',
+                    confirmButtonColor: '#0066b2',
+                    allowOutsideClick: false
+                });
+            }
+        }
+
         function openExamRegModal(idx) {
             const s = studentsData[idx];
             if (!s) return;
@@ -4857,86 +4859,7 @@
             document.getElementById('examRegSelect').value = examRegStatus(s);
             document.getElementById('examRegModalOverlay').classList.remove('hidden');
         }
-        
-        function openStudentInfoModal(idx) {
-            const s = studentsData[idx];
-            if (!s) { showToast('تعذّر العثور على بيانات التلميذ'); return; }
-            const item = (l, v) => `<div class="border-b border-slate-100 py-2"><span class="block text-[11px] text-slate-500 font-bold">${l}</span><span class="block text-sm font-extrabold text-slate-800 mt-0.5">${esc(v) || '—'}</span></div>`;
-            const reg = (typeof examRegStatus === 'function') ? examRegStatus(s) : (s.examReg || 'غير مسجل');
-            const regColor = reg === 'مسجل' ? 'text-emerald-700' : 'text-red-700';
-            document.getElementById('studentInfoInner').innerHTML =
-                item('رقم التعريف', s.id) +
-                item('اللقب', s.surname) +
-                item('الاسم', s.name) +
-                item('الجنس', s.gender) +
-                item('تاريخ الميلاد', s.birthDate) +
-                item('مكان الميلاد', s.birthPlace) +
-                item('العنوان', s.address) +
-                item('المستوى', s.level) +
-                item('رقم الفوج', s.group) +
-                item('الصفة', s.status || 'خارجي') +
-                item('ولي الأمر', s.parentName || s.guardian || '') +
-                item('هاتف ولي الأمر', s.parentPhone || s.phone || '') +
-                `<div class="border-b border-slate-100 py-2"><span class="block text-[11px] text-slate-500 font-bold">حالة التسجيل في الامتحان</span><span class="block text-sm font-extrabold ${regColor} mt-0.5">${esc(reg)}</span></div>` +
-                item('تاريخ آخر تسجيل', s.examRegDate || '');
-            document.getElementById('studentInfoModalOverlay').classList.remove('hidden');
-        }
-        function closeStudentInfoModal() {
-            const o = document.getElementById('studentInfoModalOverlay');
-            if (o) o.classList.add('hidden');
-        }
-        function exportAssignedTeachersList() {
-            try {
-                const year = (document.getElementById('assignSideYear') || {}).value || (typeof getActiveYear === 'function' ? getActiveYear() : (typeof S !== 'undefined' ? S.year : ''));
-                let list = (assignmentsData || []).slice();
-                if (year) list = list.filter(a => (a.year || year) === year);
-                // قائمة فريدة للأساتذة مع موادهم وأفواجهم
-                const map = new Map();
-                list.forEach(a => {
-                    const name = (a.teacher || '').trim();
-                    if (!name) return;
-                    if (!map.has(name)) map.set(name, { name, subjects: new Set(), groups: new Set(), count: 0 });
-                    const o = map.get(name);
-                    if (a.subject) o.subjects.add(a.subject);
-                    o.groups.add((typeof gl === 'function' ? gl(a.level, a.group) : ((a.level || '') + ' ' + (a.group || ''))));
-                    o.count++;
-                });
-                const rows = [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
-                if (!rows.length) {
-                    (typeof toast === 'function' ? toast : showToast)('لا توجد إسنادات بأساتذة للتصدير');
-                    return;
-                }
-                const head = ['ر.ت', 'الأستاذ(ة)', 'المواد المسندة', 'الأفواج', 'عدد الإسنادات', 'السنة الدراسية'];
-                const data = rows.map((r, i) => [
-                    i + 1,
-                    r.name,
-                    [...r.subjects].join(' · '),
-                    [...r.groups].join(' · '),
-                    r.count,
-                    year
-                ]);
-                if (typeof schoolSheet === 'function' && typeof saveBook === 'function') {
-                    const wb = XLSX.utils.book_new();
-                    XLSX.utils.book_append_sheet(wb, schoolSheet(
-                        ['قائمة الأساتذة المسندين', 'السنة الدراسية: ' + year],
-                        head, data, [6, 22, 36, 28, 12, 14]
-                    ), 'الأساتذة المسندون');
-                    saveBook(wb, 'قائمة_الأساتذة_المسندين_' + year + '.xlsx');
-                } else {
-                    const wb = XLSX.utils.book_new();
-                    const aoa = [['الجمهورية الجزائرية الديمقراطية الشعبية'], ['وزارة التربية الوطنية'], ['قائمة الأساتذة المسندين'], ['السنة الدراسية: ' + year], []].concat([head], data);
-                    const ws = XLSX.utils.aoa_to_sheet(aoa);
-                    XLSX.utils.book_append_sheet(wb, ws, 'الأساتذة المسندون');
-                    XLSX.writeFile(wb, 'قائمة_الأساتذة_المسندين_' + year + '.xlsx');
-                }
-                (typeof toast === 'function' ? toast : showToast)('تم تصدير قائمة الأساتذة المسندين (' + rows.length + ')');
-            } catch (err) {
-                console.error(err);
-                (typeof toast === 'function' ? toast : showToast)('تعذّر تصدير قائمة الأساتذة');
-            }
-        }
-
-function closeExamRegModal() {
+        function closeExamRegModal() {
             document.getElementById('examRegModalOverlay').classList.add('hidden');
         }
         function saveExamReg() {
@@ -7258,20 +7181,20 @@ function closeExamRegModal() {
   const TRCSS = '.tr-pg{font-family:Cairo,sans-serif;direction:rtl;color:#000;font-size:10px;padding:4px 6px;box-sizing:border-box;page-break-inside:avoid;page-break-after:always}' +
     '.tr-pg:last-child{page-break-after:auto}' +
     '.tr-pg .c{text-align:center;font-weight:700;margin:1px 0}' +
-    '.tr-pg .tbl-wrap{border:1.5px solid #1e3a5f;padding:0;margin-top:4px;background:#fff}' +
+    '.tr-pg .tbl-wrap{border:none!important;padding:0;margin-top:4px;background:#fff;box-shadow:none!important}' +
     '.tr-pg table{width:100%;border-collapse:collapse;margin:0;table-layout:fixed}' +
-    '.tr-pg th,.tr-pg td{border:1px solid #64748b;padding:3px 4px;text-align:center;vertical-align:middle;line-height:1.2}' +
-    '.tr-pg th{background:linear-gradient(#e8eef5,#d9e3ef);font-weight:700;font-size:9px;color:#0f172a}' +
-    '.tr-pg .subj{text-align:right;font-weight:700;font-size:9.5px;padding-right:4px}' +
-    '.tr-pg .teacher{display:block;font-size:7.5px;font-weight:400;color:#475569;margin-top:0}' +
-    '.tr-pg .num{font-family:"Times New Roman",Times,serif!important;font-weight:700;letter-spacing:0.2px;font-size:10.5px}' +
-    '.tr-pg .sg{display:flex;justify-content:space-between;margin-top:8px;font-weight:700;font-size:10px}' +
-    '.tr-pg .info-tbl td{border:1px solid #94a3b8;padding:3px 5px;text-align:right;font-size:9.5px}' +
-    '.tr-pg .notes-col{min-width:14%;width:14%}' +
-    '.tr-pg .guide-col{min-width:12%;width:12%}' +
+    '.tr-pg th,.tr-pg td{border:1px solid #334155;padding:5px 6px;text-align:center;vertical-align:middle;line-height:1.25;word-wrap:break-word}' +
+    '.tr-pg th{background:#e8eef5;font-weight:700;font-size:9.5px;color:#0f172a}' +
+    '.tr-pg .subj{text-align:right;font-weight:700;font-size:9.5px;padding-right:6px}' +
+    '.tr-pg .teacher{display:block;font-size:7.5px;font-weight:400;color:#475569;margin-top:1px}' +
+    '.tr-pg .num{font-family:"Times New Roman",Times,serif!important;font-weight:700;letter-spacing:0.2px;font-size:11px}' +
+    '.tr-pg .sg{display:flex;justify-content:space-between;margin-top:10px;font-weight:700;font-size:10px}' +
+    '.tr-pg .info-tbl td{border:1px solid #94a3b8;padding:4px 6px;text-align:right;font-size:9.5px}' +
+    '.tr-pg .notes-col{width:13%}' +
+    '.tr-pg .guide-col{width:12%}' +
     '.tr-pg h2.c{border-bottom:none!important;text-decoration:none!important}' +
     '.pb{page-break-after:always}.pb:last-child{page-break-after:auto}' +
-    '@media print{@page{size:A4;margin:7mm}.tr-pg{padding:2px 4px;font-size:9.5px;page-break-inside:avoid}.tr-pg th,.tr-pg td{padding:2px 3px}.tr-pg .num{font-size:10.5px}}';
+    '@media print{@page{size:A4;margin:8mm}.tr-pg{padding:3px 5px;font-size:9.5px;page-break-inside:avoid}.tr-pg th,.tr-pg td{padding:4px 5px}.tr-pg .num{font-size:11px}}';
   function teacherForSubject(level, group, subject) {
     try {
       const a = (assignmentsData || []).find(x =>
@@ -7323,11 +7246,12 @@ function closeExamRegModal() {
     const tri = termToTri(term);
     const isT3 = term === 'الفصل الثالث' || tri === 'الثلاثي الثالث';
     // بدون عمود المعدل السنوي لكل مادة — يُعرض بعد المعدل الفصلي فقط في الثلاثي الثالث
-    let headCols = '<th style="width:15%">المادة</th><th style="width:5%">المعامل</th>' +
-      '<th style="width:9%">التقييم المستمر</th><th style="width:9%">معدل الفروض</th><th style="width:8%">الاختبار</th>';
-    if (isT3) headCols += '<th style="width:7%">الاستدراك</th>';
-    headCols += '<th style="width:8%">المعدل</th><th style="width:7%">المجموع</th>' +
-      '<th class="notes-col" style="width:14%">التقديرات</th>' +
+    // أعمدة متساوية ومتناسقة للطباعة الاحترافية (بدون إطار خارجي)
+    let headCols = '<th style="width:18%">المادة</th><th style="width:6%">المعامل</th>' +
+      '<th style="width:10%">التقييم المستمر</th><th style="width:10%">معدل الفروض</th><th style="width:9%">الاختبار</th>';
+    if (isT3) headCols += '<th style="width:8%">الاستدراك</th>';
+    headCols += '<th style="width:9%">المعدل</th><th style="width:8%">المجموع</th>' +
+      '<th class="notes-col" style="width:13%">التقديرات</th>' +
       '<th class="guide-col" style="width:12%">الإرشادات</th>';
 
     let rows = '';
@@ -7415,7 +7339,7 @@ function closeExamRegModal() {
     if (count) count.textContent = L.length + ' كشف — ' + termToTri(periodTerm) + ' — ' + gl(level, group) + ' — جميع المواد';
     if (preview) {
       preview.innerHTML = '<style>' + TRCSS + '</style>' +
-        L.map(st => '<div class="tr-pg" style="border:1px solid #64748b;margin-bottom:12px;background:#fff;padding:4px">' + transcript(st, ctx, level, group, true, periodTerm) + '</div>').join('');
+        L.map(st => '<div class="tr-pg" style="border:none;margin-bottom:14px;background:#fff;padding:6px">' + transcript(st, ctx, level, group, true, periodTerm) + '</div>').join('');
     }
     toast('تم إنجاز ' + L.length + ' كشف نقاط بجميع المواد في النافذة');
   };
@@ -7470,6 +7394,54 @@ function closeExamRegModal() {
     });
     saveBook(wb, 'حجز_النقاط_' + name.replace(/[\\\/:*?"<>|]/g, '') + '.xlsx');
   }
+
+
+  /* تصدير قائمة الأساتذة المسندين للامتحانات الرسمية — شهادة التعليم المتوسط (السنة الرابعة) */
+  window.exportBemTeachersList = function () {
+    const year = (($('assignSideYear') || {}).value) || (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
+    let list = (assignmentsData || []).filter(a =>
+      (typeof normalizeLevel === 'function' ? normalizeLevel(a.level) : a.level) === 'رابعة' && a.teacher && String(a.teacher).trim() &&
+      (!a.year || a.year === year)
+    );
+    if (!list.length) {
+      list = (assignmentsData || []).filter(a => a.teacher && String(a.teacher).trim() && (!a.year || a.year === year));
+    }
+    if (!list.length) {
+      toast('لا توجد إسنادات أساتذة — أسند المواد أولاً ثم أعد المحاولة');
+      return;
+    }
+    const map = {};
+    list.forEach(a => {
+      const name = String(a.teacher).trim();
+      if (!map[name]) map[name] = { name, subjects: new Set(), groups: new Set() };
+      map[name].subjects.add(a.subject || '');
+      map[name].groups.add((typeof gl === 'function' ? gl(a.level, a.group) : (a.level + ' ' + a.group)));
+    });
+    const rows = Object.values(map).map((m, i) => {
+      const u = (usersData || []).find(x => {
+        const full = ((x.surname || '') + ' ' + (x.name || '')).trim();
+        return full === m.name || (full && m.name && (full.includes(m.name) || m.name.includes(full)));
+      });
+      return [
+        i + 1,
+        u ? (u.id || '') : '',
+        m.name,
+        u ? (u.role || '') : 'أستاذ تعليم متوسط',
+        [...m.subjects].filter(Boolean).join(' / '),
+        [...m.groups].join(' ، '),
+        u ? (u.phone || '') : '',
+        year
+      ];
+    });
+    const head = ['ر.ت', 'رقم التعريف', 'لقب واسم الأستاذ(ة)', 'الصفة', 'المواد المسندة', 'الأفواج التربوية', 'الهاتف', 'السنة الدراسية'];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, schoolSheet(
+      ['قائمة الأساتذة للامتحانات الرسمية — شهادة التعليم المتوسط', 'السنة الدراسية: ' + year + ' — المستوى: الرابعة متوسط'],
+      head, rows, [6, 16, 22, 18, 28, 22, 14, 14]
+    ), 'أساتذة BEM');
+    saveBook(wb, 'قائمة_أساتذة_الامتحانات_الرسمية_BEM_' + year + '.xlsx');
+    toast('تم تصدير قائمة الأساتذة للامتحانات الرسمية (' + rows.length + ' أستاذ)');
+  };
 
   /* ===== التمدرس بالأرقام: مؤشرات إضافية + نتائج عامة من النقاط ===== */
   const _rnv = window.renderNumbersView;
