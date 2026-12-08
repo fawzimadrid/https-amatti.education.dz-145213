@@ -649,6 +649,13 @@
                 <button onclick="openAccountDBModal()" class="square-btn bg-edu-darkblue hover:bg-blue-900 text-white px-3 py-1.5 flex items-center gap-1.5 border-0">
                     <i class="fa-solid fa-user-gear text-yellow-300"></i> حساب المؤسسة
                 </button>
+                <button onclick="exportFullBackup()" class="square-btn bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1.5" title="تصدير نسخة احتياطية كاملة — احفظها على جهازك">
+                    <i class="fa-solid fa-database"></i> نسخة احتياطية
+                </button>
+                <label class="square-btn bg-teal-700 hover:bg-teal-800 text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer" title="استيراد نسخة احتياطية سابقة">
+                    <i class="fa-solid fa-file-import"></i> استعادة
+                    <input type="file" accept=".json,application/json" class="hidden" onchange="importFullBackup(event)">
+                </label>
                 <button onclick="doLogout()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1.5">
                     <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
                 </button>
@@ -669,7 +676,7 @@
             </div>
 
             <!-- Top Action Navigation Buttons -->
-            <div class="flex flex-wrap justify-end items-center gap-2 mb-6">
+            <div class="flex flex-wrap justify-start items-center gap-2 mb-6">
                 <button onclick="openStructuresModal()" class="square-btn bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 text-sm font-bold shadow-sm transition flex items-center gap-2">
                     <i class="fa-solid fa-building-circle-check"></i>
                     تسيير الهياكل
@@ -3017,6 +3024,175 @@
     <div id="nominalPrintArea" class="hidden print-area"></div>
 
     <script>
+
+        // ========== قاعدة بيانات محلية دائمة (IndexedDB) — لا تختفي مع تحديث الصفحة ==========
+        // تُحفظ البيانات نهائياً في متصفح المستخدم (حتى بعد إغلاق المتصفح أو إعادة التشغيل)
+        // مع نسخة احتياطية تلقائية قابلة للتصدير/الاستيراد
+        const IDB_NAME = 'EduPlatformDB_v2';
+        const IDB_STORE = 'platform';
+        const IDB_VERSION = 2;
+        let _idb = null;
+        let _idbReady = null;
+
+        function openIDB() {
+            if (_idbReady) return _idbReady;
+            _idbReady = new Promise((resolve, reject) => {
+                try {
+                    const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+                    req.onupgradeneeded = function (e) {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) {
+                            db.createObjectStore(IDB_STORE, { keyPath: 'key' });
+                        }
+                    };
+                    req.onsuccess = function (e) {
+                        _idb = e.target.result;
+                        resolve(_idb);
+                    };
+                    req.onerror = function (e) {
+                        console.warn('IndexedDB open failed', e);
+                        resolve(null);
+                    };
+                } catch (err) {
+                    console.warn('IndexedDB not available', err);
+                    resolve(null);
+                }
+            });
+            return _idbReady;
+        }
+
+        async function idbSet(key, value) {
+            const db = await openIDB();
+            if (!db) return false;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).put({ key: key, value: value, savedAt: new Date().toISOString() });
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (e) { resolve(false); }
+            });
+        }
+
+        async function idbGet(key) {
+            const db = await openIDB();
+            if (!db) return null;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(key);
+                    req.onsuccess = () => resolve(req.result ? req.result.value : null);
+                    req.onerror = () => resolve(null);
+                } catch (e) { resolve(null); }
+            });
+        }
+
+        async function idbDelete(key) {
+            const db = await openIDB();
+            if (!db) return false;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).delete(key);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (e) { resolve(false); }
+            });
+        }
+
+        // تصدير نسخة احتياطية كاملة (JSON) — للحفظ النهائي خارج المتصفح
+        window.exportFullBackup = function () {
+            try {
+                const payload = {
+                    version: 2,
+                    exportedAt: new Date().toISOString(),
+                    activeYear: typeof ACTIVE_YEAR !== 'undefined' ? ACTIVE_YEAR : '2026-2027',
+                    schoolYears: typeof SCHOOL_YEARS !== 'undefined' ? SCHOOL_YEARS : ['2025-2026','2026-2027'],
+                    data: {
+                        studentsData: typeof studentsData !== 'undefined' ? studentsData : [],
+                        usersData: typeof usersData !== 'undefined' ? usersData : [],
+                        struckStudents: typeof struckStudents !== 'undefined' ? struckStudents : [],
+                        parentsData: typeof parentsData !== 'undefined' ? parentsData : [],
+                        strikesData: typeof strikesData !== 'undefined' ? strikesData : [],
+                        assignmentsData: typeof assignmentsData !== 'undefined' ? assignmentsData : [],
+                        absencesList: typeof absencesList !== 'undefined' ? absencesList : [],
+                        groupsPerLevel: typeof groupsPerLevel !== 'undefined' ? groupsPerLevel : {},
+                        structuresData: typeof structuresData !== 'undefined' ? structuresData : {},
+                        timetableData: typeof timetableData !== 'undefined' ? timetableData : {},
+                        exemptions: typeof window._exemptions !== 'undefined' ? window._exemptions : {},
+                        examGuardData: typeof examGuardData !== 'undefined' ? examGuardData : [],
+                        grades: {},
+                        council: {},
+                        final: {},
+                        coef: {}
+                    }
+                };
+                // جمع مفاتيح السنوات من localStorage
+                try {
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const k = localStorage.key(i);
+                        if (k && (k.startsWith('edu_grades') || k.startsWith('edu_council') || k.startsWith('edu_final') || k.startsWith('edu_coef') || k.includes('@'))) {
+                            payload.data[k] = localStorage.getItem(k);
+                        }
+                    }
+                } catch (e) {}
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'نسخة_احتياطية_منصة_التربية_' + (payload.activeYear || '') + '_' + new Date().toISOString().slice(0,10) + '.json';
+                a.click();
+                URL.revokeObjectURL(a.href);
+                if (typeof toast === 'function') toast('تم تصدير النسخة الاحتياطية الكاملة — احفظ الملف في مكان آمن');
+                else if (typeof showToast === 'function') showToast('تم تصدير النسخة الاحتياطية الكاملة');
+            } catch (err) {
+                console.error(err);
+                alert('تعذّر تصدير النسخة الاحتياطية');
+            }
+        };
+
+        window.importFullBackup = function (fileInputEvent) {
+            const file = (fileInputEvent && fileInputEvent.target && fileInputEvent.target.files[0]) || null;
+            if (!file) return;
+            const rd = new FileReader();
+            rd.onload = async function (ev) {
+                try {
+                    const payload = JSON.parse(ev.target.result);
+                    if (!payload || !payload.data) { alert('ملف غير صالح'); return; }
+                    // استعادة البيانات الأساسية
+                    if (Array.isArray(payload.data.studentsData)) studentsData = payload.data.studentsData;
+                    if (Array.isArray(payload.data.usersData)) usersData = payload.data.usersData;
+                    if (Array.isArray(payload.data.struckStudents)) struckStudents = payload.data.struckStudents;
+                    if (Array.isArray(payload.data.parentsData)) parentsData = payload.data.parentsData;
+                    if (Array.isArray(payload.data.strikesData)) strikesData = payload.data.strikesData;
+                    if (Array.isArray(payload.data.assignmentsData)) assignmentsData = payload.data.assignmentsData;
+                    if (Array.isArray(payload.data.absencesList)) absencesList = payload.data.absencesList;
+                    if (payload.data.groupsPerLevel) groupsPerLevel = payload.data.groupsPerLevel;
+                    if (payload.data.structuresData) structuresData = payload.data.structuresData;
+                    if (payload.data.timetableData) timetableData = payload.data.timetableData;
+                    if (payload.data.exemptions) window._exemptions = payload.data.exemptions;
+                    if (Array.isArray(payload.data.examGuardData)) examGuardData = payload.data.examGuardData;
+                    // استعادة مفاتيح السنوات
+                    Object.keys(payload.data).forEach(k => {
+                        if (k.includes('@') || k.startsWith('edu_grades') || k.startsWith('edu_council') || k.startsWith('edu_final') || k.startsWith('edu_coef')) {
+                            try { localStorage.setItem(k, typeof payload.data[k] === 'string' ? payload.data[k] : JSON.stringify(payload.data[k])); } catch(e){}
+                        }
+                    });
+                    if (typeof saveToDB === 'function') await saveToDB(true);
+                    if (typeof filterUsers === 'function') filterUsers();
+                    if (typeof filterStudents === 'function') filterStudents();
+                    if (typeof toast === 'function') toast('تم استيراد النسخة الاحتياطية وحفظها نهائياً');
+                    else alert('تم استيراد النسخة الاحتياطية');
+                    location.reload();
+                } catch (err) {
+                    console.error(err);
+                    alert('تعذّر قراءة ملف النسخة الاحتياطية');
+                }
+            };
+            rd.readAsText(file, 'utf-8');
+            if (fileInputEvent && fileInputEvent.target) fileInputEvent.target.value = '';
+        };
+
+
         // ========== نظام السنوات الدراسية + قاعدة البيانات المحلية (localStorage) ==========
         // السنوات المتاحة في كل قوائم المنصة (لا غير). لإضافة سنة مستقبلاً يكفي إضافتها هنا.
         const SCHOOL_YEARS = ['2025-2026', '2026-2027'];
@@ -3088,12 +3264,33 @@
         migrateLegacyToYears();
 
         function loadFromDB() {
+            // مزامنة: نقرأ أولاً من localStorage (فوري)، ثم نحدّث من IndexedDB في الخلفية إن وُجدت نسخة أحدث
             try {
                 const raw = localStorage.getItem(DB_KEY);
                 const u = _lsGet.call(localStorage, USERS_KEY);
-                if (!raw && !u) return null;
+                if (!raw && !u) {
+                    // محاولة استعادة من IndexedDB بشكل متزامن قدر الإمكان لاحقاً
+                    return null;
+                }
                 const obj = raw ? JSON.parse(raw) : {};
-                if (u) obj.usersData = JSON.parse(u);
+                if (u) {
+                    try { obj.usersData = JSON.parse(u); } catch(e) {}
+                }
+                // تحديث خلفي من IndexedDB
+                (async () => {
+                    try {
+                        const idbData = await idbGet(yKey(DB_KEY));
+                        const idbUsers = await idbGet(USERS_KEY);
+                        if (idbData && idbData.savedAt) {
+                            const lsSaved = obj.savedAt || '';
+                            if (idbData.savedAt > lsSaved) {
+                                localStorage.setItem(DB_KEY, JSON.stringify(idbData));
+                                if (idbUsers) _lsSet.call(localStorage, USERS_KEY, JSON.stringify(idbUsers));
+                                console.log('Restored newer data from IndexedDB permanent store');
+                            }
+                        }
+                    } catch (e) {}
+                })();
                 return obj;
             } catch (e) {
                 console.warn('DB load error', e);
@@ -3101,7 +3298,27 @@
             }
         }
 
-        function saveToDB() {
+        // تحميل أولي قوي من IndexedDB عند بدء التشغيل
+        async function loadPermanentDB() {
+            try {
+                await openIDB();
+                const idbData = await idbGet(yKey(DB_KEY));
+                const idbUsers = await idbGet(USERS_KEY);
+                if (idbData) {
+                    localStorage.setItem(DB_KEY, JSON.stringify(idbData));
+                    if (Array.isArray(idbData.usersData) && !idbUsers) {
+                        _lsSet.call(localStorage, USERS_KEY, JSON.stringify(idbData.usersData));
+                    }
+                }
+                if (idbUsers) {
+                    _lsSet.call(localStorage, USERS_KEY, JSON.stringify(idbUsers));
+                }
+            } catch (e) {
+                console.warn('loadPermanentDB', e);
+            }
+        }
+
+        async function saveToDB(forcePermanent) {
             try {
                 const data = {
                     schoolYear: ACTIVE_YEAR,
@@ -3116,10 +3333,21 @@
                     timetableData: typeof timetableData !== 'undefined' ? timetableData : {},
                     exemptions: typeof window._exemptions !== 'undefined' ? window._exemptions : {},
                     examGuardData: typeof examGuardData !== 'undefined' ? examGuardData : [],
+                    usersData: typeof usersData !== 'undefined' ? usersData : [],
                     savedAt: new Date().toISOString()
                 };
+                // 1) localStorage (سريع + متوافق مع الكود القديم)
                 localStorage.setItem(DB_KEY, JSON.stringify(data));
                 _lsSet.call(localStorage, USERS_KEY, JSON.stringify(usersData));
+                // 2) IndexedDB — حفظ نهائي دائم لا يختفي بسهولة
+                const permanentKey = yKey(DB_KEY);
+                await idbSet(permanentKey, data);
+                await idbSet(USERS_KEY, usersData);
+                await idbSet('edu_last_permanent_save', { at: data.savedAt, year: ACTIVE_YEAR });
+                if (forcePermanent && typeof toast === 'function') {
+                    // لا تظهر toast إلا عند الطلب الصريح
+                }
+                window._lastSaveAt = data.savedAt;
             } catch (e) {
                 console.warn('DB save error', e);
             }
@@ -3185,9 +3413,12 @@
             document.querySelectorAll('.js-year-slash').forEach(e => { e.textContent = ACTIVE_YEAR.replace('-', '/'); });
         }
 
-        function bootYearState() {
+        async function bootYearState() {
+            try { await loadPermanentDB(); } catch (e) { console.warn(e); }
             loadYearState();
             syncYearUI();
+            // حفظ فوري بعد التحميل لضمان التزامن مع IndexedDB
+            try { if (window._dbLoaded) await saveToDB(); } catch (e) {}
         }
 
         function switchSchoolYear(y) {
