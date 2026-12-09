@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1087,11 +1088,29 @@
                                 </button>
                             </div>
                         </div>
-                        <!-- حجز النقاط -->
+                        <!-- تسيير النقاط -->
                         <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md">
-                            <div class="flex justify-between items-start"><h3 class="font-bold text-slate-800 text-base">حجز النقاط</h3>
+                            <div class="flex justify-between items-start"><h3 class="font-bold text-slate-800 text-base">تسيير النقاط</h3>
                                 <div class="w-12 h-12 rounded-full bg-cyan-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-pen-to-square"></i></div></div>
                             <div class="mt-auto"><button onclick="triggerAction('grade-booking')" class="square-btn w-auto px-6 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white font-bold text-xs shadow transition flex items-center gap-2"><i class="fa-solid fa-right-to-bracket"></i> الدخول</button></div>
+                        </div>
+
+                        <!-- متابعة الدخول المدرسي الجديد -->
+                        <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md relative">
+                            <div class="absolute -top-2 left-3 z-10">
+                                <span class="bg-red-600 text-white text-[10px] font-extrabold px-2.5 py-1 shadow-sm" style="border-radius:0;">جديد</span>
+                            </div>
+                            <div class="flex justify-between items-start pt-1">
+                                <h3 class="font-bold text-slate-800 text-base">متابعة الدخول المدرسي الجديد</h3>
+                                <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl shadow">
+                                    <i class="fa-solid fa-clipboard-list"></i>
+                                </div>
+                            </div>
+                            <div class="mt-auto">
+                                <button onclick="triggerAction('entry-monitor')" class="square-btn w-auto px-6 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white font-bold text-xs shadow transition flex items-center gap-1">
+                                    <i class="fa-solid fa-right-to-bracket"></i> الدخول
+                                </button>
+                            </div>
                         </div>
 
                         <!-- نتائج شهادة التعليم المتوسط -->
@@ -1442,6 +1461,12 @@
                         <div class="flex items-center gap-2 flex-wrap">
                             <button onclick="printCandidatesList()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-print"></i> طباعة القائمة الاسمية للمترشحين
+                            </button>
+                            <button onclick="printBemRegForms()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-print"></i> طباعة استمارات التسجيل
+                            </button>
+                            <button onclick="downloadBemRegForms()" class="square-btn bg-slate-700 hover:bg-slate-800 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-download"></i> تحميل استمارات التسجيل
                             </button>
                             <button onclick="exportCandidatesExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-file-excel"></i> تصدير Excel
@@ -1953,16 +1978,18 @@
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
                     <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
                         <div>
-                            <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2"><i class="fa-solid fa-pen-to-square"></i> حجز النقاط</h2>
+                            <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2"><i class="fa-solid fa-pen-to-square"></i> تسيير النقاط</h2>
                             <p class="text-xs text-slate-600 mt-1">المعلومات الشخصية للقراءة فقط — يُعدَّل التقييم المستمر ومعدل الفروض والاختبار والتقدير فقط. المعدل = ((التقييم المستمر + معدل الفروض)/2 + 2×الاختبار)/3</p>
                         </div>
                         <span id="gbAuto" class="text-xs font-bold text-emerald-700">✓ الحفظ تلقائي</span>
                     </div>
                     <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
-                        <button type="button" id="gbT1" onclick="gbTab(1)" class="square-btn active-tab px-5 py-2.5 text-xs font-bold">حجز النقاط</button>
+                        <button type="button" id="gbT1" onclick="gbTab(1)" class="square-btn active-tab px-5 py-2.5 text-xs font-bold">تسيير النقاط</button>
                         <button type="button" id="gbT2" onclick="gbTab(2)" class="square-btn px-5 py-2.5 text-xs font-bold">قرارات مجالس الأقسام</button>
                         <button type="button" id="gbT3" onclick="gbTab(3)" class="square-btn px-5 py-2.5 text-xs font-bold">القرار النهائي</button>
                         <button type="button" id="gbT4" onclick="gbTab(4)" class="square-btn px-5 py-2.5 text-xs font-bold">طباعة كشوف النقاط</button>
+                        <button type="button" id="gbT5" onclick="gbTab(5)" class="square-btn px-5 py-2.5 text-xs font-bold">متابعة نسبة حجز النقاط</button>
+                        <button type="button" id="gbT6" onclick="gbTab(6)" class="square-btn px-5 py-2.5 text-xs font-bold">نسبة الحجز حسب الأستاذ</button>
                     </div>
                     <div id="gbFilters" class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
                         <div><label class="block text-xs font-bold mb-1">السنة الدراسية</label><select id="gbYear" onchange="switchSchoolYear(this.value)" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select></div>
@@ -2044,6 +2071,52 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <div id="gbP5" class="hidden">
+                        <div class="bg-cyan-50 border border-cyan-200 p-4 mb-4">
+                            <h3 class="font-bold text-cyan-900 text-sm mb-1">متابعة نسبة حجز النقاط</h3>
+                            <p class="text-xs text-slate-600">نسبة إنجاز إدخال النقاط حسب المستوى والفوج والفصل والمواد الرسمية للسنة الدراسية النشطة.</p>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4" id="gbProgressCards"></div>
+                        <div class="overflow-x-auto border border-slate-200">
+                            <table class="w-full text-right text-xs border-collapse">
+                                <thead class="bg-slate-100">
+                                    <tr>
+                                        <th class="p-2 border">المستوى / الفوج</th>
+                                        <th class="p-2 border">الفصل</th>
+                                        <th class="p-2 border">عدد التلاميذ</th>
+                                        <th class="p-2 border">خانات مطلوبة</th>
+                                        <th class="p-2 border">خانات مملوءة</th>
+                                        <th class="p-2 border">نسبة الإنجاز</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="gbProgressBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="gbP6" class="hidden">
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 mb-4">
+                            <h3 class="font-bold text-emerald-900 text-sm mb-1">متابعة نسبة حجز النقاط حسب كل أستاذ</h3>
+                            <p class="text-xs text-slate-600">يعتمد على إسناد المواد: لكل أستاذ تُحسب نسبة إدخال نقاط مواده وأفواجه المسندة.</p>
+                        </div>
+                        <div class="overflow-x-auto border border-slate-200">
+                            <table class="w-full text-right text-xs border-collapse">
+                                <thead class="bg-slate-100">
+                                    <tr>
+                                        <th class="p-2 border">ر</th>
+                                        <th class="p-2 border">الأستاذ(ة)</th>
+                                        <th class="p-2 border">المواد</th>
+                                        <th class="p-2 border">الأفواج</th>
+                                        <th class="p-2 border">خانات مطلوبة</th>
+                                        <th class="p-2 border">خانات مملوءة</th>
+                                        <th class="p-2 border">نسبة الإنجاز</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="gbTeacherProgressBody"></tbody>
+                            </table>
                         </div>
                     </div>
 
@@ -2454,6 +2527,41 @@
             </div>
 
             <!-- Generic Info View -->
+
+            <!-- متابعة الدخول المدرسي الجديد -->
+            <div id="view-entry-monitor" class="view-page hidden">
+                <div class="bg-white border border-slate-300 p-4 md:p-6">
+                    <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
+                        <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-list"></i> متابعة الدخول المدرسي الجديد
+                        </h2>
+                        <div class="flex gap-2 flex-wrap">
+                            <button onclick="renderEntryMonitor()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-rotate"></i> تحديث</button>
+                            <button onclick="navigateTo('entry')" class="square-btn bg-emerald-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-door-open"></i> الدخول المدرسي</button>
+                            <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 text-slate-800 px-4 py-2 text-xs font-bold">العودة</button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-4">لوحة متابعة حالة استيراد التلاميذ والتفويج والتسجيل حسب المستوى والفوج للسنة الدراسية النشطة — البيانات محفوظة تلقائياً ولا تُحذف.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4" id="entryMonitorCards"></div>
+                    <div class="overflow-x-auto border border-slate-200">
+                        <table class="w-full text-right text-xs border-collapse">
+                            <thead class="bg-slate-100">
+                                <tr>
+                                    <th class="p-2 border">المستوى</th>
+                                    <th class="p-2 border">عدد الأفواج</th>
+                                    <th class="p-2 border">عدد التلاميذ</th>
+                                    <th class="p-2 border">ذكور</th>
+                                    <th class="p-2 border">إناث</th>
+                                    <th class="p-2 border">داخلي / نصف داخلي</th>
+                                    <th class="p-2 border">بدون فوج</th>
+                                    <th class="p-2 border">نسبة اكتمال التفويج</th>
+                                </tr>
+                            </thead>
+                            <tbody id="entryMonitorBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
             <div id="view-info" class="view-page hidden text-center py-12">
                 <i class="fa-solid fa-circle-info text-5xl text-edu-blue mb-4"></i>
                 <h3 id="infoTitle" class="text-xl font-bold text-slate-800 mb-2"></h3>
@@ -3555,6 +3663,7 @@
             else if (viewId === 'general-stats' && typeof renderGeneralStats === 'function') renderGeneralStats();
             else if (viewId === 'official-exams') { examsPage = 1; renderOfficialExams(); }
             else if (viewId === 'bem-results') { if (typeof startBemCountdown === 'function') startBemCountdown(); }
+            else if (viewId === 'entry-monitor' && typeof renderEntryMonitor === 'function') renderEntryMonitor();
             try { refreshAllGroupFilters(); } catch (e) {}
         }
 
@@ -5035,6 +5144,7 @@
                         <td class="border border-slate-200 text-center">${regBadge(s)}</td>
                         <td class="border border-slate-200 text-center whitespace-nowrap">
                             <button onclick="openExamRegModal(${idx})" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 text-xs font-bold ml-1"><i class="fa-solid fa-user-check"></i> تسجيل</button>
+                            <button onclick="printBemRegFormOne(${idx})" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 text-xs font-bold ml-1" title="استمارة التسجيل"><i class="fa-solid fa-file-lines"></i> استمارة</button>
                             <button onclick="openStudentInfoView(${idx})" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-2.5 py-1 text-xs font-bold" title="معلومات التلميذ (قراءة فقط)"><i class="fa-solid fa-id-card"></i> معلومات التلميذ</button>
                         </td>
                     </tr>`;
@@ -5313,19 +5423,9 @@
             const subject = document.getElementById('filterSubject').value;
             const search = document.getElementById('filterSearch').value.trim().toLowerCase();
             const norm = (typeof normSubj === 'function') ? normSubj : (s => String(s||'').trim());
-            // أساتذة التربية الإسلامية يظهرون مع اللغة العربية | التربية المدنية مع التاريخ والجغرافيا
-            const subjectMatches = (userSubj, filterSubj) => {
-                if (!filterSubj) return true;
-                const u = norm(userSubj || '');
-                const f = norm(filterSubj);
-                if (u === f || String(userSubj || '') === String(filterSubj)) return true;
-                if (f === 'اللغة العربية' && u === 'التربية الإسلامية') return true;
-                if (f === 'التاريخ والجغرافيا' && u === 'التربية المدنية') return true;
-                return false;
-            };
             filteredUsers = usersData.filter(u => {
                 const matchRole = !role || u.role === role;
-                const matchSubject = subjectMatches(u.subject, subject);
+                const matchSubject = !subject || norm(u.subject || '') === norm(subject) || (u.subject || '') === subject;
                 const matchSearch = !search || 
                     (u.name && u.name.toLowerCase().includes(search)) || 
                     (u.surname && u.surname.toLowerCase().includes(search)) || 
@@ -7014,8 +7114,25 @@
   window.openAssignModal = function () {
     const sel = $('assignTeacherSelect');
     const t = usersData.filter(isTeacher);
-    sel.innerHTML = '<option value="">اختر الأستاذ والمادة (' + t.length + ' أستاذ)</option>' +
-      t.map(u => '<option value="' + h(u.id) + '|' + h((u.surname || '') + ' ' + (u.name || '')) + '|' + h(u.subject || '') + '">' + h((u.surname || '') + ' ' + (u.name || '')) + ' - ' + h(u.subject || '') + '</option>').join('');
+    // توسيع الخيارات: أساتذة التربية الإسلامية يظهرون أيضاً للغة العربية، والمدنية للتاريخ والجغرافيا
+    const opts = [];
+    const seen = new Set();
+    const pushOpt = (u, subjLabel) => {
+      const name = ((u.surname || '') + ' ' + (u.name || '')).trim();
+      const key = u.id + '|' + name + '|' + subjLabel;
+      if (seen.has(key)) return;
+      seen.add(key);
+      opts.push('<option value="' + h(u.id) + '|' + h(name) + '|' + h(subjLabel) + '">' + h(name) + ' - ' + h(subjLabel) + '</option>');
+    };
+    t.forEach(u => {
+      const sub = (typeof normSubj === 'function' ? normSubj(u.subject || '') : (u.subject || '')) || (u.subject || '');
+      pushOpt(u, sub || (u.subject || 'أستاذ'));
+      if (sub === 'التربية الإسلامية') pushOpt(u, 'اللغة العربية');
+      if (sub === 'اللغة العربية') pushOpt(u, 'التربية الإسلامية');
+      if (sub === 'التربية المدنية') pushOpt(u, 'التاريخ والجغرافيا');
+      if (sub === 'التاريخ والجغرافيا') pushOpt(u, 'التربية المدنية');
+    });
+    sel.innerHTML = '<option value="">اختر الأستاذ والمادة (' + t.length + ' أستاذ)</option>' + opts.join('');
     if (!t.length) sel.innerHTML += '<option value="" disabled>لا يوجد أساتذة - استورد بيانات الموظفين أولاً</option>';
     const g = $('assignGroupSelect'); let o = '<option value="">اختر الفوج التربوي</option>';
     LV.forEach(l => { const n = getGroupCount(l); for (let i = 1; i <= n; i++) o += '<option value="' + l + '-' + i + '">' + gl(l, i) + '</option>'; });
@@ -7120,10 +7237,7 @@
           const full = pick(r, ['الاسم واللقب', 'اللقب والاسم', 'الاسم الكامل', 'fullname']);
           if (!surname && !name && full) { const p = full.split(/\s+/); surname = p[0]; name = p.slice(1).join(' '); }
           if (!surname && !name) return;
-          let subject = pick(r, ['المادة', 'المادة التخصصية', 'مادة التدريس', 'التخصص', 'subject', 'matiere']);
-          // تطبيع فوري لأسماء المواد الشائعة حتى تظهر في التصفية
-          if (subject && typeof normSubj === 'function') subject = normSubj(subject);
-          else if (subject && typeof normalizeSubject === 'function') subject = normalizeSubject(subject);
+          const subject = pick(r, ['المادة', 'المادة التخصصية', 'مادة التدريس', 'التخصص', 'subject', 'matiere']);
           const o = {
             id: toAsciiDigits(pick(r, ['رقم التعريف', 'رقم التعريف الوظيفي', 'رقم الموظف', 'المعرف', 'id', 'matricule'])),
             surname, name,
@@ -7134,14 +7248,18 @@
             role: pick(r, ['الصفة', 'الرتبة', 'الوظيفة', 'المنصب', 'الصفة الرتبة', 'role', 'grade', 'fonction']),
             subject, ccp: toAsciiDigits(pick(r, ['رقم الحساب البريدي', 'الحساب البريدي', 'رقم الحساب', 'ccp']))
           };
-          if (o.subject && typeof normSubj === 'function') o.subject = normSubj(o.subject);
-          else if (o.subject && typeof normalizeSubject === 'function') o.subject = normalizeSubject(o.subject);
+          if (o.subject && typeof normalizeSubject === 'function') o.subject = normalizeSubject(o.subject);
           if (!o.role) o.role = subject ? 'أستاذ تعليم متوسط' : 'عون إداري';
           if (!o.id) o.id = hashId(nz(surname + name + o.birthDate));
           const ex = usersData.find(u => String(u.id) === String(o.id) || (nz(u.surname + u.name) === nz(surname + name) && (u.birthDate || '') === (o.birthDate || '')));
           if (ex) { Object.keys(o).forEach(k => { if (o[k] !== '' && k !== 'id') ex[k] = o[k]; }); upd++; } else { usersData.push(o); add++; }
         });
         if (!add && !upd) { toast('تعذّر العثور على بيانات موظفين — تأكد من وجود عمودي اللقب والاسم'); return; }
+        // توحيد المواد وضمان ظهور أساتذة العربية / التاريخ والجغرافيا والمواد المرتبطة
+        usersData.forEach(u => {
+          if (u.subject && typeof normSubj === 'function') u.subject = normSubj(u.subject);
+          else if (u.subject && typeof normalizeSubject === 'function') u.subject = normalizeSubject(u.subject);
+        });
         saveToDB(); currentPage = 1; filterUsers();
         toast('تم استيراد الموظفين وحفظهم تلقائياً — جديد: ' + add + ' · محدَّث: ' + upd);
       } catch (err) { console.error(err); toast('تعذّر قراءة ملف الموظفين'); }
@@ -7206,11 +7324,97 @@
   let gbT = 1;
   window.gbTab = function (n) {
     gbT = n;
-    [1, 2, 3, 4].forEach(i => { $('gbP' + i).classList.toggle('hidden', i !== n); $('gbT' + i).classList.toggle('active-tab', i === n); });
-    $('gbFilters').classList.toggle('hidden', n === 4); $('gbWrapTerm').classList.toggle('hidden', n === 3); $('gbWrapSubject').classList.toggle('hidden', n !== 1);
+    [1, 2, 3, 4, 5, 6].forEach(i => {
+      const p = $('gbP' + i); if (p) p.classList.toggle('hidden', i !== n);
+      const t = $('gbT' + i); if (t) t.classList.toggle('active-tab', i === n);
+    });
+    const hideFilters = (n === 4 || n === 5 || n === 6);
+    if ($('gbFilters')) $('gbFilters').classList.toggle('hidden', hideFilters);
+    if ($('gbWrapTerm')) $('gbWrapTerm').classList.toggle('hidden', n === 3 || hideFilters);
+    if ($('gbWrapSubject')) $('gbWrapSubject').classList.toggle('hidden', n !== 1);
     gbRefresh();
   };
-  window.gbRefresh = function () { if (gbT === 1) gbRender(); else if (gbT === 2) gbRenderCouncil(); else if (gbT === 3) gbRenderFinal(); else gbT4Init(); };
+  window.gbRefresh = function () {
+    if (gbT === 1) gbRender();
+    else if (gbT === 2) gbRenderCouncil();
+    else if (gbT === 3) gbRenderFinal();
+    else if (gbT === 4) gbT4Init();
+    else if (gbT === 5) gbRenderProgress();
+    else if (gbT === 6) gbRenderTeacherProgress();
+  };
+  window.gbRenderProgress = function () {
+    const cards = $('gbProgressCards'); const tb = $('gbProgressBody');
+    if (!tb) return;
+    const year = (typeof currentGbYear !== 'undefined' && currentGbYear) ? currentGbYear : (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
+    const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
+    const subs = (typeof OFFICIAL_SUBJS !== 'undefined' ? OFFICIAL_SUBJS : (CURRICULUM_SUBJECTS || [])).slice();
+    let totalNeed = 0, totalFilled = 0, rows = '';
+    LV.forEach(l => {
+      const n = typeof getGroupCount === 'function' ? getGroupCount(l) : 4;
+      for (let g = 1; g <= n; g++) {
+        const L = studentsData.filter(s => normalizeLevel(s.level) === l && String(s.group) === String(g));
+        if (!L.length) continue;
+        terms.forEach(t => {
+          let need = 0, filled = 0;
+          L.forEach(st => {
+            subs.forEach(s => {
+              need += 3; // c,h,e
+              const e = gradesData[gk(t, s, st.id)] || {};
+              if (e.c !== '' && e.c != null) filled++;
+              if (e.h !== '' && e.h != null) filled++;
+              if (e.e !== '' && e.e != null) filled++;
+            });
+          });
+          totalNeed += need; totalFilled += filled;
+          const pct = need ? (filled * 100 / need) : 0;
+          rows += '<tr class="border-b"><td class="border p-2 font-bold">' + gl(l, g) + '</td><td class="border p-2">' + t + '</td><td class="border p-2 text-center font-numbers">' + L.length + '</td><td class="border p-2 text-center font-numbers">' + need + '</td><td class="border p-2 text-center font-numbers">' + filled + '</td><td class="border p-2 text-center font-bold ' + (pct >= 80 ? 'text-emerald-700' : pct >= 40 ? 'text-amber-700' : 'text-red-600') + '">' + pct.toFixed(1) + '%</td></tr>';
+        });
+      }
+    });
+    const overall = totalNeed ? (totalFilled * 100 / totalNeed) : 0;
+    if (cards) {
+      const chip = (title, val, color) => '<div class="bg-white border border-slate-200 p-3 text-center"><div class="text-xl font-extrabold font-numbers" style="color:' + color + '">' + val + '</div><div class="text-xs text-slate-500 mt-1">' + title + '</div></div>';
+      cards.innerHTML = chip('نسبة الإنجاز العامة', overall.toFixed(1) + '%', '#0066b2') + chip('خانات مملوءة', totalFilled, '#047857') + chip('خانات مطلوبة', totalNeed, '#0f172a') + chip('السنة الدراسية', year, '#0d9488');
+    }
+    tb.innerHTML = rows || '<tr><td colspan="6" class="p-6 text-center text-slate-500">لا توجد بيانات تلاميذ لحساب نسب الحجز</td></tr>';
+  };
+  window.gbRenderTeacherProgress = function () {
+    const tb = $('gbTeacherProgressBody'); if (!tb) return;
+    const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
+    const year = (typeof currentGbYear !== 'undefined' && currentGbYear) ? currentGbYear : (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
+    const byTeacher = {};
+    (assignmentsData || []).forEach(a => {
+      if (!a.teacher || !String(a.teacher).trim()) return;
+      if (a.year && a.year !== year) return;
+      const name = String(a.teacher).trim();
+      if (!byTeacher[name]) byTeacher[name] = { subjects: new Set(), groups: [] };
+      byTeacher[name].subjects.add(a.subject || '');
+      byTeacher[name].groups.push({ level: a.level, group: a.group, subject: a.subject });
+    });
+    const names = Object.keys(byTeacher).sort((a, b) => a.localeCompare(b, 'ar'));
+    if (!names.length) {
+      tb.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-500">لا توجد إسنادات — أسند المواد للأساتذة أولاً</td></tr>';
+      return;
+    }
+    tb.innerHTML = names.map((name, i) => {
+      const info = byTeacher[name];
+      let need = 0, filled = 0;
+      info.groups.forEach(g => {
+        const L = studentsData.filter(s => normalizeLevel(s.level) === normalizeLevel(g.level) && String(s.group) === String(g.group));
+        L.forEach(st => {
+          terms.forEach(t => {
+            need += 3;
+            const e = gradesData[gk(t, g.subject, st.id)] || {};
+            if (e.c !== '' && e.c != null) filled++;
+            if (e.h !== '' && e.h != null) filled++;
+            if (e.e !== '' && e.e != null) filled++;
+          });
+        });
+      });
+      const pct = need ? (filled * 100 / need) : 0;
+      return '<tr class="border-b"><td class="border p-2 text-center">' + (i + 1) + '</td><td class="border p-2 font-bold">' + h(name) + '</td><td class="border p-2">' + h([...info.subjects].filter(Boolean).join(' / ')) + '</td><td class="border p-2">' + h(info.groups.map(x => gl(x.level, x.group)).filter((v, i, a) => a.indexOf(v) === i).join(' ، ')) + '</td><td class="border p-2 text-center font-numbers">' + need + '</td><td class="border p-2 text-center font-numbers">' + filled + '</td><td class="border p-2 text-center font-bold ' + (pct >= 80 ? 'text-emerald-700' : pct >= 40 ? 'text-amber-700' : 'text-red-600') + '">' + pct.toFixed(1) + '%</td></tr>';
+    }).join('');
+  };
   window.gbInit = function () {
     if (!$('gbTerm').options.length) $('gbTerm').innerHTML = TERMS.map(t => '<option>' + t + '</option>').join('');
     if (!$('gbLevel').options.length) $('gbLevel').innerHTML = LV.map(l => '<option>' + l + '</option>').join('');
@@ -7641,6 +7845,97 @@
 
 
   /* تصدير قائمة الأساتذة المسندين للامتحانات الرسمية — شهادة التعليم المتوسط (السنة الرابعة) */
+
+  /* ===== استمارة تسجيل مترشح شهادة التعليم المتوسط — بسيطة مع باركود وQR ===== */
+  function bemRegFormHtml(s, withScript) {
+    const id = String(s.id || '').trim() || '000000';
+    const full = ((s.surname || '') + ' ' + (s.name || '')).trim();
+    const year = (typeof getActiveYear === 'function' ? getActiveYear() : (S && S.year) || '');
+    const school = (S && S.name) || '';
+    const dir = (S && S.dir) || '';
+    const code = id;
+    const fields = [
+      ['رقم التعريف', id],
+      ['اللقب', s.surname || ''],
+      ['الاسم', s.name || ''],
+      ['الجنس', s.gender || ''],
+      ['تاريخ الميلاد', s.birthDate || ''],
+      ['مكان الميلاد', s.birthPlace || ''],
+      ['العنوان', s.address || ''],
+      ['المستوى', s.level || 'رابعة'],
+      ['رقم الفوج', s.group || ''],
+      ['الصفة', s.status || 'خارجي'],
+      ['حالة التسجيل', (s.examReg === 'مسجل' ? 'مسجل' : 'غير مسجل')],
+      ['السنة الدراسية', year]
+    ];
+    const rows = fields.map(function (pair) {
+      return '<tr><td style="width:32%;background:#f1f5f9;font-weight:700;padding:7px 10px;border:1px solid #334155">' + pair[0] +
+      '</td><td style="padding:7px 10px;border:1px solid #334155;font-weight:600">' + (pair[1] || '…………………') + '</td></tr>';
+    }).join('');
+    const safeCode = code.replace(/[^a-zA-Z0-9_-]/g, '');
+    const script = withScript ? (
+      '<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"><\\/script>' +
+      '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\\/script>' +
+      '<script>try{JsBarcode("#bemBar_' + safeCode + '", "' + code.replace(/\\\\/g,'\\\\\\\\').replace(/"/g,'') + '", {format:"CODE128",width:1.4,height:36,displayValue:false,margin:0});}catch(e){}' +
+      'try{new QRCode(document.getElementById("bemQr_' + safeCode + '"), {text:"BEM|' + code.replace(/"/g,'') + '|' + full.replace(/"/g,'') + '|' + year + '",width:72,height:72,correctLevel:QRCode.CorrectLevel.M});}catch(e){}<\\/script>'
+    ) : '';
+    return '<div class="bem-form" style="page-break-after:always;font-family:Cairo,sans-serif;direction:rtl;color:#000;padding:10px 14px;box-sizing:border-box;max-width:800px;margin:0 auto">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">' +
+      '<div style="text-align:right;font-size:11px;font-weight:700;line-height:1.45">' +
+      '<div>الجمهورية الجزائرية الديمقراطية الشعبية</div><div>وزارة التربية الوطنية</div><div>' + dir + '</div><div>' + school + '</div>' +
+      '</div>' +
+      '<div style="text-align:left">' +
+      '<svg id="bemBar_' + safeCode + '"></svg>' +
+      '<div style="font-family:Times New Roman,Times,serif;font-weight:700;font-size:12px;letter-spacing:1px;text-align:center">' + code + '</div>' +
+      '</div></div>' +
+      '<h2 style="text-align:center;font-size:16px;margin:10px 0 6px;font-weight:800;border-bottom:2px solid #000;padding-bottom:4px">استمارة التسجيل — شهادة التعليم المتوسط</h2>' +
+      '<p style="text-align:center;font-size:12px;margin:0 0 10px">استمارة عادية لتأكيد تسجيل المترشح في الامتحان الرسمي</p>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:13px">' + rows + '</table>' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px">' +
+      '<div style="font-size:12px;font-weight:700"><div>توقيع ولي الأمر</div><div style="margin-top:28px">…………………</div></div>' +
+      '<div style="font-size:12px;font-weight:700;text-align:center"><div>ختم وتوقيع مدير المؤسسة</div><div style="margin-top:28px">…………………</div></div>' +
+      '<div id="bemQr_' + safeCode + '" style="width:72px;height:72px"></div>' +
+      '</div>' +
+      '<p style="font-size:10px;color:#475569;margin-top:10px;text-align:center">وثيقة للاستخدام الإداري داخل المؤسسة — السنة الدراسية ' + year + '</p>' +
+      script + '</div>';
+  }
+  function bemRegFormsDocument(list, title) {
+    const body = list.map(function (s) { return bemRegFormHtml(s, true); }).join('');
+    return '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + (title || 'استمارات التسجيل') + '</title>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
+      '<style>@page{size:A4;margin:10mm}body{margin:0;background:#fff}.bem-form:last-child{page-break-after:auto}</style></head><body>' + body + '</body></html>';
+  }
+  window.printBemRegFormOne = function (idx) {
+    const s = studentsData[idx];
+    if (!s) { toast('تعذّر العثور على المترشح'); return; }
+    const w = window.open('', '_blank');
+    if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
+    w.document.write(bemRegFormsDocument([s], 'استمارة تسجيل — ' + (s.surname || '') + ' ' + (s.name || '')));
+    w.document.close();
+    setTimeout(function () { w.print(); }, 500);
+  };
+  window.printBemRegForms = function () {
+    const list = (typeof getFilteredCandidates === 'function' ? getFilteredCandidates() : studentsData.filter(function (s) { return normalizeLevel(s.level) === 'رابعة'; }));
+    if (!list.length) { toast('لا يوجد مترشحون لطباعة الاستمارات'); return; }
+    const w = window.open('', '_blank');
+    if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
+    w.document.write(bemRegFormsDocument(list, 'استمارات التسجيل — شهادة التعليم المتوسط'));
+    w.document.close();
+    setTimeout(function () { w.print(); }, 600);
+  };
+  window.downloadBemRegForms = function () {
+    const list = (typeof getFilteredCandidates === 'function' ? getFilteredCandidates() : studentsData.filter(function (s) { return normalizeLevel(s.level) === 'رابعة'; }));
+    if (!list.length) { toast('لا يوجد مترشحون لتحميل الاستمارات'); return; }
+    const html = bemRegFormsDocument(list, 'استمارات التسجيل — شهادة التعليم المتوسط');
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'استمارات_تسجيل_BEM_' + (typeof getActiveYear === 'function' ? getActiveYear() : 'year') + '.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('تم تحميل استمارات التسجيل (' + list.length + ')');
+  };
+
   window.exportBemTeachersList = function () {
     const year = (($('assignSideYear') || {}).value) || (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
     let list = (assignmentsData || []).filter(a =>
@@ -7763,37 +8058,16 @@
       const name = ((u.surname || '') + ' ' + (u.name || '')).trim();
       if (name && !bySubj[sub].some(t => t.name === name)) bySubj[sub].push({ id: u.id, name, subject: sub });
     });
-    // حسب الطلب: أساتذة التربية الإسلامية يُدرجون أيضاً في اللغة العربية
-    // وأساتذة التربية المدنية يُدرجون أيضاً في التاريخ والجغرافيا
-    const islamicPool = bySubj['التربية الإسلامية'] || [];
+    // أساتذة التربية الإسلامية يُدرجون أيضاً ضمن اللغة العربية | أساتذة التربية المدنية ضمن التاريخ والجغرافيا
+    const islamPool = bySubj['التربية الإسلامية'] || [];
     const civicPool = bySubj['التربية المدنية'] || [];
-    if (islamicPool.length) {
-      if (!bySubj['اللغة العربية']) bySubj['اللغة العربية'] = [];
-      islamicPool.forEach(t => {
-        if (!bySubj['اللغة العربية'].some(x => x.name === t.name)) bySubj['اللغة العربية'].push(t);
-      });
-    }
-    if (civicPool.length) {
-      if (!bySubj['التاريخ والجغرافيا']) bySubj['التاريخ والجغرافيا'] = [];
-      civicPool.forEach(t => {
-        if (!bySubj['التاريخ والجغرافيا'].some(x => x.name === t.name)) bySubj['التاريخ والجغرافيا'].push(t);
-      });
-    }
-    // الإسناد المتبادل أيضاً: العربية → إسلامية، والتاريخ/جغرافيا → مدنية (للتغطية الكاملة)
     const arabicPool = bySubj['اللغة العربية'] || [];
     const histPool = bySubj['التاريخ والجغرافيا'] || [];
-    if (arabicPool.length) {
-      if (!bySubj['التربية الإسلامية']) bySubj['التربية الإسلامية'] = [];
-      arabicPool.forEach(t => {
-        if (!bySubj['التربية الإسلامية'].some(x => x.name === t.name)) bySubj['التربية الإسلامية'].push(t);
-      });
-    }
-    if (histPool.length) {
-      if (!bySubj['التربية المدنية']) bySubj['التربية المدنية'] = [];
-      histPool.forEach(t => {
-        if (!bySubj['التربية المدنية'].some(x => x.name === t.name)) bySubj['التربية المدنية'].push(t);
-      });
-    }
+    // دمج ثنائي الاتجاه دون تكرار
+    if (islamPool.length) bySubj['اللغة العربية'] = (bySubj['اللغة العربية'] || []).concat(islamPool.filter(t => !(bySubj['اللغة العربية']||[]).some(x => x.name === t.name)));
+    if (arabicPool.length) bySubj['التربية الإسلامية'] = (bySubj['التربية الإسلامية'] || []).concat(arabicPool.filter(t => !(bySubj['التربية الإسلامية']||[]).some(x => x.name === t.name)));
+    if (civicPool.length) bySubj['التاريخ والجغرافيا'] = (bySubj['التاريخ والجغرافيا'] || []).concat(civicPool.filter(t => !(bySubj['التاريخ والجغرافيا']||[]).some(x => x.name === t.name)));
+    if (histPool.length) bySubj['التربية المدنية'] = (bySubj['التربية المدنية'] || []).concat(histPool.filter(t => !(bySubj['التربية المدنية']||[]).some(x => x.name === t.name)));
     // الأفواج المستهدفة
     let targets = [];
     if (groupFilter) {
@@ -7889,29 +8163,29 @@
     }
   };
 
-  /* تصفية الموظفين حسب المادة مع التطبيع + ربط التربية الإسلامية بالعربية والتربية المدنية بالتاريخ والجغرافيا */
+  /* تصفية الموظفين حسب المادة مع التطبيع */
   const _filterUsers = window.filterUsers;
   window.filterUsers = function () {
     if (typeof _filterUsers === 'function') {
+      // نطبّق التصفية اليدوية للمواد بعد استدعاء الأصلي إن أمكن
       const subj = ($('filterSubject') || {}).value || '';
       if (subj) {
+        // استدعاء الأصلي أولاً ثم إعادة تصفية المادة
         const role = ($('filterRole') || {}).value || '';
         const q = (($('filterSearch') || {}).value || '').trim().toLowerCase();
-        const ns = (typeof normSubj === 'function') ? normSubj : (s => String(s||'').trim());
-        const subjectMatches = (userSubj, filterSubj) => {
-          if (!filterSubj) return true;
-          const u = ns(userSubj || '');
-          const f = ns(filterSubj);
-          if (u === f || String(userSubj || '') === String(filterSubj)) return true;
-          // نفس أساتذة التربية الإسلامية يظهرون في قائمة اللغة العربية
-          if (f === 'اللغة العربية' && u === 'التربية الإسلامية') return true;
-          // نفس أساتذة التربية المدنية يظهرون في قائمة التاريخ والجغرافيا
-          if (f === 'التاريخ والجغرافيا' && u === 'التربية المدنية') return true;
-          return false;
-        };
         filteredUsers = usersData.filter(u => {
           if (role && u.role !== role) return false;
-          if (!subjectMatches(u.subject, subj)) return false;
+          if (subj) {
+            const us = normSubj(u.subject || '');
+            const fs = normSubj(subj);
+            const match =
+              us === fs || (u.subject || '') === subj ||
+              (fs === 'اللغة العربية' && (us === 'اللغة العربية' || us === 'التربية الإسلامية')) ||
+              (fs === 'التربية الإسلامية' && (us === 'التربية الإسلامية' || us === 'اللغة العربية')) ||
+              (fs === 'التاريخ والجغرافيا' && (us === 'التاريخ والجغرافيا' || us === 'التربية المدنية')) ||
+              (fs === 'التربية المدنية' && (us === 'التربية المدنية' || us === 'التاريخ والجغرافيا'));
+            if (!match) return false;
+          }
           if (q) {
             const hay = ((u.surname||'') + ' ' + (u.name||'') + ' ' + (u.id||'') + ' ' + (u.subject||'')).toLowerCase();
             if (!hay.includes(q)) return false;
@@ -8164,6 +8438,31 @@
 
 
   /* ===== المواظبة المدرسية: غيابات التلاميذ + إشعارات ===== */
+
+  window.renderEntryMonitor = function () {
+    const cards = $('entryMonitorCards'); const tb = $('entryMonitorBody');
+    if (!tb) return;
+    const tot = studentsData.length;
+    const noGroup = studentsData.filter(s => !s.group || String(s.group).trim() === '' || String(s.group) === '0').length;
+    const males = studentsData.filter(s => String(s.gender || '').includes('ذكر')).length;
+    const females = tot - males;
+    const board = studentsData.filter(s => s.status === 'داخلي' || s.status === 'نصف داخلي').length;
+    if (cards) {
+      const chip = (title, val, color) => '<div class="bg-white border border-slate-200 p-3 text-center"><div class="text-xl font-extrabold font-numbers" style="color:' + color + '">' + val + '</div><div class="text-xs text-slate-500 mt-1">' + title + '</div></div>';
+      cards.innerHTML = chip('إجمالي التلاميذ', tot, '#0066b2') + chip('ذكور / إناث', males + ' / ' + females, '#047857') + chip('بدون فوج', noGroup, noGroup ? '#b91c1c' : '#047857') + chip('داخلي / نصف داخلي', board, '#0d9488');
+    }
+    let rows = '';
+    LV.forEach(l => {
+      const A = studentsData.filter(s => normalizeLevel(s.level) === l);
+      const m = A.filter(s => String(s.gender || '').includes('ذكر')).length;
+      const n = typeof getGroupCount === 'function' ? getGroupCount(l) : Math.max(1, ...A.map(s => parseInt(s.group, 10) || 0), 1);
+      const boardL = A.filter(s => s.status === 'داخلي' || s.status === 'نصف داخلي').length;
+      const noG = A.filter(s => !s.group || String(s.group).trim() === '' || String(s.group) === '0').length;
+      const pct = A.length ? ((A.length - noG) * 100 / A.length) : 100;
+      rows += '<tr class="border-b"><td class="border p-2 font-bold">' + l + '</td><td class="border p-2 text-center font-numbers">' + n + '</td><td class="border p-2 text-center font-numbers font-bold">' + A.length + '</td><td class="border p-2 text-center font-numbers">' + m + '</td><td class="border p-2 text-center font-numbers">' + (A.length - m) + '</td><td class="border p-2 text-center font-numbers">' + boardL + '</td><td class="border p-2 text-center font-numbers ' + (noG ? 'text-red-600 font-bold' : '') + '">' + noG + '</td><td class="border p-2 text-center font-bold ' + (pct >= 95 ? 'text-emerald-700' : 'text-amber-700') + '">' + pct.toFixed(1) + '%</td></tr>';
+    });
+    tb.innerHTML = rows || '<tr><td colspan="8" class="p-6 text-center text-slate-500">لا توجد بيانات تلاميذ — استورد من الدخول المدرسي</td></tr>';
+  };
   window.renderAttendanceView = function () {
     const lv = $('attLevel');
     if (lv && !lv.options.length) {
