@@ -331,6 +331,35 @@
         #gbCouncilTable th, #gbCouncilTable td {
             white-space: nowrap;
         }
+        /* متابعة نسبة الحجز حسب الأستاذ: إبقاء الجدول داخل النافذة */
+        #gbP6 { overflow: hidden !important; max-width: 100% !important; box-sizing: border-box; }
+        #gbP6 .overflow-x-auto {
+            max-width: 100% !important;
+            width: 100% !important;
+            overflow-x: auto !important;
+            overflow-y: visible !important;
+            -webkit-overflow-scrolling: touch;
+            box-sizing: border-box;
+        }
+        #gbTeacherProgressTable {
+            width: max-content !important;
+            min-width: 100% !important;
+            max-width: none !important;
+            table-layout: auto !important;
+        }
+        #gbTeacherProgressTable th, #gbTeacherProgressTable td {
+            white-space: nowrap;
+            max-width: 280px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #gbTeacherProgressTable td:nth-child(3),
+        #gbTeacherProgressTable td:nth-child(4) {
+            max-width: 220px;
+            white-space: normal !important;
+            word-break: break-word;
+            line-height: 1.35;
+        }
         #gbTrPreview .tr-pg { max-width: 100%; box-sizing: border-box; }
         #gbTrPreview .tr-pg .tbl-wrap { padding: 0 !important; margin-top: 3px !important; border: none !important; box-shadow: none !important; }
         #gbTrPreview .tr-pg table { width: 100% !important; table-layout: fixed !important; }
@@ -1986,7 +2015,7 @@
                     <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
                         <button type="button" id="gbT1" onclick="gbTab(1)" class="square-btn active-tab px-5 py-2.5 text-xs font-bold">تسيير النقاط</button>
                         <button type="button" id="gbT2" onclick="gbTab(2)" class="square-btn px-5 py-2.5 text-xs font-bold">قرارات مجالس الأقسام</button>
-                        <button type="button" id="gbT3" onclick="gbTab(3)" class="square-btn px-5 py-2.5 text-xs font-bold">القرار النهائي</button>
+                        <button type="button" id="gbT3" onclick="gbTab(3)" class="square-btn px-5 py-2.5 text-xs font-bold hidden" title="معطّل حتى يُطلب تفعيله" style="display:none !important;">القرار النهائي</button>
                         <button type="button" id="gbT4" onclick="gbTab(4)" class="square-btn px-5 py-2.5 text-xs font-bold">طباعة كشوف النقاط</button>
                         <button type="button" id="gbT5" onclick="gbTab(5)" class="square-btn px-5 py-2.5 text-xs font-bold">متابعة نسبة حجز النقاط</button>
                         <button type="button" id="gbT6" onclick="gbTab(6)" class="square-btn px-5 py-2.5 text-xs font-bold">نسبة الحجز حسب الأستاذ</button>
@@ -2032,13 +2061,12 @@
                     </div>
 
                     <div id="gbP3" class="hidden">
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <button onclick="gbPrintFinal()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة القرار النهائي</button>
-                            <span class="text-xs text-slate-600 self-center">القرار مقترح تلقائياً من المعدل السنوي ويمكن تغييره.</span>
+                        <div class="bg-slate-100 border border-slate-300 p-6 text-center">
+                            <div class="text-slate-500 mb-2"><i class="fa-solid fa-lock text-2xl"></i></div>
+                            <h3 class="font-bold text-slate-700 text-sm mb-2">القرار النهائي لمجلس القسم — غير مفعّل</h3>
+                            <p class="text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">لا يُحتسب المعدل السنوي ولا يظهر القرار النهائي في المنصة حالياً. سيتم تفعيل هذا القسم عند الطلب فقط.</p>
+                            <tbody id="gbFinalBody" class="hidden"></tbody>
                         </div>
-                        <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
-                            <thead><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">الفصل الأول</th><th class="border p-2">الفصل الثاني</th><th class="border p-2">الفصل الثالث</th><th class="border p-2">المعدل السنوي</th><th class="border p-2">القرار النهائي</th></tr></thead>
-                            <tbody id="gbFinalBody"></tbody></table></div>
                     </div>
 
                     <div id="gbP4" class="hidden">
@@ -2074,10 +2102,15 @@
                         </div>
                     </div>
 
-                    <div id="gbP5" class="hidden">
-                        <div class="bg-cyan-50 border border-cyan-200 p-4 mb-4">
-                            <h3 class="font-bold text-cyan-900 text-sm mb-1">متابعة نسبة حجز النقاط</h3>
-                            <p class="text-xs text-slate-600">نسبة إنجاز إدخال النقاط حسب المستوى والفوج والفصل والمواد الرسمية للسنة الدراسية النشطة.</p>
+                                        <div id="gbP5" class="hidden">
+                        <div class="bg-sky-50 border border-sky-200 p-4 mb-4 flex flex-wrap justify-between items-start gap-3">
+                            <div>
+                                <h3 class="font-bold text-sky-900 text-sm mb-1">متابعة نسبة حجز النقاط</h3>
+                                <p class="text-xs text-slate-600">نسبة إدخال خانات التقييم (مستمر / فروض / اختبار) حسب الفوج والفصل.</p>
+                            </div>
+                            <button onclick="exportBookingProgressExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-file-excel"></i> تصدير نسبة الحجز
+                            </button>
                         </div>
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4" id="gbProgressCards"></div>
                         <div class="overflow-x-auto border border-slate-200">
@@ -2097,22 +2130,32 @@
                         </div>
                     </div>
 
-                    <div id="gbP6" class="hidden">
-                        <div class="bg-emerald-50 border border-emerald-200 p-4 mb-4">
-                            <h3 class="font-bold text-emerald-900 text-sm mb-1">متابعة نسبة حجز النقاط حسب كل أستاذ</h3>
-                            <p class="text-xs text-slate-600">يعتمد على إسناد المواد: لكل أستاذ تُحسب نسبة إدخال نقاط مواده وأفواجه المسندة.</p>
+                    <div id="gbP6" class="hidden" style="max-width:100%;overflow:hidden;box-sizing:border-box;">
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 mb-4 flex flex-wrap justify-between items-start gap-3">
+                            <div class="min-w-0 flex-1">
+                                <h3 class="font-bold text-emerald-900 text-sm mb-1">متابعة نسبة حجز النقاط حسب كل أستاذ</h3>
+                                <p class="text-xs text-slate-600">يعتمد على إسناد المواد: لكل أستاذ تُحسب نسبة إدخال نقاط مواده وأفواجه المسندة.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 shrink-0">
+                                <button onclick="exportTeacherBookingExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-file-excel"></i> تصدير نسبة الحجز حسب الأستاذ
+                                </button>
+                                <button onclick="downloadTeacherBookingReport()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-download"></i> تحميل تقرير HTML
+                                </button>
+                            </div>
                         </div>
-                        <div class="overflow-x-auto border border-slate-200">
-                            <table class="w-full text-right text-xs border-collapse">
+                        <div class="overflow-x-auto border border-slate-200" style="max-width:100%;width:100%;box-sizing:border-box;">
+                            <table id="gbTeacherProgressTable" class="w-full text-right text-xs border-collapse" style="min-width:100%;table-layout:auto;">
                                 <thead class="bg-slate-100">
                                     <tr>
-                                        <th class="p-2 border">ر</th>
-                                        <th class="p-2 border">الأستاذ(ة)</th>
+                                        <th class="p-2 border whitespace-nowrap">ر</th>
+                                        <th class="p-2 border whitespace-nowrap">الأستاذ(ة)</th>
                                         <th class="p-2 border">المواد</th>
                                         <th class="p-2 border">الأفواج</th>
-                                        <th class="p-2 border">خانات مطلوبة</th>
-                                        <th class="p-2 border">خانات مملوءة</th>
-                                        <th class="p-2 border">نسبة الإنجاز</th>
+                                        <th class="p-2 border whitespace-nowrap">خانات مطلوبة</th>
+                                        <th class="p-2 border whitespace-nowrap">خانات مملوءة</th>
+                                        <th class="p-2 border whitespace-nowrap">نسبة الإنجاز</th>
                                     </tr>
                                 </thead>
                                 <tbody id="gbTeacherProgressBody"></tbody>
@@ -7323,6 +7366,10 @@
 
   let gbT = 1;
   window.gbTab = function (n) {
+    if (n === 3 && !window.FINAL_DECISION_ENABLED) {
+      toast('القرار النهائي غير مفعّل — لا يُحتسب المعدل السنوي ولا يظهر في المنصة حتى يُطلب تفعيله');
+      return;
+    }
     gbT = n;
     [1, 2, 3, 4, 5, 6].forEach(i => {
       const p = $('gbP' + i); if (p) p.classList.toggle('hidden', i !== n);
@@ -7378,6 +7425,8 @@
     }
     tb.innerHTML = rows || '<tr><td colspan="6" class="p-6 text-center text-slate-500">لا توجد بيانات تلاميذ لحساب نسب الحجز</td></tr>';
   };
+  window._teacherBookingCache = [];
+  window._bookingProgressCache = [];
   window.gbRenderTeacherProgress = function () {
     const tb = $('gbTeacherProgressBody'); if (!tb) return;
     const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
@@ -7392,6 +7441,7 @@
       byTeacher[name].groups.push({ level: a.level, group: a.group, subject: a.subject });
     });
     const names = Object.keys(byTeacher).sort((a, b) => a.localeCompare(b, 'ar'));
+    window._teacherBookingCache = [];
     if (!names.length) {
       tb.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-500">لا توجد إسنادات — أسند المواد للأساتذة أولاً</td></tr>';
       return;
@@ -7412,8 +7462,92 @@
         });
       });
       const pct = need ? (filled * 100 / need) : 0;
-      return '<tr class="border-b"><td class="border p-2 text-center">' + (i + 1) + '</td><td class="border p-2 font-bold">' + h(name) + '</td><td class="border p-2">' + h([...info.subjects].filter(Boolean).join(' / ')) + '</td><td class="border p-2">' + h(info.groups.map(x => gl(x.level, x.group)).filter((v, i, a) => a.indexOf(v) === i).join(' ، ')) + '</td><td class="border p-2 text-center font-numbers">' + need + '</td><td class="border p-2 text-center font-numbers">' + filled + '</td><td class="border p-2 text-center font-bold ' + (pct >= 80 ? 'text-emerald-700' : pct >= 40 ? 'text-amber-700' : 'text-red-600') + '">' + pct.toFixed(1) + '%</td></tr>';
+      const subjectsStr = [...info.subjects].filter(Boolean).join(' / ');
+      const groupsStr = info.groups.map(x => gl(x.level, x.group)).filter((v, i, a) => a.indexOf(v) === i).join(' ، ');
+      window._teacherBookingCache.push({ rank: i + 1, name, subjects: subjectsStr, groups: groupsStr, need, filled, pct: Math.round(pct * 10) / 10, year });
+      return '<tr class="border-b"><td class="border p-2 text-center whitespace-nowrap">' + (i + 1) + '</td><td class="border p-2 font-bold whitespace-nowrap">' + h(name) + '</td><td class="border p-2" title="' + h(subjectsStr) + '">' + h(subjectsStr) + '</td><td class="border p-2" title="' + h(groupsStr) + '">' + h(groupsStr) + '</td><td class="border p-2 text-center font-numbers whitespace-nowrap">' + need + '</td><td class="border p-2 text-center font-numbers whitespace-nowrap">' + filled + '</td><td class="border p-2 text-center font-bold whitespace-nowrap ' + (pct >= 80 ? 'text-emerald-700' : pct >= 40 ? 'text-amber-700' : 'text-red-600') + '">' + pct.toFixed(1) + '%</td></tr>';
     }).join('');
+  };
+  window.exportTeacherBookingExcel = function () {
+    if (typeof gbRenderTeacherProgress === 'function') gbRenderTeacherProgress();
+    const rows = window._teacherBookingCache || [];
+    if (!rows.length) { toast('لا توجد بيانات لتصديرها — أسند المواد أولاً'); return; }
+    const year = rows[0].year || (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
+    const data = rows.map(r => [r.rank, r.name, r.subjects, r.groups, r.need, r.filled, r.pct]);
+    if (typeof schoolSheet === 'function' && typeof saveBook === 'function') {
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, schoolSheet(
+        ['نسبة حجز النقاط حسب الأستاذ', 'السنة الدراسية: ' + year],
+        ['ر', 'الأستاذ(ة)', 'المواد', 'الأفواج', 'خانات مطلوبة', 'خانات مملوءة', 'نسبة الإنجاز %'],
+        data, [6, 22, 28, 24, 12, 12, 12]
+      ), 'نسب الحجز');
+      saveBook(wb, 'نسبة_الحجز_حسب_الأستاذ_' + year + '.xlsx');
+      toast('تم تصدير نسبة الحجز حسب الأستاذ (' + rows.length + ')');
+    } else toast('تعذّر التصدير');
+  };
+  window.downloadTeacherBookingReport = function () {
+    if (typeof gbRenderTeacherProgress === 'function') gbRenderTeacherProgress();
+    const rows = window._teacherBookingCache || [];
+    if (!rows.length) { toast('لا توجد بيانات للتحميل'); return; }
+    const year = rows[0].year || (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
+    const school = (S && S.name) || '';
+    const dir = (S && S.dir) || '';
+    const trs = rows.map(r => '<tr><td>' + r.rank + '</td><td>' + h(r.name) + '</td><td>' + h(r.subjects) + '</td><td>' + h(r.groups) + '</td><td class="num">' + r.need + '</td><td class="num">' + r.filled + '</td><td class="num"><b>' + r.pct.toFixed(1) + '%</b></td></tr>').join('');
+    const html = '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>نسبة الحجز حسب الأستاذ</title>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
+      '<style>body{font-family:Cairo,sans-serif;direction:rtl;padding:16px;color:#0f172a}h1{font-size:18px;text-align:center}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}th,td{border:1px solid #334155;padding:6px 8px;text-align:center}th{background:#e2e8f0}.num{font-family:"Times New Roman",Times,serif;font-weight:700}.meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin:8px 0}</style></head><body>' +
+      '<p style="text-align:center;font-weight:700;margin:0">الجمهورية الجزائرية الديمقراطية الشعبية</p>' +
+      '<p style="text-align:center;font-weight:700;margin:0">وزارة التربية الوطنية</p>' +
+      '<div class="meta"><span>' + h(dir) + '</span><span>' + h(school) + '</span><span>السنة الدراسية: ' + h(year) + '</span></div>' +
+      '<h1>تقرير نسبة حجز النقاط حسب الأستاذ</h1>' +
+      '<table><thead><tr><th>ر</th><th>الأستاذ(ة)</th><th>المواد</th><th>الأفواج</th><th>خانات مطلوبة</th><th>خانات مملوءة</th><th>نسبة الإنجاز</th></tr></thead><tbody>' + trs + '</tbody></table>' +
+      '<p style="margin-top:16px;font-size:11px;color:#475569;text-align:center">تم التوليد من الأرضية الرقمية للمؤسسة</p></body></html>';
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'تقرير_نسبة_الحجز_حسب_الأستاذ_' + year + '.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('تم تحميل تقرير نسبة الحجز حسب الأستاذ');
+  };
+  window.exportBookingProgressExcel = function () {
+    if (typeof gbRenderProgress === 'function') gbRenderProgress();
+    const year = (typeof currentGbYear !== 'undefined' && currentGbYear) ? currentGbYear : (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
+    const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
+    const rows = [];
+    LV.forEach(l => {
+      const n = typeof getGroupCount === 'function' ? getGroupCount(l) : 4;
+      for (let g = 1; g <= n; g++) {
+        const L = studentsData.filter(s => normalizeLevel(s.level) === l && String(s.group) === String(g));
+        if (!L.length) continue;
+        terms.forEach(t => {
+          let need = 0, filled = 0;
+          const subs = (typeof OFFICIAL_SUBJS !== 'undefined' ? OFFICIAL_SUBJS : (CURRICULUM_SUBJECTS || [])).slice();
+          L.forEach(st => {
+            subs.forEach(s => {
+              need += 3;
+              const e = gradesData[gk(t, s, st.id)] || {};
+              if (e.c !== '' && e.c != null) filled++;
+              if (e.h !== '' && e.h != null) filled++;
+              if (e.e !== '' && e.e != null) filled++;
+            });
+          });
+          const pct = need ? Math.round(filled * 1000 / need) / 10 : 0;
+          rows.push([gl(l, g), t, L.length, need, filled, pct]);
+        });
+      }
+    });
+    if (!rows.length) { toast('لا توجد بيانات لتصديرها'); return; }
+    if (typeof schoolSheet === 'function' && typeof saveBook === 'function') {
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, schoolSheet(
+        ['متابعة نسبة حجز النقاط', 'السنة الدراسية: ' + year],
+        ['المستوى / الفوج', 'الفصل', 'عدد التلاميذ', 'خانات مطلوبة', 'خانات مملوءة', 'نسبة الإنجاز %'],
+        rows, [16, 16, 12, 12, 12, 12]
+      ), 'نسب الحجز');
+      saveBook(wb, 'نسبة_حجز_النقاط_' + year + '.xlsx');
+      toast('تم تصدير نسبة الحجز (' + rows.length + ' صف)');
+    } else toast('تعذّر التصدير');
   };
   window.gbInit = function () {
     if (!$('gbTerm').options.length) $('gbTerm').innerHTML = TERMS.map(t => '<option>' + t + '</option>').join('');
@@ -7599,25 +7733,21 @@
   };
   window.gbSetCoef = function (el) { coefData[el.dataset.s] = Math.max(0, +el.value || 0); autoSave(); gbRefresh(); };
 
-  /* تبويب: القرار النهائي */
+  /* تبويب: القرار النهائي — معطّل بالكامل حتى يُطلب تفعيله (لا معدل سنوي ولا قرار نهائي) */
+  window.FINAL_DECISION_ENABLED = false;
   window.gbRenderFinal = function () {
-    const L = gbList(), tb = $('gbFinalBody');
-    if (!L.length) { tb.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-500">لا يوجد تلاميذ في هذا الفوج.</td></tr>'; return; }
-    tb.innerHTML = L.map((st, i) => {
-      const ta = TERMS.map(t => termAvg(t, st.id)), an = mean(ta), d = finalDec(st.id, an);
-      const opts = FD.concat(d && !FD.includes(d) ? [d] : []).map(o => '<option ' + (o === d ? 'selected' : '') + '>' + h(o) + '</option>').join('');
-      return '<tr class="border-b"><td class="border p-2 text-center">' + (i + 1) + '</td><td class="border p-2 font-mono bg-slate-50">' + h(st.id) + '</td><td class="border p-2 bg-slate-50">' + h(st.surname) + '</td><td class="border p-2 bg-slate-50">' + h(st.name) + '</td>' +
-        ta.map(x => '<td class="border p-2 text-center">' + (x === '' ? '—' : f2(x)) + '</td>').join('') +
-        '<td class="border p-2 text-center font-bold ' + (an !== '' && an < 10 ? 'text-red-600' : 'text-emerald-700') + '">' + (an === '' ? '—' : f2(an)) + '</td>' +
-        '<td class="border p-1"><select data-id="' + h(st.id) + '" onchange="gbFinal(this)" class="w-full border border-slate-300 p-1 text-xs"><option value=""></option>' + opts + '</select></td></tr>';
-    }).join('');
+    /* لا يُحتسب المعدل السنوي ولا يُعرض القرار النهائي في المنصة */
+    if (!window.FINAL_DECISION_ENABLED) return;
   };
-  window.gbFinal = function (el) { finalData[el.dataset.id] = el.value; autoSave(); };
+  window.gbFinal = function (el) {
+    if (!window.FINAL_DECISION_ENABLED) return;
+    finalData[el.dataset.id] = el.value; autoSave();
+  };
   window.gbPrintFinal = function () {
-    const L = gbList(); if (!L.length) { toast('لا توجد بيانات'); return; }
-    printOfficialDoc('القرار النهائي لمجلس القسم', '<table><thead><tr><th>ر</th><th>رقم التعريف</th><th>اللقب</th><th>الاسم</th>' + TERMS.map(t => '<th>' + t + '</th>').join('') + '<th>المعدل السنوي</th><th>القرار النهائي</th></tr></thead><tbody>' +
-      L.map((st, i) => { const ta = TERMS.map(t => termAvg(t, st.id)), an = mean(ta); return '<tr><td>' + (i + 1) + '</td><td>' + h(st.id) + '</td><td>' + h(st.surname) + '</td><td>' + h(st.name) + '</td>' + ta.map(x => '<td>' + fd(x) + '</td>').join('') + '<td><b>' + fd(an) + '</b></td><td>' + h(finalDec(st.id, an)) + '</td></tr>'; }).join('') +
-      '</tbody></table><div class="sg"><span>رئيس المجلس</span><span>مدير المؤسسة</span></div>', 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value));
+    if (!window.FINAL_DECISION_ENABLED) {
+      toast('القرار النهائي غير مفعّل حالياً — لا يُحتسب المعدل السنوي ولا يظهر القرار في المنصة');
+      return;
+    }
   };
 
   /* تبويب: طباعة كشف النقاط الفردي */
