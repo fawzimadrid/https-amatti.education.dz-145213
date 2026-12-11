@@ -869,17 +869,23 @@
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">التعريف الوطني</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-id-card"></i></div></div>
                             <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
                         </div>
-                        <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
-                            <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">محاضر التنصيب</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-file-signature"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                        <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm border border-slate-200 cursor-pointer" onclick="triggerAction('installation')">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-slate-800 text-base">محاضر التنصيب</h3>
+                                <div class="w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-file-signature"></i></div>
+                            </div>
+                            <div class="mt-auto"><button onclick="event.stopPropagation(); triggerAction('installation')" class="square-btn px-6 py-1.5 bg-edu-blue text-white font-bold text-xs flex items-center gap-1"><i class="fa-solid fa-right-to-bracket"></i> الدخول</button></div>
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">عملية الإدماج</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-list-check"></i></div></div>
                             <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
                         </div>
-                        <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
-                            <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">غيابات المستخدمين</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-user-clock"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                        <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm border border-slate-200 cursor-pointer" onclick="triggerAction('absences')">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-slate-800 text-base">غيابات المستخدمين</h3>
+                                <div class="w-12 h-12 rounded-full bg-amber-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-user-clock"></i></div>
+                            </div>
+                            <div class="mt-auto"><button onclick="event.stopPropagation(); triggerAction('absences')" class="square-btn px-6 py-1.5 bg-edu-blue text-white font-bold text-xs flex items-center gap-1"><i class="fa-solid fa-right-to-bracket"></i> الدخول</button></div>
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">الخدمات الاجتماعية</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-handshake"></i></div></div>
@@ -1182,6 +1188,7 @@
                     <!-- تبويبات - خلفية بيضاء -->
                     <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
                         <button type="button" id="tabNumbersStats" onclick="switchNumbersTab('stats')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold">الإحصائيات الحالية</button>
+                        <button type="button" id="tabNumbersYears" onclick="switchNumbersTab('years')" class="square-btn px-5 py-2.5 text-xs font-bold">كل السنوات الدراسية</button>
                         <button type="button" id="tabNumbersBEM" onclick="switchNumbersTab('bem')" class="square-btn px-5 py-2.5 text-xs font-bold">تحليل نتائج شهادة التعليم المتوسط</button>
                         <button type="button" id="tabNumbersGeneral" onclick="switchNumbersTab('general')" class="square-btn px-5 py-2.5 text-xs font-bold">تحليل النتائج العامة</button>
                     </div>
@@ -1206,6 +1213,9 @@
                             </table>
                         </div>
                     </div>
+
+                    <!-- تبويب كل السنوات الدراسية -->
+                    <div id="panelNumbersYears" class="hidden"></div>
 
                     <!-- تبويب تحليل نتائج شهادة التعليم المتوسط -->
                     <div id="panelNumbersBEM" class="hidden">
@@ -1259,7 +1269,7 @@
 
                     <div class="mt-6 flex justify-end gap-3">
                         <button onclick="exportNumbersExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-file-excel"></i> تصدير الإحصائيات
+                            <i class="fa-solid fa-file-excel"></i> تصدير Excel
                         </button>
                         <button onclick="navigateTo('home')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-house"></i> الصفحة الرئيسية
@@ -1748,8 +1758,6 @@
                                 <select id="exemptPeriod" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0;">
                                     <option value="">-- اختر --</option>
                                     <option value="الفصل الأول 2026-2027" selected>الفصل الأول 2026-2027</option>
-                                    <option value="الفصل الثاني 2026-2027">الفصل الثاني 2026-2027</option>
-                                    <option value="الفصل الثالث 2026-2027">الفصل الثالث 2026-2027</option>
                                 </select>
                             </div>
                             <div>
@@ -2076,8 +2084,6 @@
                                 <div class="mb-3"><label class="block text-xs font-bold mb-1">الفترة / الفصل</label>
                                     <select id="gbT4Period" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0">
                                         <option value="الفصل الأول|2026-2027">الفصل الأول 2026-2027</option>
-                                        <option value="الفصل الثاني|2026-2027">الفصل الثاني 2026-2027</option>
-                                        <option value="الفصل الثالث|2026-2027">الفصل الثالث 2026-2027</option>
                                     </select>
                                 </div>
                                 <div class="mb-3"><label class="block text-xs font-bold mb-1">المستوى</label><select id="gbT4Level" onchange="gbT4Level()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
@@ -2355,57 +2361,77 @@
             <!-- 12. غيابات المستخدمين -->
             <div id="view-absences" class="view-page hidden">
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
-                    <div class="bg-slate-50 border border-slate-200 p-3 mb-6">
+                    <div class="bg-slate-50 border border-slate-200 p-3 mb-6 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
-                            <i class="fa-solid fa-user-clock"></i> متابعة وتسجيل غيابات المستخدمين
+                            <i class="fa-solid fa-user-clock"></i> متابعة وتسجيل غيابات المستخدمين — <span class="js-year">2026-2027</span>
                         </h2>
+                        <button onclick="navigateTo('users-hub')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-4 py-2 text-xs font-bold"><i class="fa-solid fa-xmark"></i> العودة</button>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 bg-slate-50 p-4 border border-slate-200">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 bg-slate-50 p-4 border border-slate-200">
                         <div>
                             <label class="block text-xs font-bold mb-1">اختر الموظف</label>
-                            <select id="absentUserSelect" class="w-full text-xs p-2 border bg-white">
-                            </select>
+                            <select id="absentUserSelect" class="w-full text-xs p-2 border bg-white"></select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold mb-1">تاريخ الغياب</label>
+                            <label class="block text-xs font-bold mb-1">من تاريخ</label>
                             <input type="date" id="absentDate" class="w-full text-xs p-2 border bg-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold mb-1">سبب الغياب / المبرر</label>
-                            <input type="text" id="absentReason" placeholder="عطلة مرضية، مبرر، غير مبرر..." class="w-full text-xs p-2 border bg-white">
+                            <label class="block text-xs font-bold mb-1">إلى تاريخ <span class="font-normal text-slate-500">(اختياري — لغياب أكثر من يوم)</span></label>
+                            <input type="date" id="absentDateTo" class="w-full text-xs p-2 border bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">نوع الغياب</label>
+                            <select id="absentType" class="w-full text-xs p-2 border bg-white"></select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold mb-1">السبب / ملاحظة</label>
+                            <input type="text" id="absentReason" placeholder="مثال: شهادة طبية رقم ..." class="w-full text-xs p-2 border bg-white">
                         </div>
                     </div>
-
                     <div class="flex justify-start mb-6">
                         <button onclick="addAbsenceRecord()" class="square-btn bg-edu-blue text-white px-5 py-2 text-xs font-bold flex items-center gap-1">
                             <i class="fa-solid fa-plus"></i> تسجيل الغياب
                         </button>
                     </div>
 
-                    <div class="overflow-x-auto border border-slate-200">
+                    <div class="flex flex-wrap items-end gap-3 mb-3">
+                        <div><label class="block text-xs font-bold mb-1">تصفية حسب الموظف</label><select id="absFilterUser" onchange="renderUserAbsences()" class="text-xs p-2 border bg-white" style="min-width:200px"></select></div>
+                        <div><label class="block text-xs font-bold mb-1">تصفية حسب الشهر</label><input type="month" id="absFilterMonth" onchange="renderUserAbsences()" class="text-xs p-2 border bg-white"></div>
+                        <button onclick="document.getElementById('absFilterUser').value='';document.getElementById('absFilterMonth').value='';renderUserAbsences()" class="square-btn bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-2 text-xs font-bold">إلغاء التصفية</button>
+                    </div>
+                    <div id="absStats" class="grid grid-cols-3 gap-3 mb-4"></div>
+
+                    <div class="overflow-x-auto border border-slate-200 mb-6">
                         <table class="w-full text-right text-xs">
                             <thead class="bg-slate-100 border-b">
                                 <tr>
                                     <th class="p-2.5 border">الموظف</th>
                                     <th class="p-2.5 border">الرتبة</th>
-                                    <th class="p-2.5 border">تاريخ الغياب</th>
-                                    <th class="p-2.5 border">السبب / الوضعية</th>
+                                    <th class="p-2.5 border">من</th>
+                                    <th class="p-2.5 border">إلى</th>
+                                    <th class="p-2.5 border text-center">الأيام</th>
+                                    <th class="p-2.5 border">النوع</th>
+                                    <th class="p-2.5 border">السبب</th>
                                     <th class="p-2.5 border text-center">حذف</th>
                                 </tr>
                             </thead>
-                            <tbody id="absencesTableBody">
-                            </tbody>
+                            <tbody id="absencesTableBody"></tbody>
                         </table>
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end gap-3">
-                        <button onclick="showToast('تم حفظ سجل الغيابات')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-floppy-disk"></i> حفظ
-                        </button>
-                        <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-xmark"></i> إلغاء
-                        </button>
+                    <h4 class="font-bold text-sm text-edu-blue mb-2">ملخص الغيابات حسب الموظف</h4>
+                    <div class="overflow-x-auto border border-slate-200">
+                        <table class="w-full text-right text-xs">
+                            <thead class="bg-slate-100 border-b"><tr><th class="p-2 border">الموظف</th><th class="p-2 border">الرتبة</th><th class="p-2 border text-center">عدد السجلات</th><th class="p-2 border text-center">مجموع الأيام</th><th class="p-2 border text-center">أيام غير مبررة</th></tr></thead>
+                            <tbody id="absSummaryBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap justify-end gap-3">
+                        <button onclick="exportUserAbsencesExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+                        <button onclick="printUserAbsences()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-print"></i> طباعة القائمة</button>
                     </div>
                 </div>
             </div>
@@ -2481,8 +2507,19 @@
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
                     <div class="bg-slate-50 border border-slate-200 p-3 mb-6">
                         <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
-                            <i class="fa-solid fa-file-signature"></i> محاضر التنصيب - الدخول والخروج
+                            <i class="fa-solid fa-file-signature"></i> محاضر التنصيب
                         </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-end gap-3 mb-4 bg-slate-50 border border-slate-200 p-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">تاريخ التنصيب (يظهر في المحضر)</label>
+                            <input type="date" id="instDate" class="text-xs p-2 border border-slate-300 bg-white" style="border-radius:0;">
+                        </div>
+                        <button onclick="printAllInstallationMinutes()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-print"></i> طباعة محاضر جميع الموظفين
+                        </button>
+                        <p class="text-[11px] text-slate-500">كل محضر استمارة تقليدية مستقلة بباركود رقم التعريف في أعلى الصفحة.</p>
                     </div>
 
                     <div class="overflow-x-auto border border-slate-200 mb-6">
@@ -2503,7 +2540,7 @@
                     </div>
 
                     <div class="flex justify-end">
-                        <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">العودة</button>
+                        <button onclick="navigateTo('users-hub')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">العودة</button>
                     </div>
                 </div>
             </div>
@@ -3363,6 +3400,49 @@
         function yKey(k, y) { return k + '@' + (y || ACTIVE_YEAR); }
         function yearSp() { return ACTIVE_YEAR.replace('-', ' - '); }
 
+        // ========== الفصول المفتوحة لكل سنة دراسية ==========
+        // 2026-2027: الفصل الأول فقط. الفصلان الثاني والثالث مخفيان في كل القوائم إلى أن يُطلب فتحهما.
+        // لفتح فصل لاحقاً: openTerm('الفصل الثاني')  أو  openTerm('الفصل الثالث')  (أو عدّل OPEN_TERMS_DEFAULT).
+        const ALL_TERMS = ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث'];
+        const OPEN_TERMS_KEY = 'edu_open_terms_v1';
+        const OPEN_TERMS_DEFAULT = { '2026-2027': ['الفصل الأول'] };   // السنوات غير المذكورة تبقى كل فصولها مفتوحة
+        function getOpenTerms(y) {
+            y = y || ACTIVE_YEAR;
+            let custom = {};
+            try { custom = JSON.parse(_lsGet.call(localStorage, OPEN_TERMS_KEY) || '{}') || {}; } catch (e) {}
+            const list = custom[y] || OPEN_TERMS_DEFAULT[y] || ALL_TERMS;
+            return ALL_TERMS.filter(t => list.indexOf(t) !== -1);
+        }
+        function openTerm(term, y) {
+            y = y || ACTIVE_YEAR;
+            if (ALL_TERMS.indexOf(term) === -1) { console.warn('فصل غير معروف', term); return; }
+            let custom = {};
+            try { custom = JSON.parse(_lsGet.call(localStorage, OPEN_TERMS_KEY) || '{}') || {}; } catch (e) {}
+            const cur = getOpenTerms(y);
+            if (cur.indexOf(term) === -1) cur.push(term);
+            custom[y] = ALL_TERMS.filter(t => cur.indexOf(t) !== -1);
+            try { _lsSet.call(localStorage, OPEN_TERMS_KEY, JSON.stringify(custom)); } catch (e) {}
+            if (typeof window.__syncTerms === 'function') window.__syncTerms();
+            if (typeof refreshTermUI === 'function') refreshTermUI();
+        }
+        function refreshTermUI() {
+            const terms = getOpenTerms();
+            const gt = document.getElementById('gbTerm');
+            if (gt) { const prev = gt.value; gt.innerHTML = terms.map(t => '<option>' + t + '</option>').join(''); gt.value = terms.indexOf(prev) !== -1 ? prev : terms[0]; }
+            const g4 = document.getElementById('gbT4Period');
+            if (g4) {
+                const prev = g4.value;
+                g4.innerHTML = terms.map(t => '<option value="' + t + '|' + ACTIVE_YEAR + '">' + t + ' ' + ACTIVE_YEAR + '</option>').join('');
+                if ([...g4.options].some(o => o.value === prev)) g4.value = prev;
+            }
+            const ep = document.getElementById('exemptPeriod');
+            if (ep) {
+                const prev = ep.selectedIndex > 0 ? ep.selectedIndex : 1;
+                ep.innerHTML = '<option value="">-- اختر --</option>' + terms.map(t => '<option value="' + t + ' ' + ACTIVE_YEAR + '">' + t + ' ' + ACTIVE_YEAR + '</option>').join('');
+                ep.selectedIndex = Math.min(prev, ep.options.length - 1);
+            }
+        }
+
         // كل قراءة/كتابة لهذه المفاتيح تُوجَّه تلقائياً إلى نسخة السنة الدراسية النشطة،
         // لذلك تبقى جميع الدوال القديمة تعمل كما هي لكن على بيانات السنة المختارة فقط.
         try {
@@ -3549,13 +3629,7 @@
                 el.value = ACTIVE_YEAR;
                 el.onchange = function () { switchSchoolYear(this.value); };
             });
-            const ep = document.getElementById('exemptPeriod');
-            if (ep) {
-                const prev = ep.selectedIndex > 0 ? ep.selectedIndex : 1;
-                ep.innerHTML = '<option value="">-- اختر --</option>' + ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']
-                    .map(t => '<option value="' + t + ' ' + ACTIVE_YEAR + '">' + t + ' ' + ACTIVE_YEAR + '</option>').join('');
-                ep.selectedIndex = Math.min(prev, ep.options.length - 1);
-            }
+            try { refreshTermUI(); } catch (e) { console.warn('refreshTermUI', e); }
         }
         function syncYearUI() {
             populateYearSelects();
@@ -6982,7 +7056,8 @@
   const $ = id => document.getElementById(id);
   const nz = s => String(s || '').replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u0652]/g, '');
   const LV = ['أولى', 'ثانية', 'ثالثة', 'رابعة'];
-  const TERMS = ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث'];
+  const TERMS = getOpenTerms();
+  window.__syncTerms = function () { TERMS.length = 0; getOpenTerms().forEach(t => TERMS.push(t)); };
   const toast = m => (typeof showToast === 'function' ? showToast(m) : alert(m));
   const gl = (l, g) => (typeof formatGroupLabel === 'function' ? formatGroupLabel(l, g) : l + ' ' + g);
 
@@ -7344,7 +7419,7 @@
   const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
   let gradesData = ld(LS.g, {}), councilData = ld(LS.c, {}), finalData = ld(LS.f, {}), coefData = ld(LS.k, {});
   // إعادة تحميل نقاط السنة الدراسية النشطة (تُستدعى عند تبديل السنة)
-  window.__reloadGradeState = function () { gradesData = ld(LS.g, {}); councilData = ld(LS.c, {}); finalData = ld(LS.f, {}); coefData = ld(LS.k, {}); currentGbYear = getActiveYear(); };
+  window.__reloadGradeState = function () { if (window.__syncTerms) window.__syncTerms(); gradesData = ld(LS.g, {}); councilData = ld(LS.c, {}); finalData = ld(LS.f, {}); coefData = ld(LS.k, {}); currentGbYear = getActiveYear(); };
   const _save = window.saveToDB;
   window.saveToDB = function () { _save(); try { localStorage.setItem(LS.g, JSON.stringify(gradesData)); localStorage.setItem(LS.c, JSON.stringify(councilData)); localStorage.setItem(LS.f, JSON.stringify(finalData)); localStorage.setItem(LS.k, JSON.stringify(coefData)); } catch (e) {} };
   let _gt; const autoSave = () => { clearTimeout(_gt); const b = $('gbAuto'); if (b) b.textContent = '… جارٍ الحفظ'; _gt = setTimeout(() => { window.saveToDB(); const b2 = $('gbAuto'); if (b2) b2.textContent = '✓ تم الحفظ تلقائياً'; }, 350); };
@@ -7608,7 +7683,10 @@
           const hi = rows.findIndex(r => { const j = r.map(nk); return j.some(c => c.includes('تعريف')) || (j.some(c => c === 'اللقب') && j.some(c => c === 'الاسم')); }); if (hi < 0) return;
           const meta = rows.slice(0, hi).map(r => r.filter(c => String(c).trim()).join(' ')).join(' | '), mn = nz(meta);
           const mt = meta.match(/الفصل\s*:\s*([^|]+?)\s*(?:\||$)/), ms = meta.match(/المادة\s*:\s*([^|]+?)\s*(?:\||$)/);
-          let term = TERMS.find(t => mt && nz(mt[1]).includes(nz(t))) || TERMS.find(t => mn.includes(nz(t))) || $('gbTerm').value;
+          const _allT = (typeof ALL_TERMS !== 'undefined' ? ALL_TERMS : TERMS);
+          const _asked = _allT.find(t => mt && nz(mt[1]).includes(nz(t))) || _allT.find(t => mn.includes(nz(t)));
+          if (_asked && TERMS.indexOf(_asked) === -1) { toast('«' + _asked + '» غير مفتوح حالياً — تم تجاهل هذا الملف'); return; }
+          let term = _asked || $('gbTerm').value;
           let subj = CURRICULUM_SUBJECTS.find(s => ms && nz(ms[1]).trim() === nz(s)) || CURRICULUM_SUBJECTS.find(s => ms && nz(ms[1]).includes(nz(s))) || CURRICULUM_SUBJECTS.find(s => mn.includes(nz(s))) || (ms ? ms[1].trim() : $('gbSubject').value);
           const hd = rows[hi].map(nk), ix = (...p) => hd.findIndex(c => c && p.some(x => c.includes(x)));
           const ci = ix('تعريف'), cs = ix('لقب'), cn = hd.findIndex(c => c === 'الاسم' || (c.includes('اسم') && !c.includes('لقب'))), cc = ix('مستمر'), ch = ix('فروض', 'الفرض'), ce = ix('اختبار'), cm = ix('تقدير');
@@ -7979,61 +8057,56 @@
   /* ===== استمارة تسجيل مترشح شهادة التعليم المتوسط — بسيطة مع باركود وQR ===== */
   function bemRegFormHtml(s, withScript) {
     const id = String(s.id || '').trim() || '000000';
-    const full = ((s.surname || '') + ' ' + (s.name || '')).trim();
     const year = (typeof getActiveYear === 'function' ? getActiveYear() : (S && S.year) || '');
-    const school = (S && S.name) || '';
-    const dir = (S && S.dir) || '';
-    const code = id;
-    const fields = [
-      ['رقم التعريف', id],
-      ['اللقب', s.surname || ''],
-      ['الاسم', s.name || ''],
-      ['الجنس', s.gender || ''],
-      ['تاريخ الميلاد', s.birthDate || ''],
-      ['مكان الميلاد', s.birthPlace || ''],
-      ['العنوان', s.address || ''],
-      ['المستوى', s.level || 'رابعة'],
-      ['رقم الفوج', s.group || ''],
-      ['الصفة', s.status || 'خارجي'],
-      ['حالة التسجيل', (s.examReg === 'مسجل' ? 'مسجل' : 'غير مسجل')],
-      ['السنة الدراسية', year]
-    ];
-    const rows = fields.map(function (pair) {
-      return '<tr><td style="width:32%;background:#f1f5f9;font-weight:700;padding:7px 10px;border:1px solid #334155">' + pair[0] +
-      '</td><td style="padding:7px 10px;border:1px solid #334155;font-weight:600">' + (pair[1] || '…………………') + '</td></tr>';
-    }).join('');
-    const safeCode = code.replace(/[^a-zA-Z0-9_-]/g, '');
-    const script = withScript ? (
-      '<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"><\\/script>' +
-      '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\\/script>' +
-      '<script>try{JsBarcode("#bemBar_' + safeCode + '", "' + code.replace(/\\\\/g,'\\\\\\\\').replace(/"/g,'') + '", {format:"CODE128",width:1.4,height:36,displayValue:false,margin:0});}catch(e){}' +
-      'try{new QRCode(document.getElementById("bemQr_' + safeCode + '"), {text:"BEM|' + code.replace(/"/g,'') + '|' + full.replace(/"/g,'') + '|' + year + '",width:72,height:72,correctLevel:QRCode.CorrectLevel.M});}catch(e){}<\\/script>'
-    ) : '';
-    return '<div class="bem-form" style="page-break-after:always;font-family:Cairo,sans-serif;direction:rtl;color:#000;padding:10px 14px;box-sizing:border-box;max-width:800px;margin:0 auto">' +
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">' +
-      '<div style="text-align:right;font-size:11px;font-weight:700;line-height:1.45">' +
-      '<div>الجمهورية الجزائرية الديمقراطية الشعبية</div><div>وزارة التربية الوطنية</div><div>' + dir + '</div><div>' + school + '</div>' +
-      '</div>' +
-      '<div style="text-align:left">' +
-      '<svg id="bemBar_' + safeCode + '"></svg>' +
-      '<div style="font-family:Times New Roman,Times,serif;font-weight:700;font-size:12px;letter-spacing:1px;text-align:center">' + code + '</div>' +
-      '</div></div>' +
-      '<h2 style="text-align:center;font-size:16px;margin:10px 0 6px;font-weight:800;border-bottom:2px solid #000;padding-bottom:4px">استمارة التسجيل — شهادة التعليم المتوسط</h2>' +
-      '<p style="text-align:center;font-size:12px;margin:0 0 10px">استمارة عادية لتأكيد تسجيل المترشح في الامتحان الرسمي</p>' +
-      '<table style="width:100%;border-collapse:collapse;font-size:13px">' + rows + '</table>' +
-      '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px">' +
-      '<div style="font-size:12px;font-weight:700"><div>توقيع ولي الأمر</div><div style="margin-top:28px">…………………</div></div>' +
-      '<div style="font-size:12px;font-weight:700;text-align:center"><div>ختم وتوقيع مدير المؤسسة</div><div style="margin-top:28px">…………………</div></div>' +
-      '<div id="bemQr_' + safeCode + '" style="width:72px;height:72px"></div>' +
-      '</div>' +
-      '<p style="font-size:10px;color:#475569;margin-top:10px;text-align:center">وثيقة للاستخدام الإداري داخل المؤسسة — السنة الدراسية ' + year + '</p>' +
-      script + '</div>';
+    const sess = String(year).split('-')[1] || '';
+    const L = function (label, val) { return '<div class="rg-f"><b>' + h(label) + ' :</b><i>' + h(val || '') + '</i></div>'; };
+    const R = function () { return '<div class="rg-row">' + Array.prototype.join.call(arguments, '') + '</div>'; };
+    const css = '<style>' +
+      '.rg{box-sizing:border-box;font-family:Cairo,"Noto Kufi Arabic",Tahoma,sans-serif;direction:rtl;color:#000;background:#fff;padding:4px 10px;max-width:800px;margin:0 auto;page-break-after:always;min-height:262mm;position:relative}' +
+      '.rg:last-child{page-break-after:auto}' +
+      '.rg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}' +
+      '.rg-info{font-size:12.5px;font-weight:700;line-height:1.75}' +
+      '.rg-bc{text-align:center}.rg-bc svg{max-width:230px;height:52px;display:block;margin:0 auto}' +
+      '.rg-code{font-family:"Times New Roman",serif;font-weight:700;font-size:14px;letter-spacing:2px;margin-top:3px}' +
+      '.rg-ttl{text-align:center;margin:24px 0 4px}' +
+      '.rg-ttl h1{display:inline-block;font-size:21px;margin:0;padding:6px 30px;border:2px solid #000;font-weight:800}' +
+      '.rg-ttl p{margin:9px 0 0;font-size:13px;font-weight:600}' +
+      '.rg-sec{margin-top:20px;font-size:14px;font-weight:800;border-bottom:1.5px solid #000;padding-bottom:3px}' +
+      '.rg-row{display:flex;gap:28px}' +
+      '.rg-f{flex:1;display:flex;align-items:baseline;gap:8px;margin-top:14px;font-size:14px}' +
+      '.rg-f b{white-space:nowrap;font-weight:700}' +
+      '.rg-f i{flex:1;font-style:normal;border-bottom:1.5px dotted #000;padding:0 8px;min-height:21px;font-weight:600;text-align:center}' +
+      '.rg-par{box-sizing:border-box;width:100%;white-space:normal;word-wrap:break-word;overflow-wrap:break-word;font-size:13.5px;line-height:2.1;margin-top:18px;text-align:right}' +
+      '.rg-sig{display:flex;justify-content:space-between;margin-top:26px;font-size:14px;font-weight:700}' +
+      '.rg-sig div{text-align:center;min-width:30%}.rg-sig .sp{height:78px}' +
+      '.rg-place{margin-top:22px;font-size:14px;font-weight:700;text-align:left}' +
+      '.rg-foot{position:absolute;bottom:0;right:0;left:0;text-align:center;font-size:10.5px;color:#444}' +
+      '</style>';
+    return css + '<div class="rg">' +
+      '<div class="rg-top"><div class="rg-info"><div>' + S.rep + '</div><div>' + S.min + '</div><div>' + S.dir + '</div><div>' + S.name + '</div></div>' +
+      '<div class="rg-bc">' + barcodeSVG(id, { width: 1.7, height: 48, displayValue: false }) + '<div class="rg-code">' + h(id) + '</div></div></div>' +
+      '<div class="rg-ttl"><h1>استمارة التسجيل في شهادة التعليم المتوسط</h1><p>دورة ' + h(sess) + ' — السنة الدراسية : ' + h(String(year).replace('-', ' / ')) + '</p></div>' +
+      '<div class="rg-sec">أولاً : معلومات المترشح</div>' +
+      R(L('اللقب', s.surname), L('الاسم', s.name)) +
+      R(L('الجنس', s.gender), L('رقم التعريف', id)) +
+      R(L('تاريخ الميلاد', s.birthDate), L('مكان الميلاد', s.birthPlace)) +
+      R(L('العنوان', s.address)) +
+      R(L('هاتف ولي الأمر', s.phone)) +
+      '<div class="rg-sec">ثانياً : معلومات التمدرس</div>' +
+      R(L('المستوى', (normalizeLevel(s.level) || 'رابعة') + ' متوسط'), L('الفوج التربوي', s.group)) +
+      R(L('الصفة', s.status || 'خارجي'), L('حالة التسجيل', s.examReg === 'مسجل' ? 'مسجل' : 'غير مسجل')) +
+      '<div class="rg-par">أصرّح أنا الممضي أسفله، ولي أمر المترشح(ة) المذكور(ة) أعلاه،<br>بصحة المعلومات الواردة في هذه الاستمارة،<br>وأوافق على تسجيله(ا) في امتحان شهادة التعليم المتوسط للدورة المذكورة.</div>' +
+      '<div class="rg-place">حُرّر بـ : سطاوالي ، في : ..... / ..... / ..........</div>' +
+      '<div class="rg-sig"><div>ولي الأمر<br><small style="font-weight:400">(الاسم والإمضاء)</small><div class="sp"></div></div>' +
+      '<div>مدير المؤسسة<br><small style="font-weight:400">(الختم والإمضاء)</small><div class="sp"></div></div></div>' +
+      '<div class="rg-foot">استمارة تسجيل — شهادة التعليم المتوسط — ' + h(((s.surname || '') + ' ' + (s.name || '')).trim()) + ' — ' + h(String(year).replace('-', ' / ')) + '</div>' +
+      '</div>';
   }
   function bemRegFormsDocument(list, title) {
     const body = list.map(function (s) { return bemRegFormHtml(s, true); }).join('');
     return '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + (title || 'استمارات التسجيل') + '</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
-      '<style>@page{size:A4;margin:10mm}body{margin:0;background:#fff}.bem-form:last-child{page-break-after:auto}</style></head><body>' + body + '</body></html>';
+      '<style>@page{size:A4;margin:12mm}body{margin:0;background:#fff}</style></head><body>' + body + '</body></html>';
   }
   window.printBemRegFormOne = function (idx) {
     const s = studentsData[idx];
@@ -8709,6 +8782,478 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => { try { const a = $('assignFLevel'); if (a && !a.options.length) a.innerHTML = '<option value="">-- كل المستويات --</option>' + LV.map(l => '<option value="' + l + '">' + l + '</option>').join(''); } catch (e) {} });
+})();
+
+</script>
+<script>
+/* =====================================================================
+   إضافات: محاضر التنصيب (استمارة تقليدية + باركود) — غيابات المستخدمين
+   ===================================================================== */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const h = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const toast = m => (typeof showToast === 'function' ? showToast(m) : alert(m));
+  const SCH = { rep: 'الجمهورية الجزائرية الديمقراطية الشعبية', min: 'وزارة التربية الوطنية', dir: 'مديرية التربية للجزائر غرب', name: 'متوسطة الشهيد خالد مكاوي (سطاوالي)', city: 'سطاوالي' };
+
+  /* ---------- أدوات مشتركة ---------- */
+  function barSvg(code, o) {
+    o = o || {};
+    const c = (typeof toAsciiDigits === 'function' ? toAsciiDigits(code) : String(code || '')).replace(/[^\x20-\x7E]/g, '').trim() || '000000';
+    try {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      JsBarcode(svg, c, { format: 'CODE128', width: o.w || 1.7, height: o.h || 48, displayValue: false, margin: 0 });
+      return svg.outerHTML;
+    } catch (e) { return '<b style="font-size:13px;letter-spacing:1px">' + h(c) + '</b>'; }
+  }
+  const FORM_CSS =
+    '@page{size:A4;margin:12mm}' +
+    'body{margin:0;font-family:Cairo,"Noto Kufi Arabic",Tahoma,sans-serif;direction:rtl;color:#000;background:#fff}' +
+    '.pg{box-sizing:border-box;padding:4px 10px;page-break-after:always;min-height:262mm;position:relative}' +
+    '.pg:last-child{page-break-after:auto}' +
+    '.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}' +
+    '.info{font-size:12.5px;font-weight:700;line-height:1.75}' +
+    '.bc{text-align:center}.bc svg{max-width:230px;height:52px;display:block;margin:0 auto}' +
+    '.bc .code{font-family:"Times New Roman",serif;font-weight:700;font-size:14px;letter-spacing:2px;margin-top:3px}' +
+    '.bc .cap{font-size:10px;color:#444;margin-top:1px}' +
+    '.ttl{text-align:center;margin:24px 0 4px}' +
+    '.ttl h1{display:inline-block;font-size:22px;margin:0;padding:6px 38px;border:2px solid #000;font-weight:800}' +
+    '.ttl p{margin:9px 0 0;font-size:13px;font-weight:600}' +
+    '.sec{margin-top:20px;font-size:14px;font-weight:800;border-bottom:1.5px solid #000;padding-bottom:3px}' +
+    '.row{display:flex;gap:28px}' +
+    '.f{flex:1;display:flex;align-items:baseline;gap:8px;margin-top:14px;font-size:14px}' +
+    '.f b{white-space:nowrap;font-weight:700}' +
+    '.f i{flex:1;font-style:normal;border-bottom:1.5px dotted #000;padding:0 8px;min-height:21px;font-weight:600;text-align:center}' +
+    '.par{box-sizing:border-box;width:100%;white-space:normal;word-wrap:break-word;overflow-wrap:break-word;font-size:14px;line-height:2.1;margin-top:18px;text-align:right}' +
+    '.sig{display:flex;justify-content:space-between;margin-top:30px;font-size:14px;font-weight:700}' +
+    '.sig div{text-align:center;min-width:36%}.sig .sp{height:78px}' +
+    '.place{margin-top:26px;font-size:14px;font-weight:700;text-align:left}' +
+    '.foot{position:absolute;bottom:0;right:0;left:0;text-align:center;font-size:10.5px;color:#444}';
+  const fld = (label, val) => '<div class="f"><b>' + h(label) + ' :</b><i>' + h(val || '') + '</i></div>';
+  const row = (...cells) => '<div class="row">' + cells.join('') + '</div>';
+  function formTop(code, cap) {
+    return '<div class="top"><div class="info"><div>' + SCH.rep + '</div><div>' + SCH.min + '</div><div>' + SCH.dir + '</div><div>' + SCH.name + '</div></div>' +
+      '<div class="bc">' + barSvg(code) + '<div class="code">' + h(code) + '</div>' + (cap ? '<div class="cap">' + h(cap) + '</div>' : '') + '</div></div>';
+  }
+  function printForms(title, bodyHtml) {
+    const w = window.open('', '_blank');
+    if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
+    w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + h(title) + '</title>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">' +
+      '<style>' + FORM_CSS + '</style></head><body>' + bodyHtml + '</body></html>');
+    w.document.close();
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 800);
+  }
+  const todayISO = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+  const fmtDate = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? m[3] + '/' + m[2] + '/' + m[1] : (iso || ''); };
+
+  /* Excel */
+  function mkSheet(titleLines, head, rows, widths) {
+    const n = head.length, lines = [SCH.rep, SCH.min, SCH.dir + ' — ' + SCH.name].concat(titleLines, ['']);
+    const aoa = lines.map(t => [t]); const start = aoa.length;
+    aoa.push(head); rows.forEach(r => aoa.push(r));
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!merges'] = lines.map((_, i) => ({ s: { r: i, c: 0 }, e: { r: i, c: Math.max(n - 1, 0) } }));
+    ws['!cols'] = (widths || head.map(() => 16)).map(w => ({ wch: w }));
+    const B = { style: 'thin', color: { rgb: '000000' } }, bd = { top: B, bottom: B, left: B, right: B };
+    for (let r = 0; r < aoa.length; r++) for (let c = 0; c < n; c++) {
+      const a = XLSX.utils.encode_cell({ r, c }); if (!ws[a]) ws[a] = { t: 's', v: '' };
+      if (r < start) ws[a].s = { font: { bold: true, sz: 12 }, alignment: { horizontal: 'center' } };
+      else ws[a].s = r === start
+        ? { border: bd, font: { bold: true }, fill: { fgColor: { rgb: 'E2E8F0' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } }
+        : { border: bd, alignment: { horizontal: 'center', vertical: 'center' } };
+    }
+    return ws;
+  }
+  function saveBook(wb, name) { wb.Workbook = { Views: [{ RTL: true }] }; XLSX.writeFile(wb, name); }
+  window.__eduX = { $, h, toast, SCH, mkSheet, saveBook, barSvg, todayISO, fmtDate };
+
+  /* ---------- محاضر التنصيب ---------- */
+  function instPage(u, dateIso) {
+    const d = fmtDate(dateIso || todayISO());
+    const yr = ACTIVE_YEAR.replace('-', ' / ');
+    return '<div class="pg">' + formTop(u.id, 'رقم التعريف') +
+      '<div class="ttl"><h1>محضر تنصيب</h1><p>السنة الدراسية : ' + yr + '</p></div>' +
+      '<div class="par">نحن، مدير ' + SCH.name + '،<br>نشهد بأنّ المعنيّ(ة) بالأمر، المبيّنة هويّته أدناه :</div>' +
+      '<div class="sec">أولاً : هوية المعنيّ(ة)</div>' +
+      row(fld('اللقب', u.surname), fld('الاسم', u.name)) +
+      row(fld('تاريخ الميلاد', u.birthDate), fld('مكان الميلاد', u.birthPlace)) +
+      row(fld('العنوان', u.address)) +
+      row(fld('رقم التعريف', u.id), fld('رقم الهاتف', u.phone)) +
+      '<div class="sec">ثانياً : الوضعية الوظيفية</div>' +
+      row(fld('الرتبة / الصفة', u.role), fld('المادة / التخصص', u.subject)) +
+      row(fld('مؤسسة التنصيب', SCH.name)) +
+      row(fld('تاريخ التنصيب', d)) +
+      '<div class="par">وعليه، فقد تمّ تنصيبه(ا) فعلياً بهذه المؤسسة،<br>وباشر(ت) مهامه(ا) ابتداءً من التاريخ المذكور أعلاه.<br>وحُرّر هذا المحضر للإدلاء به عند الحاجة.</div>' +
+      '<div class="place">حُرّر بـ : ' + SCH.city + ' ، في : ' + d + '</div>' +
+      '<div class="sig"><div>المعنيّ(ة) بالأمر<br><small style="font-weight:400">(الإمضاء / البصمة)</small><div class="sp"></div></div>' +
+      '<div>مدير المؤسسة<br><small style="font-weight:400">(الختم والإمضاء)</small><div class="sp"></div></div></div>' +
+      '<div class="foot">محضر تنصيب — ' + h((u.surname || '') + ' ' + (u.name || '')) + ' — ' + yr + '</div></div>';
+  }
+  const instDate = () => (($('instDate') || {}).value) || todayISO();
+  window.printInstallationMinutes = function (userId) {
+    const u = (usersData || []).find(x => String(x.id) === String(userId));
+    if (!u) { toast('تعذّر العثور على الموظف'); return; }
+    printForms('محضر تنصيب — ' + (u.surname || '') + ' ' + (u.name || ''), instPage(u, instDate()));
+  };
+  window.printAllInstallationMinutes = function () {
+    const list = (usersData || []).slice();
+    if (!list.length) { toast('لا توجد بيانات موظفين. استورد ملف Excel أولاً.'); return; }
+    printForms('محاضر التنصيب — جميع الموظفين', list.map(u => instPage(u, instDate())).join(''));
+  };
+  const _rit = window.renderInstallationTable;
+  window.renderInstallationTable = function () {
+    if (typeof _rit === 'function') _rit();
+    const d = $('instDate'); if (d && !d.value) d.value = todayISO();
+  };
+
+  /* ---------- غيابات المستخدمين (حفظ دائم لكل سنة دراسية) ---------- */
+  const UAK = 'edu_user_absences_v1';
+  const uaLoad = () => { try { return JSON.parse(_lsGet.call(localStorage, yKey(UAK)) || '[]') || []; } catch (e) { return []; } };
+  const uaSave = l => { try { _lsSet.call(localStorage, yKey(UAK), JSON.stringify(l)); } catch (e) { toast('تعذّر حفظ الغيابات'); } };
+  const UA_TYPES = ['غير مبرر', 'مبرر (شهادة طبية)', 'مبرر (إذن / ترخيص)', 'عطلة مرضية', 'عطلة أمومة', 'مهمة / تكوين', 'أخرى'];
+  const daysBetween = (a, b) => { const x = new Date(a), y = new Date(b); if (isNaN(x) || isNaN(y) || y < x) return 1; return Math.round((y - x) / 86400000) + 1; };
+
+  window.renderAbsencesSelect = function () {
+    const sel = $('absentUserSelect'), fu = $('absFilterUser'), ty = $('absentType');
+    if (!sel) return;
+    const users = (usersData || []).slice().sort((a, b) => ((a.surname || '') + (a.name || '')).localeCompare((b.surname || '') + (b.name || ''), 'ar'));
+    sel.innerHTML = users.length ? users.map(u => '<option value="' + h(u.id) + '">' + h((u.surname || '') + ' ' + (u.name || '')) + ' (' + h(u.role || '') + ')</option>').join('')
+      : '<option value="">لا يوجد موظفون - استورد البيانات أولاً</option>';
+    if (fu) { const prev = fu.value; fu.innerHTML = '<option value="">كل الموظفين</option>' + users.map(u => '<option value="' + h(u.id) + '">' + h((u.surname || '') + ' ' + (u.name || '')) + '</option>').join(''); fu.value = prev; }
+    if (ty && !ty.options.length) ty.innerHTML = UA_TYPES.map(t => '<option>' + t + '</option>').join('');
+    const d = $('absentDate'); if (d && !d.value) d.value = todayISO();
+    renderUserAbsences();
+  };
+  window.addAbsenceRecord = function () {
+    const uid = ($('absentUserSelect') || {}).value, from = ($('absentDate') || {}).value, to = ($('absentDateTo') || {}).value;
+    if (!uid) { toast('اختر الموظف أولاً'); return; }
+    if (!from) { toast('يرجى تحديد تاريخ الغياب'); return; }
+    if (to && to < from) { toast('تاريخ نهاية الغياب يجب ألا يسبق تاريخ البداية'); return; }
+    const u = (usersData || []).find(x => String(x.id) === String(uid));
+    const list = uaLoad();
+    list.push({
+      id: 'UA-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+      userId: uid, name: u ? ((u.surname || '') + ' ' + (u.name || '')).trim() : 'موظف', role: u ? (u.role || '') : '',
+      from, to: to || from, days: to ? daysBetween(from, to) : 1,
+      type: ($('absentType') || {}).value || 'غير مبرر', reason: (($('absentReason') || {}).value || '').trim(), year: ACTIVE_YEAR
+    });
+    uaSave(list);
+    if ($('absentReason')) $('absentReason').value = '';
+    if ($('absentDateTo')) $('absentDateTo').value = '';
+    renderUserAbsences();
+    toast('تم تسجيل الغياب وحفظه');
+  };
+  window.deleteUserAbsence = function (id) {
+    const go = () => { uaSave(uaLoad().filter(a => a.id !== id)); renderUserAbsences(); toast('تم حذف السجل'); };
+    if (typeof showConfirm === 'function') showConfirm('حذف سجل الغياب', 'هل تريد حذف هذا السجل نهائياً؟', go); else go();
+  };
+  function uaFiltered() {
+    const u = ($('absFilterUser') || {}).value || '', m = ($('absFilterMonth') || {}).value || '';
+    return uaLoad().filter(a => (!u || String(a.userId) === String(u)) && (!m || String(a.from).slice(0, 7) === m))
+      .sort((a, b) => String(b.from).localeCompare(String(a.from)));
+  }
+  window.renderUserAbsences = function () {
+    const tb = $('absencesTableBody'); if (!tb) return;
+    const list = uaFiltered();
+    const days = list.reduce((s, a) => s + (+a.days || 1), 0), unj = list.filter(a => a.type === 'غير مبرر').reduce((s, a) => s + (+a.days || 1), 0);
+    if ($('absStats')) $('absStats').innerHTML =
+      '<div class="bg-white border border-slate-200 p-3 text-center"><div class="text-xl font-extrabold text-edu-blue">' + list.length + '</div><div class="text-xs text-slate-500">عدد السجلات</div></div>' +
+      '<div class="bg-white border border-slate-200 p-3 text-center"><div class="text-xl font-extrabold text-amber-600">' + days + '</div><div class="text-xs text-slate-500">مجموع أيام الغياب</div></div>' +
+      '<div class="bg-white border border-slate-200 p-3 text-center"><div class="text-xl font-extrabold text-red-600">' + unj + '</div><div class="text-xs text-slate-500">أيام غير مبررة</div></div>';
+    tb.innerHTML = list.length ? list.map(a => '<tr class="border-b"><td class="p-2.5 border font-bold">' + h(a.name) + '</td><td class="p-2.5 border">' + h(a.role) + '</td>' +
+      '<td class="p-2.5 border font-mono">' + h(fmtDate(a.from)) + '</td><td class="p-2.5 border font-mono">' + h(fmtDate(a.to)) + '</td>' +
+      '<td class="p-2.5 border text-center font-bold">' + (a.days || 1) + '</td><td class="p-2.5 border">' + h(a.type) + '</td><td class="p-2.5 border">' + h(a.reason || '—') + '</td>' +
+      '<td class="p-2.5 border text-center"><button onclick="deleteUserAbsence(\'' + h(a.id) + '\')" class="text-red-600 hover:underline font-bold">حذف</button></td></tr>').join('')
+      : '<tr><td colspan="8" class="p-6 text-center text-slate-500">لا توجد غيابات مسجّلة</td></tr>';
+    // ملخص حسب الموظف
+    const by = {};
+    list.forEach(a => { const k = a.userId; by[k] = by[k] || { name: a.name, role: a.role, n: 0, d: 0, u: 0 }; by[k].n++; by[k].d += +a.days || 1; if (a.type === 'غير مبرر') by[k].u += +a.days || 1; });
+    const sb = $('absSummaryBody');
+    if (sb) sb.innerHTML = Object.keys(by).length ? Object.values(by).sort((x, y) => y.d - x.d).map(r => '<tr class="border-b"><td class="p-2 border font-bold">' + h(r.name) + '</td><td class="p-2 border">' + h(r.role) + '</td><td class="p-2 border text-center">' + r.n + '</td><td class="p-2 border text-center font-bold">' + r.d + '</td><td class="p-2 border text-center text-red-600">' + r.u + '</td></tr>').join('')
+      : '<tr><td colspan="5" class="p-4 text-center text-slate-500">—</td></tr>';
+  };
+  window.exportUserAbsencesExcel = function () {
+    const list = uaFiltered();
+    if (!list.length) { toast('لا توجد غيابات للتصدير'); return; }
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, mkSheet(['غيابات المستخدمين', 'السنة الدراسية: ' + ACTIVE_YEAR],
+      ['ر.ت', 'الموظف', 'الرتبة', 'من', 'إلى', 'عدد الأيام', 'النوع', 'السبب'],
+      list.map((a, i) => [i + 1, a.name, a.role, fmtDate(a.from), fmtDate(a.to), a.days || 1, a.type, a.reason || '']), [6, 24, 20, 12, 12, 10, 20, 28]), 'السجل');
+    const by = {};
+    list.forEach(a => { const k = a.userId; by[k] = by[k] || { name: a.name, role: a.role, n: 0, d: 0, u: 0 }; by[k].n++; by[k].d += +a.days || 1; if (a.type === 'غير مبرر') by[k].u += +a.days || 1; });
+    XLSX.utils.book_append_sheet(wb, mkSheet(['ملخص الغيابات حسب الموظف', 'السنة الدراسية: ' + ACTIVE_YEAR], ['الموظف', 'الرتبة', 'عدد السجلات', 'مجموع الأيام', 'أيام غير مبررة'],
+      Object.values(by).sort((x, y) => y.d - x.d).map(r => [r.name, r.role, r.n, r.d, r.u]), [24, 20, 14, 14, 14]), 'الملخص');
+    saveBook(wb, 'غيابات_المستخدمين_' + ACTIVE_YEAR + '.xlsx'); toast('تم تصدير الغيابات');
+  };
+  window.printUserAbsences = function () {
+    const list = uaFiltered();
+    if (!list.length) { toast('لا توجد غيابات للطباعة'); return; }
+    const rows = list.map((a, i) => '<tr><td>' + (i + 1) + '</td><td>' + h(a.name) + '</td><td>' + h(a.role) + '</td><td>' + h(fmtDate(a.from)) + '</td><td>' + h(fmtDate(a.to)) + '</td><td>' + (a.days || 1) + '</td><td>' + h(a.type) + '</td><td>' + h(a.reason || '') + '</td></tr>').join('');
+    if (typeof window.printOfficialDoc === 'function')
+      window.printOfficialDoc('قائمة غيابات المستخدمين', '<table><thead><tr><th>ر</th><th>الموظف</th><th>الرتبة</th><th>من</th><th>إلى</th><th>الأيام</th><th>النوع</th><th>السبب</th></tr></thead><tbody>' + rows + '</tbody></table>');
+  };
+  // ضمان بناء قوائم الفصول المفتوحة عند الإقلاع حتى لو تأخّر تحميل قاعدة البيانات
+  try { if (typeof refreshTermUI === 'function') refreshTermUI(); } catch (e) {}
+})();
+
+/* =====================================================================
+   التمدرس بالأرقام: بيانات كل سنة دراسية + تحليل النتائج + تصدير Excel
+   ===================================================================== */
+(function () {
+  'use strict';
+  const X = window.__eduX, $ = X.$, h = X.h, toast = X.toast, SCH = X.SCH;
+  const LVL = ['أولى', 'ثانية', 'ثالثة', 'رابعة'];
+  const DEF_COEF = { 'اللغة العربية': 5, 'الرياضيات': 4, 'اللغة الفرنسية': 3, 'اللغة الإنجليزية': 2, 'التاريخ والجغرافيا': 2, 'علوم الطبيعة والحياة': 2, 'علوم فيزيائية وتكنولوجيا': 2, 'التربية الإسلامية': 2, 'اللغة الأمازيغية': 2 };
+  const BANDS = [['أقل من 5', 0, 5], ['من 5 إلى 7.99', 5, 8], ['من 8 إلى 9.99', 8, 10], ['من 10 إلى 11.99', 10, 12], ['من 12 إلى 13.99', 12, 14], ['من 14 إلى 15.99', 14, 16], ['16 فما فوق', 16, 99]];
+  const f2 = v => (v === '' || v == null || isNaN(v)) ? '—' : (Math.round(v * 100) / 100).toFixed(2);
+  const pct = (a, b) => b ? (a * 100 / b).toFixed(1) + '%' : '—';
+  const mean = a => { a = a.filter(x => x !== '' && x != null && !isNaN(x)); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : ''; };
+  const isMale = s => { const g = String(s.gender || ''); return g.includes('ذكر') || g.toLowerCase() === 'm'; };
+  const ldj = (raw, d) => { try { const v = JSON.parse(raw || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+  const numOf = v => { if (v === '' || v == null) return ''; const x = parseFloat(toAsciiDigits(v).replace(',', '.')); return isNaN(x) ? '' : x; };
+  const entAvg = e => (e && e.c !== '' && e.h !== '' && e.e !== '' && e.c != null && e.h != null && e.e != null) ? (((+e.c + +e.h) / 2) + 2 * +e.e) / 3 : '';
+  const glabel = (l, g) => (typeof formatGroupLabel === 'function' ? formatGroupLabel(l, g) : l + ' ' + g);
+
+  /* ---------- قراءة بيانات أي سنة دراسية ---------- */
+  function rawYear(y) {
+    const D = { y, students: [], struck: [], groups: {}, grades: {}, coef: {}, hasData: false };
+    if (y === ACTIVE_YEAR) {
+      try { if (typeof window.saveToDB === 'function') window.saveToDB(); } catch (e) {}
+      D.students = studentsData; D.struck = struckStudents; D.groups = groupsPerLevel;
+      D.grades = ldj(localStorage.getItem('edu_grades_v1'), {}); D.coef = ldj(localStorage.getItem('edu_coef_v1'), {});
+    } else {
+      const db = ldj(_lsGet.call(localStorage, yKey(DB_KEY, y)), {});
+      D.students = db.studentsData || []; D.struck = db.struckStudents || []; D.groups = db.groupsPerLevel || {};
+      D.grades = ldj(_lsGet.call(localStorage, yKey('edu_grades_v1', y)), {}); D.coef = ldj(_lsGet.call(localStorage, yKey('edu_coef_v1', y)), {});
+    }
+    D.students = (D.students || []).map(s => Object.assign({}, s, { level: normalizeLevel(s.level) }));
+    D.hasData = D.students.length > 0;
+    return D;
+  }
+  const coefOf = (D, s) => +(D.coef[s] != null ? D.coef[s] : (DEF_COEF[s] || 1));
+  const gkey = (D, t, s, id) => D.y + '|' + t + '|' + s + '|' + id;
+  const subjAvgOf = (D, t, s, id) => entAvg(D.grades[gkey(D, t, s, id)]);
+  function termAvgOf(D, t, id) {
+    let sw = 0, sc = 0;
+    CURRICULUM_SUBJECTS.forEach(s => { const m = subjAvgOf(D, t, s, id); if (m !== '') { const c = coefOf(D, s); sw += c; sc += c * m; } });
+    return sw ? sc / sw : '';
+  }
+  function levelRows(D) {
+    return LVL.map(l => {
+      const A = D.students.filter(s => s.level === l);
+      const m = A.filter(isMale).length;
+      const dg = new Set(A.map(s => String(s.group || '')).filter(Boolean)).size;
+      const groups = +(D.groups && D.groups[l]) || dg;
+      const struck = (D.struck || []).filter(s => normalizeLevel(s.level) === l).length;
+      return { l, groups, n: A.length, m, f: A.length - m, struck, avgG: groups ? A.length / groups : '' };
+    });
+  }
+
+  /* ---------- تبويبات التمدرس بالأرقام ---------- */
+  let curTab = 'stats';
+  const TABS = { stats: ['panelNumbersStats', 'tabNumbersStats'], years: ['panelNumbersYears', 'tabNumbersYears'], bem: ['panelNumbersBEM', 'tabNumbersBEM'], general: ['panelNumbersGeneral', 'tabNumbersGeneral'] };
+  window.switchNumbersTab = function (tab) {
+    if (!TABS[tab]) tab = 'stats';
+    curTab = tab;
+    Object.keys(TABS).forEach(k => {
+      const p = $(TABS[k][0]), b = $(TABS[k][1]);
+      if (p) p.classList.toggle('hidden', k !== tab);
+      if (b) { b.classList.remove('active-tab', 'bg-edu-blue', 'text-white'); if (k === tab) b.classList.add('active-tab'); }
+    });
+    if (tab === 'stats' && typeof window.renderNumbersView === 'function') window.renderNumbersView();
+    if (tab === 'years') renderYearsPanel();
+    if (tab === 'general') renderGeneralPanel();
+    if (tab === 'bem') renderBemPanel();
+  };
+
+  /* ---------- (1) كل سنة دراسية وبياناتها ---------- */
+  function yearBlock(D) {
+    const rows = levelRows(D), T = rows.reduce((a, r) => ({ n: a.n + r.n, m: a.m + r.m, f: a.f + r.f, g: a.g + r.groups, s: a.s + r.struck }), { n: 0, m: 0, f: 0, g: 0, s: 0 });
+    const reg = D.students.filter(s => s.level === 'رابعة' && s.examReg === 'مسجل').length, cand = D.students.filter(s => s.level === 'رابعة').length;
+    let html = '<div class="border border-slate-300 bg-white mb-5"><div class="bg-edu-blue text-white px-4 py-2 flex flex-wrap justify-between items-center gap-2"><b>السنة الدراسية ' + h(D.y) + '</b>' +
+      (D.y === ACTIVE_YEAR ? '<span class="text-[11px] bg-white/20 px-2 py-0.5">السنة النشطة</span>' : '<button onclick="switchSchoolYear(\'' + h(D.y) + '\')" class="text-[11px] bg-white text-edu-blue px-2 py-0.5 font-bold" style="border-radius:0">فتح هذه السنة</button>') + '</div><div class="p-4">';
+    if (!D.hasData) return html + '<p class="text-xs text-slate-500 text-center py-6">لا توجد بيانات تلاميذ مسجّلة لهذه السنة بعد.</p></div></div>';
+    html += '<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">' + [['التلاميذ', T.n], ['الأفواج', T.g], ['ذكور', T.m], ['إناث', T.f], ['المشطوبون', T.s]].map(c =>
+      '<div class="border border-slate-200 p-3 text-center"><div class="text-xl font-extrabold text-edu-blue">' + c[1] + '</div><div class="text-xs text-slate-500">' + c[0] + '</div></div>').join('') + '</div>';
+    html += '<div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead class="bg-slate-100"><tr>' + ['المستوى', 'الأفواج', 'التلاميذ', 'ذكور', 'إناث', 'المشطوبون', 'متوسط الفوج'].map(x => '<th class="p-2 border">' + x + '</th>').join('') + '</tr></thead><tbody>' +
+      rows.map(r => '<tr><td class="p-2 border font-bold">' + r.l + '</td><td class="p-2 border text-center">' + r.groups + '</td><td class="p-2 border text-center font-bold text-edu-blue">' + r.n + '</td><td class="p-2 border text-center">' + r.m + '</td><td class="p-2 border text-center">' + r.f + '</td><td class="p-2 border text-center">' + r.struck + '</td><td class="p-2 border text-center">' + (r.avgG === '' ? '—' : r.avgG.toFixed(1)) + '</td></tr>').join('') + '</tbody></table></div>';
+    html += '<p class="text-xs text-slate-700 mt-3">مترشحو شهادة التعليم المتوسط المسجلون: <b>' + reg + '</b> من <b>' + cand + '</b></p>';
+    const tr = getOpenTerms(D.y).map(t => {
+      const A = D.students.map(s => termAvgOf(D, t, s.id)).filter(v => v !== '');
+      return A.length ? '<tr><td class="p-2 border font-bold">' + t + '</td><td class="p-2 border text-center">' + A.length + '</td><td class="p-2 border text-center font-bold">' + f2(mean(A)) + '</td><td class="p-2 border text-center">' + pct(A.filter(v => v >= 10).length, A.length) + '</td><td class="p-2 border text-center">' + A.filter(v => v >= 16).length + '</td></tr>' : '';
+    }).join('');
+    html += tr ? '<h4 class="font-bold text-xs text-edu-blue mt-4 mb-2">نتائج الفصول</h4><div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead class="bg-slate-100"><tr>' + ['الفصل', 'التلاميذ المقيَّمون', 'المعدل العام', 'نسبة النجاح', 'ممتاز (≥16)'].map(x => '<th class="p-2 border">' + x + '</th>').join('') + '</tr></thead><tbody>' + tr + '</tbody></table></div>'
+      : '<p class="text-xs text-slate-500 mt-3">لا توجد نقاط مسجّلة لهذه السنة.</p>';
+    return html + '</div></div>';
+  }
+  function renderYearsPanel() {
+    const p = $('panelNumbersYears'); if (!p) return;
+    const ys = SCHOOL_YEARS.slice().reverse().map(rawYear);
+    const cmp = '<div class="overflow-x-auto mb-5"><table class="w-full text-xs border-collapse"><thead class="bg-slate-100"><tr>' + ['السنة الدراسية', 'التلاميذ', 'الأفواج', 'ذكور', 'إناث', 'المشطوبون'].map(x => '<th class="p-2 border">' + x + '</th>').join('') + '</tr></thead><tbody>' +
+      ys.map(D => { const r = levelRows(D); const t = r.reduce((a, x) => ({ n: a.n + x.n, g: a.g + x.groups, m: a.m + x.m, f: a.f + x.f, s: a.s + x.struck }), { n: 0, g: 0, m: 0, f: 0, s: 0 });
+        return '<tr><td class="p-2 border font-bold">' + h(D.y) + '</td>' + (D.hasData ? [t.n, t.g, t.m, t.f, t.s].map(v => '<td class="p-2 border text-center">' + v + '</td>').join('') : '<td class="p-2 border text-center text-slate-400" colspan="5">لا توجد بيانات</td>') + '</tr>'; }).join('') + '</tbody></table></div>';
+    p.innerHTML = '<p class="text-xs text-slate-600 mb-3 border-b border-slate-200 pb-2">بيانات كل سنة دراسية محفوظة على حدة — تُعرض هنا جنباً إلى جنب دون الحاجة للتبديل بين السنوات.</p>' + cmp + ys.map(yearBlock).join('');
+  }
+
+  /* ---------- (2) تحليل النتائج العامة ---------- */
+  let LAST_GEN = null;
+  function analyseGeneral(term, level) {
+    const D = rawYear(ACTIVE_YEAR);
+    const sts = D.students.filter(s => !level || s.level === level);
+    const recs = sts.map(s => ({ s, avg: termAvgOf(D, term, s.id) })).filter(r => r.avg !== '');
+    const bands = BANDS.map(b => ({ label: b[0], n: recs.filter(r => r.avg >= b[1] && r.avg < b[2]).length }));
+    const byLevel = LVL.filter(l => !level || l === level).map(l => { const A = recs.filter(r => r.s.level === l); return { l, n: A.length, avg: mean(A.map(r => r.avg)), pass: A.filter(r => r.avg >= 10).length, max: A.length ? Math.max(...A.map(r => r.avg)) : '', min: A.length ? Math.min(...A.map(r => r.avg)) : '' }; }).filter(x => x.n);
+    const byGroup = [];
+    LVL.filter(l => !level || l === level).forEach(l => {
+      const gs = [...new Set(recs.filter(r => r.s.level === l).map(r => String(r.s.group || '')))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+      gs.forEach(g => { const A = recs.filter(r => r.s.level === l && String(r.s.group || '') === g).sort((a, b) => b.avg - a.avg); byGroup.push({ label: glabel(l, g), n: A.length, avg: mean(A.map(r => r.avg)), pass: A.filter(r => r.avg >= 10).length, first: A.length ? ((A[0].s.surname || '') + ' ' + (A[0].s.name || '')).trim() + ' (' + f2(A[0].avg) + ')' : '' }); });
+    });
+    const bySubject = CURRICULUM_SUBJECTS.map(sub => { const v = sts.map(s => subjAvgOf(D, term, sub, s.id)).filter(x => x !== ''); return { sub, n: v.length, avg: mean(v), pass: v.filter(x => x >= 10).length }; }).filter(x => x.n);
+    const ranked = recs.slice().sort((a, b) => b.avg - a.avg);
+    return { D, term, level, recs, ranked, bands, byLevel, byGroup, bySubject, total: sts.length,
+      avg: mean(recs.map(r => r.avg)), pass: recs.filter(r => r.avg >= 10).length, exc: recs.filter(r => r.avg >= 16).length,
+      max: recs.length ? Math.max(...recs.map(r => r.avg)) : '', min: recs.length ? Math.min(...recs.map(r => r.avg)) : '' };
+  }
+  const tbl = (head, rows) => '<div class="overflow-x-auto mb-5"><table class="w-full text-xs border-collapse"><thead class="bg-slate-100"><tr>' + head.map(x => '<th class="p-2 border">' + x + '</th>').join('') + '</tr></thead><tbody>' +
+    (rows.length ? rows.map(r => '<tr>' + r.map((c, i) => '<td class="p-2 border ' + (i ? 'text-center' : 'font-bold') + '">' + c + '</td>').join('') + '</tr>').join('') : '<tr><td class="p-3 border text-center text-slate-500" colspan="' + head.length + '">لا توجد بيانات</td></tr>') + '</tbody></table></div>';
+  const card = (v, l, c) => '<div class="bg-white border border-slate-200 p-3 text-center"><div class="text-xl font-extrabold ' + (c || 'text-edu-blue') + '">' + v + '</div><div class="text-xs text-slate-500 mt-1">' + l + '</div></div>';
+
+  window.genAnalysisRefresh = function () {
+    const term = ($('genTermSel') || {}).value || getOpenTerms()[0], level = ($('genLevelSel') || {}).value || '';
+    const A = LAST_GEN = analyseGeneral(term, level), out = $('genAnalysisOut'); if (!out) return;
+    if (!A.recs.length) { out.innerHTML = '<p class="text-xs text-slate-500 text-center py-8 bg-slate-50 border border-slate-200">لا توجد نقاط مسجّلة لـ «' + h(term) + '» في السنة ' + h(ACTIVE_YEAR) + (level ? ' (' + h(level) + ')' : '') + '. سجّل النقاط من «حجز النقاط» ثم أعد التحليل.</p>'; return; }
+    out.innerHTML = '<div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-5">' + card(A.recs.length + ' / ' + A.total, 'المقيَّمون / المسجَّلون') + card(f2(A.avg), 'المعدل العام', 'text-emerald-600') + card(pct(A.pass, A.recs.length), 'نسبة النجاح (≥10)', 'text-emerald-600') + card(A.exc, 'ممتاز (≥16)', 'text-amber-600') + card(f2(A.max), 'أعلى معدل') + card(f2(A.min), 'أدنى معدل', 'text-red-600') + '</div>' +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2">حسب المستوى</h4>' + tbl(['المستوى', 'المقيَّمون', 'المعدل', 'الناجحون', 'نسبة النجاح', 'أعلى معدل', 'أدنى معدل'], A.byLevel.map(r => [r.l, r.n, f2(r.avg), r.pass, pct(r.pass, r.n), f2(r.max), f2(r.min)])) +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2">حسب الفوج التربوي</h4>' + tbl(['الفوج', 'المقيَّمون', 'المعدل', 'الناجحون', 'نسبة النجاح', 'الأول في الفوج'], A.byGroup.map(r => [h(r.label), r.n, f2(r.avg), r.pass, pct(r.pass, r.n), h(r.first)])) +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2">حسب المادة</h4>' + tbl(['المادة', 'المقيَّمون', 'معدل المادة', 'عدد ≥10', 'نسبة النجاح'], A.bySubject.map(r => [h(r.sub), r.n, f2(r.avg), r.pass, pct(r.pass, r.n)])) +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2">توزيع المعدلات</h4>' + tbl(['المجال', 'عدد التلاميذ', 'النسبة'], A.bands.map(b => [b.label, b.n, pct(b.n, A.recs.length)])) +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2">الأوائل (أعلى 10 معدلات)</h4>' + tbl(['الترتيب', 'اللقب والاسم', 'المستوى', 'الفوج', 'المعدل'], A.ranked.slice(0, 10).map((r, i) => [i + 1, h((r.s.surname || '') + ' ' + (r.s.name || '')), r.s.level, h(glabel(r.s.level, r.s.group)), f2(r.avg)]));
+  };
+  function renderGeneralPanel() {
+    const p = $('panelNumbersGeneral'); if (!p) return;
+    const terms = getOpenTerms(), prevT = ($('genTermSel') || {}).value, prevL = ($('genLevelSel') || {}).value || '';
+    p.innerHTML = '<div class="bg-teal-50 border border-teal-200 p-4 mb-4"><h3 class="font-bold text-teal-900 text-sm mb-2">تحليل النتائج العامة — السنة الدراسية ' + h(ACTIVE_YEAR) + '</h3>' +
+      '<p class="text-xs text-slate-600 mb-3">تحليل مفصّل للمعدلات حسب المستوى والفوج والمادة، مأخوذ مباشرة من النقاط المسجّلة في «حجز النقاط».</p>' +
+      '<div class="flex flex-wrap items-end gap-3"><div><label class="block text-xs font-bold mb-1">الفصل</label><select id="genTermSel" onchange="genAnalysisRefresh()" class="text-xs p-2 bg-white border border-slate-300" style="border-radius:0">' + terms.map(t => '<option' + (t === prevT ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div>' +
+      '<div><label class="block text-xs font-bold mb-1">المستوى</label><select id="genLevelSel" onchange="genAnalysisRefresh()" class="text-xs p-2 bg-white border border-slate-300" style="border-radius:0"><option value="">كل المستويات</option>' + LVL.map(l => '<option' + (l === prevL ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
+      '<button onclick="exportGeneralAnalysisExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> تصدير التحليل Excel</button></div></div><div id="genAnalysisOut"></div>';
+    genAnalysisRefresh();
+  }
+  window.exportGeneralAnalysisExcel = function () {
+    const A = LAST_GEN || analyseGeneral(($('genTermSel') || {}).value || getOpenTerms()[0], ($('genLevelSel') || {}).value || '');
+    if (!A.recs.length) { toast('لا توجد نقاط لتحليلها وتصديرها'); return; }
+    const sub = [A.term + ' — السنة الدراسية ' + ACTIVE_YEAR + (A.level ? ' — ' + A.level : '')];
+    const wb = XLSX.utils.book_new(), add = (title, head, rows, w, name) => XLSX.utils.book_append_sheet(wb, X.mkSheet(['تحليل النتائج العامة — ' + title].concat(sub), head, rows, w), name);
+    add('ملخص', ['المؤشر', 'القيمة'], [['عدد التلاميذ المسجَّلين', A.total], ['عدد التلاميذ المقيَّمين', A.recs.length], ['المعدل العام', f2(A.avg)], ['عدد الناجحين (≥10)', A.pass], ['نسبة النجاح', pct(A.pass, A.recs.length)], ['ممتاز (≥16)', A.exc], ['أعلى معدل', f2(A.max)], ['أدنى معدل', f2(A.min)]], [28, 16], 'الملخص');
+    add('حسب المستوى', ['المستوى', 'المقيَّمون', 'المعدل', 'الناجحون', 'نسبة النجاح', 'أعلى معدل', 'أدنى معدل'], A.byLevel.map(r => [r.l, r.n, f2(r.avg), r.pass, pct(r.pass, r.n), f2(r.max), f2(r.min)]), [12, 12, 10, 10, 12, 12, 12], 'حسب المستوى');
+    add('حسب الفوج', ['الفوج', 'المقيَّمون', 'المعدل', 'الناجحون', 'نسبة النجاح', 'الأول في الفوج'], A.byGroup.map(r => [r.label, r.n, f2(r.avg), r.pass, pct(r.pass, r.n), r.first]), [18, 12, 10, 10, 12, 32], 'حسب الفوج');
+    add('حسب المادة', ['المادة', 'المقيَّمون', 'معدل المادة', 'عدد ≥10', 'نسبة النجاح'], A.bySubject.map(r => [r.sub, r.n, f2(r.avg), r.pass, pct(r.pass, r.n)]), [26, 12, 12, 10, 12], 'حسب المادة');
+    add('توزيع المعدلات', ['المجال', 'عدد التلاميذ', 'النسبة'], A.bands.map(b => [b.label, b.n, pct(b.n, A.recs.length)]), [20, 14, 12], 'التوزيع');
+    add('قائمة التلاميذ', ['الترتيب العام', 'رقم التعريف', 'اللقب', 'الاسم', 'المستوى', 'الفوج', 'المعدل', 'القرار'], A.ranked.map((r, i) => [i + 1, r.s.id || '', r.s.surname || '', r.s.name || '', r.s.level, glabel(r.s.level, r.s.group), f2(r.avg), r.avg >= 10 ? 'ناجح' : 'دون المعدل']), [12, 16, 16, 16, 10, 16, 10, 12], 'قائمة التلاميذ');
+    X.saveBook(wb, 'تحليل_النتائج_' + A.term.replace(/\s/g, '_') + '_' + ACTIVE_YEAR + '.xlsx'); toast('تم تصدير تحليل النتائج');
+  };
+
+  /* ---------- (3) تحليل نتائج شهادة التعليم المتوسط ---------- */
+  const BEMK = 'edu_bem_results_v1';
+  const bemLoad = () => ldj(_lsGet.call(localStorage, yKey(BEMK)), []);
+  const bemSave = l => { try { _lsSet.call(localStorage, yKey(BEMK), JSON.stringify(l)); } catch (e) { toast('تعذّر الحفظ'); } };
+  const bemPassed = r => /ناجح|مقبول|نجاح|admis/i.test(String(r.decision || '')) ? true : (/راسب|مرفوض|رسوب|ajourn/i.test(String(r.decision || '')) ? false : (r.avg !== '' && r.avg >= 10));
+  function bemAnalyse() {
+    const recs = bemLoad().filter(r => r.avg !== '' && r.avg != null).map(r => Object.assign({}, r, { avg: +r.avg }));
+    const cand = studentsData.filter(s => normalizeLevel(s.level) === 'رابعة');
+    const groups = [...new Set(recs.map(r => String(r.group || '')))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    return { recs, cand, passN: recs.filter(bemPassed).length, avg: mean(recs.map(r => r.avg)), exc: recs.filter(r => r.avg >= 16).length,
+      max: recs.length ? Math.max(...recs.map(r => r.avg)) : '', min: recs.length ? Math.min(...recs.map(r => r.avg)) : '',
+      byGroup: groups.map(g => { const A = recs.filter(r => String(r.group || '') === g); return { g, n: A.length, avg: mean(A.map(r => r.avg)), pass: A.filter(bemPassed).length }; }),
+      bands: BANDS.map(b => ({ label: b[0], n: recs.filter(r => r.avg >= b[1] && r.avg < b[2]).length })), ranked: recs.slice().sort((a, b) => b.avg - a.avg) };
+  }
+  function renderBemPanel() {
+    const p = $('panelNumbersBEM'); if (!p) return;
+    const A = bemAnalyse();
+    let html = '<div class="bg-amber-50 border border-amber-200 p-4 mb-4"><h3 class="font-bold text-amber-900 text-sm mb-2">تحليل نتائج شهادة التعليم المتوسط (BEM) — ' + h(ACTIVE_YEAR) + '</h3>' +
+      '<p class="text-xs text-slate-600 mb-3">استورد ملف Excel لنتائج المترشحين (أعمدة: رقم التعريف، المعدل، النتيجة اختياري) ليُحلَّل حسب الفوج والمجال. يمكنك تحميل نموذج جاهز بأسماء المترشحين.</p>' +
+      '<div class="flex flex-wrap gap-2"><button onclick="bemTemplateDownload()" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-download"></i> تحميل نموذج الإدخال</button>' +
+      '<label class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-upload"></i> استيراد النتائج<input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="bemResImport(event)"></label>' +
+      '<button onclick="exportBemAnalysisExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> تصدير التحليل Excel</button>' +
+      '<button onclick="bemResClear()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-trash"></i> مسح النتائج</button></div></div>';
+    if (!A.recs.length) { p.innerHTML = html + '<p class="text-xs text-slate-500 text-center py-8 bg-slate-50 border border-slate-200">لا توجد نتائج BEM مستوردة لهذه السنة بعد (عدد مترشحي الرابعة المسجّلين في المنصة: ' + A.cand.length + ').</p>'; return; }
+    p.innerHTML = html + '<div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-5">' + card(A.recs.length + ' / ' + A.cand.length, 'النتائج المُدخلة / المترشحون') + card(pct(A.passN, A.recs.length), 'نسبة النجاح', 'text-emerald-600') + card(f2(A.avg), 'المعدل العام', 'text-emerald-600') + card(A.exc, 'ممتاز (≥16)', 'text-amber-600') + card(f2(A.max), 'أعلى معدل') + card(f2(A.min), 'أدنى معدل', 'text-red-600') + '</div>' +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2">حسب الفوج</h4>' + tbl(['الفوج', 'المترشحون', 'المعدل', 'الناجحون', 'نسبة النجاح'], A.byGroup.map(r => [h(glabel('رابعة', r.g)), r.n, f2(r.avg), r.pass, pct(r.pass, r.n)])) +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2">توزيع المعدلات</h4>' + tbl(['المجال', 'العدد', 'النسبة'], A.bands.map(b => [b.label, b.n, pct(b.n, A.recs.length)])) +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2">الأوائل (أعلى 10 معدلات)</h4>' + tbl(['الترتيب', 'اللقب والاسم', 'الفوج', 'المعدل'], A.ranked.slice(0, 10).map((r, i) => [i + 1, h(((r.surname || '') + ' ' + (r.name || '')).trim()), h(glabel('رابعة', r.group)), f2(r.avg)]));
+  }
+  window.bemTemplateDownload = function () {
+    const cand = studentsData.filter(s => normalizeLevel(s.level) === 'رابعة');
+    if (!cand.length) { toast('لا يوجد تلاميذ في الرابعة متوسط'); return; }
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, X.mkSheet(['نموذج إدخال نتائج شهادة التعليم المتوسط', 'السنة الدراسية: ' + ACTIVE_YEAR], ['رقم التعريف', 'اللقب', 'الاسم', 'الفوج', 'المعدل', 'النتيجة'],
+      cand.map(s => [s.id || '', s.surname || '', s.name || '', s.group || '', '', '']), [18, 18, 18, 8, 10, 14]), 'نتائج BEM');
+    X.saveBook(wb, 'نموذج_نتائج_BEM_' + ACTIVE_YEAR + '.xlsx');
+  };
+  window.bemResImport = function (ev) {
+    const file = ev.target.files && ev.target.files[0]; if (!file) return;
+    const rd = new FileReader();
+    rd.onload = e => {
+      try {
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '', raw: false });
+        const nk = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+        const hi = rows.findIndex(r => r.map(nk).some(c => c.includes('تعريف')) && r.map(nk).some(c => c.includes('معدل') || c.includes('علامة') || c.includes('نقطة')));
+        if (hi < 0) { toast('لم أجد ترويسة «رقم التعريف» و«المعدل» في الملف'); return; }
+        const hd = rows[hi].map(nk), ix = (...p) => hd.findIndex(c => c && p.some(x => c.includes(x)));
+        const ci = ix('تعريف'), ca = ix('معدل', 'علامة', 'نقطة'), cd = ix('نتيجة', 'قرار');
+        const byId = new Map(studentsData.map(s => [toAsciiDigits(s.id).trim(), s]));
+        const out = []; let miss = 0;
+        rows.slice(hi + 1).forEach(r => {
+          const id = toAsciiDigits(r[ci]).trim(); if (!id) return;
+          const st = byId.get(id), avg = numOf(r[ca]);
+          if (!st) { miss++; return; }
+          if (avg === '') return;
+          out.push({ id: st.id, surname: st.surname || '', name: st.name || '', group: st.group || '', avg: Math.max(0, Math.min(20, avg)), decision: cd >= 0 ? nk(r[cd]) : '' });
+        });
+        bemSave(out); renderBemPanel();
+        toast('تم استيراد ' + out.length + ' نتيجة' + (miss ? ' — ' + miss + ' سطر غير مطابق لأي تلميذ' : ''));
+      } catch (err) { console.error(err); toast('تعذّرت قراءة الملف'); }
+    };
+    rd.readAsArrayBuffer(file); ev.target.value = '';
+  };
+  window.bemResClear = function () {
+    const go = () => { bemSave([]); renderBemPanel(); toast('تم مسح نتائج BEM لهذه السنة'); };
+    if (typeof showConfirm === 'function') showConfirm('مسح النتائج', 'سيتم حذف نتائج شهادة التعليم المتوسط المستوردة لهذه السنة فقط. متابعة؟', go); else go();
+  };
+  window.exportBemAnalysisExcel = function () {
+    const A = bemAnalyse(); if (!A.recs.length) { toast('لا توجد نتائج BEM لتصديرها'); return; }
+    const wb = XLSX.utils.book_new(), t = ['تحليل نتائج شهادة التعليم المتوسط', 'السنة الدراسية: ' + ACTIVE_YEAR];
+    XLSX.utils.book_append_sheet(wb, X.mkSheet(t, ['المؤشر', 'القيمة'], [['عدد المترشحين المسجّلين', A.cand.length], ['النتائج المُدخلة', A.recs.length], ['عدد الناجحين', A.passN], ['نسبة النجاح', pct(A.passN, A.recs.length)], ['المعدل العام', f2(A.avg)], ['ممتاز (≥16)', A.exc], ['أعلى معدل', f2(A.max)], ['أدنى معدل', f2(A.min)]], [28, 16]), 'الملخص');
+    XLSX.utils.book_append_sheet(wb, X.mkSheet(t, ['الفوج', 'المترشحون', 'المعدل', 'الناجحون', 'نسبة النجاح'], A.byGroup.map(r => [glabel('رابعة', r.g), r.n, f2(r.avg), r.pass, pct(r.pass, r.n)]), [18, 12, 10, 10, 12]), 'حسب الفوج');
+    XLSX.utils.book_append_sheet(wb, X.mkSheet(t, ['المجال', 'العدد', 'النسبة'], A.bands.map(b => [b.label, b.n, pct(b.n, A.recs.length)]), [20, 12, 12]), 'التوزيع');
+    XLSX.utils.book_append_sheet(wb, X.mkSheet(t, ['الترتيب', 'رقم التعريف', 'اللقب', 'الاسم', 'الفوج', 'المعدل', 'النتيجة'], A.ranked.map((r, i) => [i + 1, r.id, r.surname, r.name, r.group, f2(r.avg), bemPassed(r) ? 'ناجح' : 'راسب']), [10, 16, 16, 16, 8, 10, 12]), 'القائمة');
+    X.saveBook(wb, 'تحليل_نتائج_BEM_' + ACTIVE_YEAR + '.xlsx'); toast('تم تصدير تحليل نتائج BEM');
+  };
+
+  /* ---------- تصدير Excel حسب التبويب المفتوح ---------- */
+  window.exportNumbersExcel = function () {
+    if (curTab === 'general') return window.exportGeneralAnalysisExcel();
+    if (curTab === 'bem') return window.exportBemAnalysisExcel();
+    const wb = XLSX.utils.book_new();
+    const lhead = ['المستوى', 'الأفواج', 'التلاميذ', 'ذكور', 'إناث', 'المشطوبون', 'متوسط الفوج'], lw = [12, 10, 12, 10, 10, 12, 14];
+    const lrow = r => [r.l, r.groups, r.n, r.m, r.f, r.struck, r.avgG === '' ? '' : +r.avgG.toFixed(1)];
+    if (curTab === 'years') {
+      SCHOOL_YEARS.slice().reverse().forEach(y => { const D = rawYear(y); if (!D.hasData) return;
+        XLSX.utils.book_append_sheet(wb, X.mkSheet(['التمدرس بالأرقام', 'السنة الدراسية: ' + y], lhead, levelRows(D).map(lrow), lw), y); });
+      if (!wb.SheetNames.length) { toast('لا توجد بيانات لأي سنة دراسية'); return; }
+      X.saveBook(wb, 'التمدرس_بالأرقام_كل_السنوات.xlsx');
+    } else {
+      const D = rawYear(ACTIVE_YEAR);
+      XLSX.utils.book_append_sheet(wb, X.mkSheet(['التمدرس بالأرقام', 'السنة الدراسية: ' + ACTIVE_YEAR], lhead, levelRows(D).map(lrow), lw), 'حسب المستوى');
+      const gr = [];
+      LVL.forEach(l => { [...new Set(D.students.filter(s => s.level === l).map(s => String(s.group || '')))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).forEach(g => { const B = D.students.filter(s => s.level === l && String(s.group || '') === g), m = B.filter(isMale).length; gr.push([glabel(l, g), B.length, m, B.length - m]); }); });
+      XLSX.utils.book_append_sheet(wb, X.mkSheet(['التوزيع حسب الفوج التربوي', 'السنة الدراسية: ' + ACTIVE_YEAR], ['الفوج', 'العدد', 'ذكور', 'إناث'], gr, [20, 10, 10, 10]), 'حسب الفوج');
+      X.saveBook(wb, 'التمدرس_بالأرقام_' + ACTIVE_YEAR + '.xlsx');
+    }
+    toast('تم تصدير الإحصائيات');
+  };
 })();
 
 </script>
