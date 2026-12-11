@@ -2053,6 +2053,9 @@
                         <div class="bg-white border border-slate-300 p-3" style="max-width:100%;overflow:hidden;box-sizing:border-box;">
                             <div class="flex flex-wrap gap-2 mb-3">
                                 <button onclick="gbCoefs()" class="square-btn bg-amber-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-scale-balanced"></i> معاملات المواد</button>
+                                <button onclick="gbAutoCouncilDecisions()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-wand-magic-sparkles"></i> حجز قرار المجلس آلياً</button>
+                                <button onclick="gbAutoCouncilNotes()" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-comment-dots"></i> حجز الملاحظات آلياً</button>
+                                <button onclick="exportCouncilResultsExcel()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير النتائج العامة</button>
                                 <button onclick="gbPrintCouncil()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة قرارات المجلس</button>
                                 <button onclick="announceResultsToParents()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2 shadow-sm" style="background:#b91c1c;">
                                     <i class="fa-solid fa-bullhorn"></i> إعلان النتائج في فضاء الأولياء
@@ -3413,7 +3416,7 @@
             const list = custom[y] || OPEN_TERMS_DEFAULT[y] || ALL_TERMS;
             return ALL_TERMS.filter(t => list.indexOf(t) !== -1);
         }
-        function openTerm(term, y) {
+        window.openTerm = function openTerm(term, y) {
             y = y || ACTIVE_YEAR;
             if (ALL_TERMS.indexOf(term) === -1) { console.warn('فصل غير معروف', term); return; }
             let custom = {};
@@ -4135,6 +4138,7 @@
     } catch(e) {}
     setTimeout(function(){ window.print(); }, 400);
   <\/script>
+
 </body></html>`;
             const w = window.open('', '_blank');
             if (!w) { showToast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
@@ -7468,7 +7472,7 @@
     const cards = $('gbProgressCards'); const tb = $('gbProgressBody');
     if (!tb) return;
     const year = (typeof currentGbYear !== 'undefined' && currentGbYear) ? currentGbYear : (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
-    const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
+    const terms = (typeof getOpenTerms === 'function' ? getOpenTerms() : (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول']));
     const subs = (typeof OFFICIAL_SUBJS !== 'undefined' ? OFFICIAL_SUBJS : (CURRICULUM_SUBJECTS || [])).slice();
     let totalNeed = 0, totalFilled = 0, rows = '';
     LV.forEach(l => {
@@ -7504,7 +7508,7 @@
   window._bookingProgressCache = [];
   window.gbRenderTeacherProgress = function () {
     const tb = $('gbTeacherProgressBody'); if (!tb) return;
-    const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
+    const terms = (typeof getOpenTerms === 'function' ? getOpenTerms() : (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول']));
     const year = (typeof currentGbYear !== 'undefined' && currentGbYear) ? currentGbYear : (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
     const byTeacher = {};
     (assignmentsData || []).forEach(a => {
@@ -7588,7 +7592,7 @@
   window.exportBookingProgressExcel = function () {
     if (typeof gbRenderProgress === 'function') gbRenderProgress();
     const year = (typeof currentGbYear !== 'undefined' && currentGbYear) ? currentGbYear : (typeof getActiveYear === 'function' ? getActiveYear() : S.year);
-    const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
+    const terms = (typeof getOpenTerms === 'function' ? getOpenTerms() : (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول']));
     const rows = [];
     LV.forEach(l => {
       const n = typeof getGroupCount === 'function' ? getGroupCount(l) : 4;
@@ -9256,6 +9260,247 @@
   };
 })();
 
+</script>
+
+<script>
+/* =====================================================================
+   تحسينات مطلوبة: قرارات المجلس آلياً + تصدير النتائج + تحليل مفصّل + رسوم
+   الفصل الأول فقط مفتوح لـ 2026-2027 — لفتح فصل لاحقاً: openTerm('الفصل الثاني')
+   ===================================================================== */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const h = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const toast = m => (typeof showToast === 'function' ? showToast(m) : alert(m));
+  const f2 = v => (v === '' || v == null || isNaN(v)) ? '—' : (Math.round(+v * 100) / 100).toFixed(2);
+
+  /* قرار المجلس الآلي حسب المعدل */
+  function decisionForAvg(m) {
+    if (m === '' || m == null || isNaN(m)) return '';
+    m = +m;
+    if (m >= 16) return 'لوحة الشرف';
+    if (m >= 14) return 'تهنئة';
+    if (m >= 12) return 'تشجيع';
+    if (m >= 10) return '';
+    if (m >= 8) return 'إنذار في العمل';
+    return 'توبيخ';
+  }
+  function notesForAvg(m, st, term) {
+    if (m === '' || m == null || isNaN(m)) return '';
+    m = +m;
+    const parts = [];
+    if (m >= 16) parts.push('نتائج ممتازة — يستحق التقدير');
+    else if (m >= 14) parts.push('نتائج جيدة جداً');
+    else if (m >= 12) parts.push('نتائج حسنة');
+    else if (m >= 10) parts.push('نتائج مقبولة');
+    else if (m >= 8) parts.push('يحتاج إلى مضاعفة الجهود');
+    else parts.push('نتائج ضعيفة — يستفيد من الدعم');
+    // مواد دون المعدل
+    try {
+      const weak = (typeof OFFICIAL_SUBJS !== 'undefined' ? OFFICIAL_SUBJS : (typeof CURRICULUM_SUBJECTS !== 'undefined' ? CURRICULUM_SUBJECTS : []))
+        .filter(s => {
+          const av = typeof avg === 'function' && typeof gk === 'function' ? avg(gradesData[gk(term, s, st.id)]) : '';
+          return av !== '' && av < 10;
+        });
+      if (weak.length) parts.push('مواد دون المعدل: ' + weak.slice(0, 4).join('، '));
+    } catch (e) {}
+    return parts.join(' — ');
+  }
+
+  window.gbAutoCouncilDecisions = function () {
+    const t = ($('gbTerm') || {}).value || (typeof getOpenTerms === 'function' ? getOpenTerms()[0] : 'الفصل الأول');
+    const L = typeof gbList === 'function' ? gbList() : [];
+    if (!L.length) { toast('لا يوجد تلاميذ في هذا الفوج'); return; }
+    let n = 0;
+    L.forEach(st => {
+      const m = typeof termAvg === 'function' ? termAvg(t, st.id) : '';
+      const d = decisionForAvg(m);
+      const k = t + '|' + st.id;
+      councilData[k] = councilData[k] || {};
+      if (d) { councilData[k].d = d; n++; }
+      else if (!councilData[k].d) councilData[k].d = '';
+    });
+    if (typeof autoSave === 'function') autoSave();
+    else if (typeof saveToDB === 'function') saveToDB();
+    if (typeof gbRenderCouncil === 'function') gbRenderCouncil();
+    toast('تم حجز قرار المجلس آلياً لـ ' + n + ' تلميذ (حسب المعدل)');
+  };
+
+  window.gbAutoCouncilNotes = function () {
+    const t = ($('gbTerm') || {}).value || (typeof getOpenTerms === 'function' ? getOpenTerms()[0] : 'الفصل الأول');
+    const L = typeof gbList === 'function' ? gbList() : [];
+    if (!L.length) { toast('لا يوجد تلاميذ في هذا الفوج'); return; }
+    let n = 0;
+    L.forEach(st => {
+      const m = typeof termAvg === 'function' ? termAvg(t, st.id) : '';
+      const note = notesForAvg(m, st, t);
+      const k = t + '|' + st.id;
+      councilData[k] = councilData[k] || {};
+      if (note) { councilData[k].o = note; n++; }
+    });
+    if (typeof autoSave === 'function') autoSave();
+    else if (typeof saveToDB === 'function') saveToDB();
+    if (typeof gbRenderCouncil === 'function') gbRenderCouncil();
+    toast('تم حجز الملاحظات آلياً لـ ' + n + ' تلميذ');
+  };
+
+  window.exportCouncilResultsExcel = function () {
+    const t = ($('gbTerm') || {}).value || (typeof getOpenTerms === 'function' ? getOpenTerms()[0] : 'الفصل الأول');
+    const level = ($('gbLevel') || {}).value || '';
+    const group = ($('gbGroup') || {}).value || '';
+    const L = typeof gbList === 'function' ? gbList() : [];
+    if (!L.length) { toast('لا توجد نتائج للتصدير'); return; }
+    const subs = (typeof OFFICIAL_SUBJS !== 'undefined' ? OFFICIAL_SUBJS.slice() : (typeof CURRICULUM_SUBJECTS !== 'undefined' ? CURRICULUM_SUBJECTS.slice() : []));
+    const rk = typeof rankMap === 'function' ? rankMap(L, id => termAvg(t, id)) : {};
+    const head = ['ر.ت', 'رقم التعريف', 'اللقب', 'الاسم'].concat(subs).concat(['معدل الفصل', 'الترتيب', 'قرار المجلس', 'الملاحظات']);
+    const rows = L.map((st, i) => {
+      const m = termAvg(t, st.id);
+      const c = councilData[t + '|' + st.id] || {};
+      const subAvgs = subs.map(s => {
+        if (typeof isExempted === 'function' && isExempted(st.id, s, t)) return 'معفى';
+        const av = avg(gradesData[gk(t, s, st.id)]);
+        return av === '' ? '' : +(+av).toFixed(2);
+      });
+      return [i + 1, st.id || '', st.surname || '', st.name || ''].concat(subAvgs).concat([
+        m === '' ? '' : +(+m).toFixed(2), rk[st.id] || '', c.d || '', c.o || ''
+      ]);
+    });
+    const X = window.__eduX;
+    if (X && X.mkSheet && X.saveBook) {
+      const wb = XLSX.utils.book_new();
+      const title = ['نتائج قرارات مجلس القسم', 'الفصل: ' + t + ' — المستوى: ' + level + ' — الفوج: ' + group + ' — السنة: ' + (typeof getActiveYear === 'function' ? getActiveYear() : '')];
+      XLSX.utils.book_append_sheet(wb, X.mkSheet(title, head, rows, head.map((_, i) => i < 4 ? 14 : (i >= head.length - 2 ? 22 : 10))), 'النتائج');
+      // ملخص
+      const avgs = L.map(st => termAvg(t, st.id)).filter(v => v !== '');
+      const pass = avgs.filter(v => v >= 10).length;
+      const mean = avgs.length ? avgs.reduce((a, b) => a + b, 0) / avgs.length : '';
+      XLSX.utils.book_append_sheet(wb, X.mkSheet(['ملخص النتائج العامة', t], ['المؤشر', 'القيمة'], [
+        ['عدد التلاميذ', L.length],
+        ['المقيَّمون', avgs.length],
+        ['المعدل العام', mean === '' ? '' : +mean.toFixed(2)],
+        ['الناجحون (≥10)', pass],
+        ['نسبة النجاح', avgs.length ? ((pass * 100 / avgs.length).toFixed(1) + '%') : ''],
+        ['ممتاز (≥16)', avgs.filter(v => v >= 16).length]
+      ], [28, 16]), 'الملخص');
+      X.saveBook(wb, 'نتائج_مجلس_القسم_' + level + '_' + group + '_' + t.replace(/\s/g, '_') + '.xlsx');
+      toast('تم تصدير النتائج العامة Excel');
+    } else {
+      toast('تعذّر التصدير — مكتبة Excel غير جاهزة');
+    }
+  };
+
+  /* تعزيز تحليل النتائج العامة: جدول مفصّل لكل النقاط + رسوم خضراء/حمراء */
+  function barChartHTML(items) {
+    // items: [{label, value, max}] value 0-100
+    if (!items || !items.length) return '';
+    const maxV = Math.max(1, ...items.map(i => i.value));
+    return '<div class="space-y-2 mb-5">' + items.map(it => {
+      const pct = Math.min(100, (it.value / (it.max || maxV)) * 100);
+      const color = it.value >= (it.threshold != null ? it.threshold : 10) || (it.pctMode && it.value >= 50) ? '#047857' : '#b91c1c';
+      const bg = it.value >= (it.threshold != null ? it.threshold : 10) || (it.pctMode && it.value >= 50) ? '#d1fae5' : '#fee2e2';
+      return '<div class="flex items-center gap-2 text-xs"><div class="w-28 font-bold text-slate-700 truncate" title="' + h(it.label) + '">' + h(it.label) + '</div>' +
+        '<div class="flex-1 h-5 border border-slate-200" style="background:#f1f5f9;position:relative;"><div style="width:' + pct.toFixed(1) + '%;height:100%;background:' + color + ';"></div></div>' +
+        '<div class="w-14 text-left font-bold font-numbers" style="color:' + color + '">' + (it.display != null ? it.display : f2(it.value)) + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  const _genRefresh = window.genAnalysisRefresh;
+  window.genAnalysisRefresh = function () {
+    if (typeof _genRefresh === 'function') _genRefresh();
+    const out = $('genAnalysisOut');
+    if (!out) return;
+    // إن لم توجد نقاط، لا نضيف
+    if (out.querySelector('.text-slate-500') && !out.querySelector('table')) return;
+    const term = ($('genTermSel') || {}).value || (typeof getOpenTerms === 'function' ? getOpenTerms()[0] : 'الفصل الأول');
+    const level = ($('genLevelSel') || {}).value || '';
+    const D_students = (typeof studentsData !== 'undefined' ? studentsData : []).filter(s => !level || (typeof normalizeLevel === 'function' ? normalizeLevel(s.level) : s.level) === level);
+    const subs = (typeof OFFICIAL_SUBJS !== 'undefined' ? OFFICIAL_SUBJS : (typeof CURRICULUM_SUBJECTS !== 'undefined' ? CURRICULUM_SUBJECTS : []));
+    const recs = D_students.map(s => {
+      const subMap = {};
+      subs.forEach(sub => {
+        let av = '';
+        try { av = avg(gradesData[gk(term, sub, s.id)]); } catch (e) {}
+        subMap[sub] = av;
+      });
+      let m = '';
+      try { m = termAvg(term, s.id); } catch (e) {}
+      return { s, m, subMap };
+    }).filter(r => r.m !== '');
+    if (!recs.length) return;
+
+    // رسوم بيانية خضراء/حمراء
+    const bandData = [
+      { label: 'ممتاز ≥16', n: recs.filter(r => r.m >= 16).length },
+      { label: 'جيد 14–15.99', n: recs.filter(r => r.m >= 14 && r.m < 16).length },
+      { label: 'حسن 12–13.99', n: recs.filter(r => r.m >= 12 && r.m < 14).length },
+      { label: 'مقبول 10–11.99', n: recs.filter(r => r.m >= 10 && r.m < 12).length },
+      { label: 'دون المعدل 8–9.99', n: recs.filter(r => r.m >= 8 && r.m < 10).length },
+      { label: 'ضعيف <8', n: recs.filter(r => r.m < 8).length }
+    ];
+    const charts = '<div class="mt-6 mb-4"><h4 class="font-bold text-sm text-edu-blue mb-3">الإحصائيات بالرسوم البيانية (أخضر = إيجابي / أحمر = دون المعدل)</h4>' +
+      barChartHTML(bandData.map(b => ({ label: b.label, value: b.n, max: recs.length, threshold: 0, pctMode: false, display: b.n + ' (' + (recs.length ? (b.n * 100 / recs.length).toFixed(1) : 0) + '%)' }))) +
+      '<h4 class="font-bold text-sm text-edu-blue mb-2 mt-4">معدل المواد (أخضر ≥10 / أحمر &lt;10)</h4>' +
+      barChartHTML(subs.map(sub => {
+        const vals = recs.map(r => r.subMap[sub]).filter(v => v !== '');
+        const m = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+        return { label: sub, value: m, max: 20, threshold: 10, display: f2(m) };
+      }).filter(x => x.value > 0)) + '</div>';
+
+    // جدول مفصّل بكل النقاط
+    const detailHead = ['ر', 'رقم التعريف', 'اللقب', 'الاسم', 'الفوج'].concat(subs.map(s => s.replace('اللغة ', '').replace('التربية ', '').replace('علوم ', '').slice(0, 10))).concat(['المعدل']);
+    const detailRows = recs.slice().sort((a, b) => b.m - a.m).map((r, i) => {
+      const cells = subs.map(sub => {
+        const av = r.subMap[sub];
+        const cls = av !== '' && av < 10 ? 'text-red-600 font-bold' : (av !== '' && av >= 14 ? 'text-emerald-700 font-bold' : '');
+        return '<td class="p-1.5 border text-center text-[11px] ' + cls + '">' + (av === '' ? '—' : f2(av)) + '</td>';
+      }).join('');
+      return '<tr class="border-b"><td class="p-1.5 border text-center">' + (i + 1) + '</td>' +
+        '<td class="p-1.5 border font-mono">' + h(r.s.id) + '</td>' +
+        '<td class="p-1.5 border font-semibold">' + h(r.s.surname) + '</td>' +
+        '<td class="p-1.5 border">' + h(r.s.name) + '</td>' +
+        '<td class="p-1.5 border text-center">' + h(r.s.group) + '</td>' +
+        cells +
+        '<td class="p-1.5 border text-center font-extrabold ' + (r.m < 10 ? 'text-red-600' : 'text-emerald-700') + '">' + f2(r.m) + '</td></tr>';
+    }).join('');
+
+    const detail = '<div class="mt-6"><h4 class="font-bold text-sm text-edu-blue mb-2">جدول التلاميذ المفصّل — جميع النقاط المتحصل عليها</h4>' +
+      '<div class="overflow-x-auto border border-slate-200"><table class="w-full text-xs border-collapse"><thead class="bg-slate-100"><tr>' +
+      detailHead.map(x => '<th class="p-1.5 border text-[10px]">' + h(x) + '</th>').join('') +
+      '</tr></thead><tbody>' + detailRows + '</tbody></table></div></div>';
+
+    // استخلاصات
+    const passN = recs.filter(r => r.m >= 10).length;
+    const weakSubs = subs.map(sub => {
+      const vals = recs.map(r => r.subMap[sub]).filter(v => v !== '');
+      if (!vals.length) return null;
+      const m = vals.reduce((a, b) => a + b, 0) / vals.length;
+      return { sub, m, fail: vals.filter(v => v < 10).length };
+    }).filter(Boolean).sort((a, b) => a.m - b.m);
+    const conclusions = '<div class="mt-6 bg-slate-50 border border-slate-200 p-4"><h4 class="font-bold text-sm text-edu-blue mb-2">الاستخلاصات</h4><ul class="text-xs text-slate-700 space-y-1 list-disc pr-5">' +
+      '<li>عدد المقيَّمين: <b>' + recs.length + '</b> من أصل <b>' + D_students.length + '</b> — نسبة النجاح (≥10): <b class="' + (passN * 100 / recs.length >= 50 ? 'text-emerald-700' : 'text-red-600') + '">' + (passN * 100 / recs.length).toFixed(1) + '%</b></li>' +
+      (weakSubs.length ? '<li>أضعف المواد معدلاً: <b class="text-red-600">' + weakSubs.slice(0, 3).map(x => x.sub + ' (' + f2(x.m) + ')').join('، ') + '</b></li>' : '') +
+      (weakSubs.length ? '<li>أقوى المواد معدلاً: <b class="text-emerald-700">' + weakSubs.slice().reverse().slice(0, 3).map(x => x.sub + ' (' + f2(x.m) + ')').join('، ') + '</b></li>' : '') +
+      '<li>يُنصح ببرمجة دعم للمواد دون المعدل ومتابعة التلاميذ دون 10 في مجلس القسم.</li>' +
+      '</ul></div>';
+
+    // تجنب التكرار عند إعادة الاستدعاء
+    let extra = $('genDetailExtra');
+    if (!extra) {
+      extra = document.createElement('div');
+      extra.id = 'genDetailExtra';
+      out.appendChild(extra);
+    }
+    extra.innerHTML = charts + detail + conclusions;
+  };
+
+  // فرض تحديث قوائم الفصول عند الإقلاع (الفصل الأول فقط لـ 2026-2027)
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      if (typeof refreshTermUI === 'function') refreshTermUI();
+      if (typeof window.__syncTerms === 'function') window.__syncTerms();
+    } catch (e) {}
+  });
+})();
 </script>
 </body>
 </html>
