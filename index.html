@@ -1166,6 +1166,24 @@
                             </div>
                         </div>
 
+                        <!-- متابعة التحويلات (الوافدين) -->
+                        <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md relative">
+                            <div class="absolute -top-2 left-3 z-10">
+                                <span class="bg-red-600 text-white text-[10px] font-extrabold px-2.5 py-1 shadow-sm" style="border-radius:0;">جديد</span>
+                            </div>
+                            <div class="flex justify-between items-start pt-1">
+                                <h3 class="font-bold text-slate-800 text-base">متابعة التحويلات</h3>
+                                <div class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl shadow">
+                                    <i class="fa-solid fa-right-left"></i>
+                                </div>
+                            </div>
+                            <div class="mt-auto">
+                                <button onclick="triggerAction('transfers')" class="square-btn w-auto px-6 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white font-bold text-xs shadow transition flex items-center gap-1">
+                                    <i class="fa-solid fa-right-to-bracket"></i> الدخول
+                                </button>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -1187,10 +1205,10 @@
 
                     <!-- تبويبات - خلفية بيضاء -->
                     <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
-                        <button type="button" id="tabNumbersStats" onclick="switchNumbersTab('stats')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold">الإحصائيات الحالية</button>
-                        <button type="button" id="tabNumbersYears" onclick="switchNumbersTab('years')" class="square-btn px-5 py-2.5 text-xs font-bold">كل السنوات الدراسية</button>
-                        <button type="button" id="tabNumbersBEM" onclick="switchNumbersTab('bem')" class="square-btn px-5 py-2.5 text-xs font-bold">تحليل نتائج شهادة التعليم المتوسط</button>
-                        <button type="button" id="tabNumbersGeneral" onclick="switchNumbersTab('general')" class="square-btn px-5 py-2.5 text-xs font-bold">تحليل النتائج العامة</button>
+                        <button type="button" id="tabNumbersStats" onclick="switchNumbersTab('stats')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-chart-pie text-emerald-600"></i> الإحصائيات الحالية</button>
+                        <button type="button" id="tabNumbersYears" onclick="switchNumbersTab('years')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-calendar-days text-emerald-600"></i> كل السنوات الدراسية</button>
+                        <button type="button" id="tabNumbersBEM" onclick="switchNumbersTab('bem')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-award text-emerald-600"></i> تحليل نتائج شهادة التعليم المتوسط</button>
+                        <button type="button" id="tabNumbersGeneral" onclick="switchNumbersTab('general')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-chart-column text-emerald-600"></i> تحليل النتائج العامة</button>
                     </div>
 
                     <!-- تبويب الإحصائيات -->
@@ -2021,12 +2039,12 @@
                         <span id="gbAuto" class="text-xs font-bold text-emerald-700">✓ الحفظ تلقائي</span>
                     </div>
                     <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
-                        <button type="button" id="gbT1" onclick="gbTab(1)" class="square-btn active-tab px-5 py-2.5 text-xs font-bold">تسيير النقاط</button>
-                        <button type="button" id="gbT2" onclick="gbTab(2)" class="square-btn px-5 py-2.5 text-xs font-bold">قرارات مجالس الأقسام</button>
-                        <button type="button" id="gbT3" onclick="gbTab(3)" class="square-btn px-5 py-2.5 text-xs font-bold hidden" title="معطّل حتى يُطلب تفعيله" style="display:none !important;">القرار النهائي</button>
-                        <button type="button" id="gbT4" onclick="gbTab(4)" class="square-btn px-5 py-2.5 text-xs font-bold">طباعة كشوف النقاط</button>
-                        <button type="button" id="gbT5" onclick="gbTab(5)" class="square-btn px-5 py-2.5 text-xs font-bold">متابعة نسبة حجز النقاط</button>
-                        <button type="button" id="gbT6" onclick="gbTab(6)" class="square-btn px-5 py-2.5 text-xs font-bold">نسبة الحجز حسب الأستاذ</button>
+                        <button type="button" id="gbT1" onclick="gbTab(1)" class="square-btn active-tab px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-pen-to-square text-emerald-600"></i> تسيير النقاط</button>
+                        <button type="button" id="gbT2" onclick="gbTab(2)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-gavel text-emerald-600"></i> قرارات مجالس الأقسام</button>
+                        <button type="button" id="gbT3" onclick="gbTab(3)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-stamp text-emerald-600"></i> القرار النهائي</button>
+                        <button type="button" id="gbT4" onclick="gbTab(4)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-print text-emerald-600"></i> طباعة كشوف النقاط</button>
+                        <button type="button" id="gbT5" onclick="gbTab(5)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-chart-line text-emerald-600"></i> متابعة نسبة حجز النقاط</button>
+                        <button type="button" id="gbT6" onclick="gbTab(6)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-chalkboard-user text-emerald-600"></i> نسبة الحجز حسب الأستاذ</button>
                     </div>
                     <div id="gbFilters" class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
                         <div><label class="block text-xs font-bold mb-1">السنة الدراسية</label><select id="gbYear" onchange="switchSchoolYear(this.value)" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select></div>
@@ -2073,12 +2091,53 @@
                     </div>
 
                     <div id="gbP3" class="hidden">
-                        <div class="bg-slate-100 border border-slate-300 p-6 text-center">
-                            <div class="text-slate-500 mb-2"><i class="fa-solid fa-lock text-2xl"></i></div>
-                            <h3 class="font-bold text-slate-700 text-sm mb-2">القرار النهائي لمجلس القسم — غير مفعّل</h3>
-                            <p class="text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">لا يُحتسب المعدل السنوي ولا يظهر القرار النهائي في المنصة حالياً. سيتم تفعيل هذا القسم عند الطلب فقط.</p>
-                            <tbody id="gbFinalBody" class="hidden"></tbody>
+                        <div class="bg-amber-50 border border-amber-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
+                            <div>
+                                <h3 class="font-bold text-amber-900 text-sm flex items-center gap-2"><i class="fa-solid fa-stamp text-emerald-600"></i> القرار النهائي لمجلس القسم</h3>
+                                <p class="text-xs text-slate-600 mt-1">المعدل السنوي لا يُحتسب تلقائياً — اضغط «احتساب المعدل السنوي» عند الحاجة فقط.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="gbComputeAnnualAverages()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-calculator"></i> احتساب المعدل السنوي
+                                </button>
+                                <button onclick="gbAutoFinalDecisions()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-magic"></i> قرار آلي حسب المعدل
+                                </button>
+                                <button onclick="gbPrintFinal()" class="square-btn bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-print"></i> طباعة
+                                </button>
+                                <button onclick="exportFinalDecisionsExcel()" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-file-excel"></i> تصدير Excel
+                                </button>
+                            </div>
                         </div>
+                        <div class="overflow-x-auto border border-slate-200">
+                            <table class="w-full text-right text-xs border-collapse">
+                                <thead class="bg-slate-100">
+                                    <tr>
+                                        <th class="p-2 border">ر</th>
+                                        <th class="p-2 border">رقم التعريف</th>
+                                        <th class="p-2 border">اللقب</th>
+                                        <th class="p-2 border">الاسم</th>
+                                        <th class="p-2 border">ف1</th>
+                                        <th class="p-2 border">ف2</th>
+                                        <th class="p-2 border">ف3</th>
+                                        <th class="p-2 border font-extrabold text-edu-blue">المعدل السنوي</th>
+                                        <th class="p-2 border">الترتيب</th>
+                                        <th class="p-2 border" style="min-width:160px">القرار النهائي</th>
+                                        <th class="p-2 border" style="min-width:120px">ملاحظات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="gbFinalBody"></tbody>
+                            </table>
+                        </div>
+                        <datalist id="gbFinalDecList">
+                            <option value="ينتقل إلى السنة الموالية"></option>
+                            <option value="يعيد السنة"></option>
+                            <option value="ينتقل بقرار المجلس"></option>
+                            <option value="يوجَّه"></option>
+                            <option value="لوحة الشرف"></option>
+                        </datalist>
                     </div>
 
                     <div id="gbP4" class="hidden">
@@ -2249,6 +2308,82 @@
                         </div>
                     </div>
                     <p id="bemCountdownStatus" class="text-center text-white/90 text-sm mt-10 font-bold"></p>
+                </div>
+            </div>
+
+            <!-- متابعة التحويلات (الوافدين) -->
+            <div id="view-transfers" class="view-page hidden">
+                <div class="bg-white border border-slate-300 p-4 md:p-6">
+                    <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
+                        <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
+                            <i class="fa-solid fa-right-left text-emerald-600"></i> متابعة التحويلات — الوافدون
+                        </h2>
+                        <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">
+                            <i class="fa-solid fa-xmark"></i> العودة
+                        </button>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 p-3 mb-4 flex flex-wrap items-end gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">تاريخ القائمة اليومية</label>
+                            <input type="date" id="trfDate" onchange="renderTransfersList()" class="text-xs p-2 border border-slate-300 bg-white" style="border-radius:0;">
+                        </div>
+                        <button onclick="trfAddSample()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-user-plus"></i> إضافة طلب تحويل
+                        </button>
+                        <button onclick="renderTransfersList()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-rotate"></i> تحديث القائمة
+                        </button>
+                        <p class="text-[11px] text-slate-600 w-full">قائمة دورية يومية لطلبات التحويل الواردة — اضغط على التلميذ لقبول أو رفض الطلب مع إدخال ملاحظات.</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4" id="trfStats"></div>
+                    <div class="overflow-x-auto border border-slate-200">
+                        <table class="w-full text-right text-xs border-collapse">
+                            <thead class="bg-slate-100">
+                                <tr>
+                                    <th class="p-2 border">ر</th>
+                                    <th class="p-2 border">رقم التعريف</th>
+                                    <th class="p-2 border">اللقب والاسم</th>
+                                    <th class="p-2 border">المستوى</th>
+                                    <th class="p-2 border">المؤسسة الأصلية</th>
+                                    <th class="p-2 border">تاريخ الطلب</th>
+                                    <th class="p-2 border">الحالة</th>
+                                    <th class="p-2 border text-center">عمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transfersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نافذة قرار التحويل -->
+            <div id="transferDecisionModal" class="fixed inset-0 z-[120] hidden modal-clean-overlay flex items-center justify-center p-4">
+                <div class="bg-white modal-clean-box shadow-2xl p-0" style="border-radius:0; width:min(520px,96vw);">
+                    <div class="bg-white p-6">
+                        <h3 class="text-base font-extrabold text-edu-blue mb-4 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-right-left text-emerald-600"></i> قرار التحويل
+                        </h3>
+                        <div id="trfModalInfo" class="text-xs text-slate-700 space-y-1 mb-4 bg-slate-50 border border-slate-200 p-3"></div>
+                        <div class="mb-3">
+                            <label class="block text-xs font-bold mb-1">القرار</label>
+                            <select id="trfDecision" class="w-full text-sm p-2.5 border border-slate-300 bg-white" style="border-radius:0;">
+                                <option value="مقبول">قبول التحويل</option>
+                                <option value="مرفوض">رفض التحويل</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-bold mb-1">ملاحظات</label>
+                            <textarea id="trfNotes" rows="3" class="w-full text-sm p-2.5 border border-slate-300 bg-white" style="border-radius:0;" placeholder="ملاحظات اختيارية..."></textarea>
+                        </div>
+                        <div class="flex justify-center gap-3">
+                            <button onclick="trfConfirmDecision()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-sm font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-check"></i> تأكيد
+                            </button>
+                            <button onclick="closeTransferModal()" class="square-btn bg-slate-400 hover:bg-slate-500 text-white px-6 py-2.5 text-sm font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-xmark"></i> إلغاء
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -2509,10 +2644,21 @@
             <!-- محاضر التنصيب View -->
             <div id="view-installation" class="view-page hidden">
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
-                    <div class="bg-slate-50 border border-slate-200 p-3 mb-6">
+                    <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
-                            <i class="fa-solid fa-file-signature"></i> محاضر التنصيب
+                            <i class="fa-solid fa-file-signature text-emerald-600"></i> محاضر التنصيب
                         </h2>
+                        <button onclick="navigateTo('users-hub')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">العودة</button>
+                    </div>
+
+                    <!-- تبويبات أنواع المحاضر -->
+                    <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
+                        <button type="button" id="instTabStaff" onclick="switchInstTab('staff')" class="square-btn active-tab px-4 py-2 text-xs font-bold"><i class="fa-solid fa-users text-emerald-600"></i> محاضر التنصيب</button>
+                        <button type="button" id="instTabGrad" onclick="switchInstTab('grad')" class="square-btn px-4 py-2 text-xs font-bold"><i class="fa-solid fa-graduation-cap text-emerald-600"></i> خريجي المدارس العليا</button>
+                        <button type="button" id="instTabWilaya" onclick="switchInstTab('wilaya')" class="square-btn px-4 py-2 text-xs font-bold"><i class="fa-solid fa-map-location-dot text-emerald-600"></i> دخول الولاية</button>
+                        <button type="button" id="instTabContract" onclick="switchInstTab('contract')" class="square-btn px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-contract text-emerald-600"></i> المتعاقدين</button>
+                        <button type="button" id="instTabIn" onclick="switchInstTab('collectiveIn')" class="square-btn px-4 py-2 text-xs font-bold"><i class="fa-solid fa-right-to-bracket text-emerald-600"></i> الدخول الجماعي</button>
+                        <button type="button" id="instTabOut" onclick="switchInstTab('collectiveOut')" class="square-btn px-4 py-2 text-xs font-bold"><i class="fa-solid fa-right-from-bracket text-emerald-600"></i> الخروج الجماعي</button>
                     </div>
 
                     <div class="flex flex-wrap items-end gap-3 mb-4 bg-slate-50 border border-slate-200 p-3">
@@ -2520,13 +2666,17 @@
                             <label class="block text-xs font-bold mb-1">تاريخ التنصيب (يظهر في المحضر)</label>
                             <input type="date" id="instDate" class="text-xs p-2 border border-slate-300 bg-white" style="border-radius:0;">
                         </div>
+                        <div class="flex-1 min-w-[180px]">
+                            <label class="block text-xs font-bold mb-1">بحث (اللقب / الاسم / الرقم)</label>
+                            <input type="text" id="instSearch" oninput="instFilterAndRender()" placeholder="اكتب للبحث..." class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0;">
+                        </div>
                         <button onclick="printAllInstallationMinutes()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-print"></i> طباعة محاضر جميع الموظفين
+                            <i class="fa-solid fa-print"></i> طباعة المحاضر الظاهرة
                         </button>
-                        <p class="text-[11px] text-slate-500">كل محضر استمارة تقليدية مستقلة بباركود رقم التعريف في أعلى الصفحة.</p>
+                        <p class="text-[11px] text-slate-500 w-full">كل محضر استمارة تقليدية مستقلة بباركود رقم التعريف. عرض 10 في الصفحة.</p>
                     </div>
 
-                    <div class="overflow-x-auto border border-slate-200 mb-6">
+                    <div class="overflow-x-auto border border-slate-200 mb-3">
                         <table class="w-full text-right text-xs">
                             <thead class="bg-slate-100 text-slate-800 border-b">
                                 <tr>
@@ -2538,13 +2688,20 @@
                                     <th class="p-3 border text-center">عمليات</th>
                                 </tr>
                             </thead>
-                            <tbody id="installationTableBody">
-                            </tbody>
+                            <tbody id="installationTableBody"></tbody>
                         </table>
                     </div>
-
-                    <div class="flex justify-end">
-                        <button onclick="navigateTo('users-hub')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">العودة</button>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                        <span id="instPageInfo" class="text-xs font-semibold text-slate-600">عرض 0 - 0 من أصل 0</span>
+                        <div class="flex items-center gap-2">
+                            <button id="instBtnPrev" onclick="instPrevPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold disabled:opacity-50">
+                                <i class="fa-solid fa-chevron-right ml-1"></i> السابق
+                            </button>
+                            <span id="instPageIndicator" class="text-xs font-bold bg-edu-blue text-white px-3 py-1.5">1 / 1</span>
+                            <button id="instBtnNext" onclick="instNextPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold disabled:opacity-50">
+                                التالي <i class="fa-solid fa-chevron-left mr-1"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3785,6 +3942,7 @@
             else if (viewId === 'official-exams') { examsPage = 1; renderOfficialExams(); }
             else if (viewId === 'bem-results') { if (typeof startBemCountdown === 'function') startBemCountdown(); }
             else if (viewId === 'entry-monitor' && typeof renderEntryMonitor === 'function') renderEntryMonitor();
+            else if (viewId === 'transfers' && typeof renderTransfersList === 'function') renderTransfersList();
             try { refreshAllGroupFilters(); } catch (e) {}
         }
 
@@ -4923,29 +5081,86 @@
         }
 
         // ========== INSTALLATION (محاضر التنصيب) ==========
+        let instPage = 1;
+        const INST_PER_PAGE = 10;
+        let instCurrentTab = 'staff';
+        const INST_TAB_MAP = {
+            staff: 'instTabStaff', grad: 'instTabGrad', wilaya: 'instTabWilaya',
+            contract: 'instTabContract', collectiveIn: 'instTabIn', collectiveOut: 'instTabOut'
+        };
+        window.switchInstTab = function (tab) {
+            instCurrentTab = tab || 'staff';
+            instPage = 1;
+            Object.keys(INST_TAB_MAP).forEach(k => {
+                const b = document.getElementById(INST_TAB_MAP[k]);
+                if (b) b.classList.toggle('active-tab', k === instCurrentTab);
+            });
+            instFilterAndRender();
+        };
+        function instFilteredList() {
+            let list = (usersData || []).slice();
+            // تصفية اختيارية حسب نوع التبويب (يمكن توسيعها لاحقاً بحقول نوع التنصيب)
+            const q = ((document.getElementById('instSearch') || {}).value || '').trim().toLowerCase();
+            if (q) {
+                list = list.filter(u => {
+                    const hay = ((u.surname || '') + ' ' + (u.name || '') + ' ' + (u.id || '') + ' ' + (u.role || '') + ' ' + (u.subject || '')).toLowerCase();
+                    return hay.includes(q);
+                });
+            }
+            list.sort((a, b) => ((a.surname || '') + (a.name || '')).localeCompare((b.surname || '') + (b.name || ''), 'ar'));
+            return list;
+        }
+        window.instFilterAndRender = function () {
+            instPage = 1;
+            renderInstallationTable();
+        };
+        window.instPrevPage = function () {
+            if (instPage > 1) { instPage--; renderInstallationTable(); }
+        };
+        window.instNextPage = function () {
+            const total = instFilteredList().length;
+            const pages = Math.max(1, Math.ceil(total / INST_PER_PAGE));
+            if (instPage < pages) { instPage++; renderInstallationTable(); }
+        };
         function renderInstallationTable() {
             const tbody = document.getElementById('installationTableBody');
-            tbody.innerHTML = '';
-            if (usersData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center p-6 text-slate-500">لا توجد بيانات موظفين. استورد ملف Excel أولاً.</td></tr>`;
-                return;
+            if (!tbody) return;
+            const list = instFilteredList();
+            const total = list.length;
+            const pages = Math.max(1, Math.ceil(total / INST_PER_PAGE));
+            if (instPage > pages) instPage = pages;
+            const start = (instPage - 1) * INST_PER_PAGE;
+            const pageList = list.slice(start, start + INST_PER_PAGE);
+            if (!total) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center p-6 text-slate-500">لا توجد بيانات موظفين مطابقة. استورد ملف Excel أولاً.</td></tr>';
+            } else {
+                tbody.innerHTML = pageList.map(u =>
+                    '<tr class="border-b hover:bg-slate-50">' +
+                    '<td class="p-3 border font-mono font-bold text-edu-blue">' + (u.id || '') + '</td>' +
+                    '<td class="p-3 border font-semibold">' + (u.surname || '') + '</td>' +
+                    '<td class="p-3 border">' + (u.name || '') + '</td>' +
+                    '<td class="p-3 border">' + (u.role || '') + '</td>' +
+                    '<td class="p-3 border">' + (u.subject || '') + '</td>' +
+                    '<td class="p-3 border text-center">' +
+                    '<button onclick="printInstallationMinutes(\'' + String(u.id || '').replace(/'/g, "\\'") + '\')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1 mx-auto">' +
+                    '<i class="fa-solid fa-print"></i> طباعة محضر</button></td></tr>'
+                ).join('');
             }
-            usersData.forEach(u => {
-                const tr = document.createElement('tr');
-                tr.className = "border-b hover:bg-slate-50";
-                tr.innerHTML = `
-                    <td class="p-3 border font-mono font-bold text-edu-blue">${u.id || ''}</td>
-                    <td class="p-3 border font-semibold">${u.surname || ''}</td>
-                    <td class="p-3 border">${u.name || ''}</td>
-                    <td class="p-3 border">${u.role || ''}</td>
-                    <td class="p-3 border">${u.subject || ''}</td>
-                    <td class="p-3 border text-center">
-                        <button onclick="printInstallationMinutes('${u.id}')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1 mx-auto">
-                            <i class="fa-solid fa-print"></i> طباعة محضر التنصيب
-                        </button>
-                    </td>`;
-                tbody.appendChild(tr);
-            });
+            const info = document.getElementById('instPageInfo');
+            const ind = document.getElementById('instPageIndicator');
+            const btnPrev = document.getElementById('instBtnPrev');
+            const btnNext = document.getElementById('instBtnNext');
+            const from = total ? start + 1 : 0;
+            const to = Math.min(start + INST_PER_PAGE, total);
+            if (info) info.textContent = 'عرض ' + from + ' - ' + to + ' من أصل ' + total;
+            if (ind) ind.textContent = instPage + ' / ' + pages;
+            if (btnPrev) btnPrev.disabled = instPage <= 1;
+            if (btnNext) btnNext.disabled = instPage >= pages;
+            const d = document.getElementById('instDate');
+            if (d && !d.value) {
+                const now = new Date();
+                d.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+            }
         }
 
         function printInstallationMinutes(userId) {
@@ -7446,10 +7661,6 @@
 
   let gbT = 1;
   window.gbTab = function (n) {
-    if (n === 3 && !window.FINAL_DECISION_ENABLED) {
-      toast('القرار النهائي غير مفعّل — لا يُحتسب المعدل السنوي ولا يظهر في المنصة حتى يُطلب تفعيله');
-      return;
-    }
     gbT = n;
     [1, 2, 3, 4, 5, 6].forEach(i => {
       const p = $('gbP' + i); if (p) p.classList.toggle('hidden', i !== n);
@@ -7871,21 +8082,125 @@
   };
   window.gbSetCoef = function (el) { coefData[el.dataset.s] = Math.max(0, +el.value || 0); autoSave(); gbRefresh(); };
 
-  /* تبويب: القرار النهائي — معطّل بالكامل حتى يُطلب تفعيله (لا معدل سنوي ولا قرار نهائي) */
-  window.FINAL_DECISION_ENABLED = false;
-  window.gbRenderFinal = function () {
-    /* لا يُحتسب المعدل السنوي ولا يُعرض القرار النهائي في المنصة */
-    if (!window.FINAL_DECISION_ENABLED) return;
+  /* تبويب: القرار النهائي — المعدل السنوي يُحتسب فقط عند الطلب */
+  window.FINAL_DECISION_ENABLED = true;
+  window._annualComputed = false;
+  window._annualCache = {};
+  window.gbComputeAnnualAverages = function () {
+    const L = typeof gbList === 'function' ? gbList() : [];
+    if (!L.length) { toast('لا يوجد تلاميذ في هذا الفوج'); return; }
+    window._annualCache = {};
+    L.forEach(st => {
+      const a = annAvg(st.id);
+      window._annualCache[st.id] = a;
+    });
+    window._annualComputed = true;
+    gbRenderFinal();
+    toast('تم احتساب المعدل السنوي لـ ' + L.length + ' تلميذ');
   };
-  window.gbFinal = function (el) {
-    if (!window.FINAL_DECISION_ENABLED) return;
-    finalData[el.dataset.id] = el.value; autoSave();
-  };
-  window.gbPrintFinal = function () {
-    if (!window.FINAL_DECISION_ENABLED) {
-      toast('القرار النهائي غير مفعّل حالياً — لا يُحتسب المعدل السنوي ولا يظهر القرار في المنصة');
+  window.gbAutoFinalDecisions = function () {
+    if (!window._annualComputed) {
+      toast('احسب المعدل السنوي أولاً بالضغط على «احتساب المعدل السنوي»');
       return;
     }
+    const L = typeof gbList === 'function' ? gbList() : [];
+    let n = 0;
+    L.forEach(st => {
+      const an = window._annualCache[st.id];
+      if (an === '' || an == null) return;
+      if (!finalData[st.id] || !finalData[st.id].d) {
+        finalData[st.id] = finalData[st.id] || {};
+        finalData[st.id].d = (+an >= 10) ? FD[0] : FD[1];
+        n++;
+      }
+    });
+    autoSave();
+    gbRenderFinal();
+    toast('تم تطبيق القرار الآلي على ' + n + ' تلميذ');
+  };
+  window.gbRenderFinal = function () {
+    const tb = $('gbFinalBody');
+    if (!tb) return;
+    const L = typeof gbList === 'function' ? gbList() : [];
+    if (!L.length) {
+      tb.innerHTML = '<tr><td colspan="11" class="p-6 text-center text-slate-500">لا يوجد تلاميذ في هذا الفوج.</td></tr>';
+      return;
+    }
+    const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
+    const getAn = id => (window._annualComputed && window._annualCache[id] !== undefined) ? window._annualCache[id] : '';
+    const rk = window._annualComputed ? rankMap(L, id => getAn(id)) : {};
+    const resolveFd = (id) => {
+      const v = finalData[id];
+      if (!v) return { d: '', o: '' };
+      if (typeof v === 'string') return { d: v, o: '' };
+      return { d: v.d || '', o: v.o || '' };
+    };
+    tb.innerHTML = L.map((st, i) => {
+      const m1 = termAvg(terms[0] || 'الفصل الأول', st.id);
+      const m2 = terms[1] ? termAvg(terms[1], st.id) : '';
+      const m3 = terms[2] ? termAvg(terms[2], st.id) : '';
+      const an = getAn(st.id);
+      const fd = resolveFd(st.id);
+      const dec = fd.d || '';
+      const note = fd.o || '';
+      return '<tr class="border-b hover:bg-slate-50">' +
+        '<td class="p-2 border text-center">' + (i + 1) + '</td>' +
+        '<td class="p-2 border font-mono">' + h(st.id) + '</td>' +
+        '<td class="p-2 border font-semibold">' + h(st.surname) + '</td>' +
+        '<td class="p-2 border">' + h(st.name) + '</td>' +
+        '<td class="p-2 border text-center ' + (m1 !== '' && m1 < 10 ? 'text-red-600 font-bold' : '') + '">' + f2(m1) + '</td>' +
+        '<td class="p-2 border text-center ' + (m2 !== '' && m2 < 10 ? 'text-red-600 font-bold' : '') + '">' + f2(m2) + '</td>' +
+        '<td class="p-2 border text-center ' + (m3 !== '' && m3 < 10 ? 'text-red-600 font-bold' : '') + '">' + f2(m3) + '</td>' +
+        '<td class="p-2 border text-center font-extrabold ' + (an !== '' && an < 10 ? 'text-red-600' : (an !== '' ? 'text-emerald-700' : 'text-slate-400')) + '">' + (an === '' ? '—' : f2(an)) + '</td>' +
+        '<td class="p-2 border text-center">' + (rk[st.id] || '—') + '</td>' +
+        '<td class="p-2 border"><input list="gbFinalDecList" value="' + h(dec) + '" data-id="' + h(st.id) + '" data-f="d" oninput="gbFinal(this)" class="w-full border border-slate-300 p-1 text-[11px]" style="min-width:140px"></td>' +
+        '<td class="p-2 border"><input value="' + h(note) + '" data-id="' + h(st.id) + '" data-f="o" oninput="gbFinal(this)" class="w-full border border-slate-300 p-1 text-[11px]" style="min-width:100px"></td></tr>';
+    }).join('');
+  };
+  window.gbFinal = function (el) {
+    const id = el.dataset.id, f = el.dataset.f;
+    if (!id) return;
+    finalData[id] = finalData[id] || {};
+    finalData[id][f] = el.value;
+    autoSave();
+  };
+  window.gbPrintFinal = function () {
+    const L = typeof gbList === 'function' ? gbList() : [];
+    if (!L.length) { toast('لا توجد بيانات للطباعة'); return; }
+    const level = ($('gbLevel') || {}).value || '';
+    const group = ($('gbGroup') || {}).value || '';
+    const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
+    const getAn = id => (window._annualComputed && window._annualCache[id] !== undefined) ? window._annualCache[id] : '';
+    const rows = L.map((st, i) => {
+      const m1 = termAvg(terms[0], st.id), m2 = terms[1] ? termAvg(terms[1], st.id) : '', m3 = terms[2] ? termAvg(terms[2], st.id) : '';
+      const an = getAn(st.id); const fd = finalData[st.id] || {};
+      return '<tr><td>' + (i + 1) + '</td><td>' + h(st.id) + '</td><td>' + h(st.surname) + '</td><td>' + h(st.name) + '</td><td>' + f2(m1) + '</td><td>' + f2(m2) + '</td><td>' + f2(m3) + '</td><td>' + (an === '' ? '—' : f2(an)) + '</td><td>' + h(fd.d || '') + '</td><td>' + h(fd.o || '') + '</td></tr>';
+    }).join('');
+    if (typeof printOfficialDoc === 'function') {
+      printOfficialDoc('القرار النهائي لمجلس القسم',
+        '<table><thead><tr><th>ر</th><th>رقم التعريف</th><th>اللقب</th><th>الاسم</th><th>ف1</th><th>ف2</th><th>ف3</th><th>المعدل السنوي</th><th>القرار</th><th>ملاحظات</th></tr></thead><tbody>' + rows + '</tbody></table>',
+        'المستوى: ' + level + ' — الفوج: ' + group + (window._annualComputed ? '' : ' — (المعدل السنوي غير محتسب)'));
+    } else toast('تعذّرت الطباعة');
+  };
+  window.exportFinalDecisionsExcel = function () {
+    const L = typeof gbList === 'function' ? gbList() : [];
+    if (!L.length) { toast('لا توجد بيانات للتصدير'); return; }
+    const level = ($('gbLevel') || {}).value || '';
+    const group = ($('gbGroup') || {}).value || '';
+    const terms = (typeof TERMS !== 'undefined' ? TERMS : ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']);
+    const getAn = id => (window._annualComputed && window._annualCache[id] !== undefined) ? window._annualCache[id] : '';
+    const X = window.__eduX;
+    if (!X || !X.mkSheet) { toast('مكتبة Excel غير جاهزة'); return; }
+    const rows = L.map((st, i) => {
+      const m1 = termAvg(terms[0], st.id), m2 = terms[1] ? termAvg(terms[1], st.id) : '', m3 = terms[2] ? termAvg(terms[2], st.id) : '';
+      const an = getAn(st.id); const fd = finalData[st.id] || {};
+      return [i + 1, st.id || '', st.surname || '', st.name || '', m1 === '' ? '' : +(+m1).toFixed(2), m2 === '' ? '' : +(+m2).toFixed(2), m3 === '' ? '' : +(+m3).toFixed(2), an === '' ? '' : +(+an).toFixed(2), fd.d || '', fd.o || ''];
+    });
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, X.mkSheet(['القرار النهائي لمجلس القسم', 'المستوى: ' + level + ' — الفوج: ' + group],
+      ['ر', 'رقم التعريف', 'اللقب', 'الاسم', 'ف1', 'ف2', 'ف3', 'المعدل السنوي', 'القرار النهائي', 'ملاحظات'], rows, [6, 16, 14, 14, 8, 8, 8, 12, 22, 20]), 'القرار النهائي');
+    X.saveBook(wb, 'القرار_النهائي_' + level + '_' + group + '.xlsx');
+    toast('تم تصدير القرار النهائي');
   };
 
   /* تبويب: طباعة كشف النقاط الفردي */
@@ -9556,6 +9871,143 @@
       if (typeof window.__syncTerms === 'function') window.__syncTerms();
     } catch (e) {}
   });
+})();
+</script>
+<script>
+/* =====================================================================
+   متابعة التحويلات — قائمة يومية للوافدين (قبول / رفض + ملاحظات)
+   ===================================================================== */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const h = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const toast = m => (typeof showToast === 'function' ? showToast(m) : alert(m));
+  const TRFK = 'edu_transfers_v1';
+  const todayISO = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+  const trfLoad = () => { try { return JSON.parse(localStorage.getItem(TRFK) || '[]') || []; } catch (e) { return []; } };
+  const trfSave = l => { try { localStorage.setItem(TRFK, JSON.stringify(l)); } catch (e) { toast('تعذّر حفظ التحويلات'); } };
+  let _trfCurrentId = null;
+
+  window.renderTransfersList = function () {
+    const dEl = $('trfDate');
+    if (dEl && !dEl.value) dEl.value = todayISO();
+    const date = (dEl && dEl.value) || todayISO();
+    const all = trfLoad();
+    const list = all.filter(t => String(t.requestDate || '').slice(0, 10) === date)
+      .sort((a, b) => String(b.id).localeCompare(String(a.id)));
+    const pending = list.filter(t => t.status === 'قيد الانتظار').length;
+    const accepted = list.filter(t => t.status === 'مقبول').length;
+    const rejected = list.filter(t => t.status === 'مرفوض').length;
+    const stats = $('trfStats');
+    if (stats) {
+      const chip = (title, val, color) => '<div class="bg-white border border-slate-200 p-3 text-center"><div class="text-xl font-extrabold" style="color:' + color + '">' + val + '</div><div class="text-xs text-slate-500 mt-1">' + title + '</div></div>';
+      stats.innerHTML = chip('إجمالي اليوم', list.length, '#0066b2') + chip('قيد الانتظار', pending, '#b45309') + chip('مقبول', accepted, '#047857') + chip('مرفوض', rejected, '#b91c1c');
+    }
+    const tb = $('transfersTableBody');
+    if (!tb) return;
+    if (!list.length) {
+      tb.innerHTML = '<tr><td colspan="8" class="p-6 text-center text-slate-500">لا توجد طلبات تحويل لهذا اليوم. يمكنك إضافة طلب يدوياً.</td></tr>';
+      return;
+    }
+    tb.innerHTML = list.map((t, i) => {
+      const stCls = t.status === 'مقبول' ? 'bg-emerald-100 text-emerald-800' : (t.status === 'مرفوض' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
+      return '<tr class="border-b hover:bg-slate-50 cursor-pointer" onclick="openTransferModal(\'' + h(t.id) + '\')">' +
+        '<td class="p-2 border text-center">' + (i + 1) + '</td>' +
+        '<td class="p-2 border font-mono">' + h(t.studentId) + '</td>' +
+        '<td class="p-2 border font-semibold">' + h((t.surname || '') + ' ' + (t.name || '')) + '</td>' +
+        '<td class="p-2 border">' + h(t.level || '') + '</td>' +
+        '<td class="p-2 border">' + h(t.fromSchool || '') + '</td>' +
+        '<td class="p-2 border font-mono">' + h(t.requestDate || '') + '</td>' +
+        '<td class="p-2 border text-center"><span class="px-2 py-0.5 text-[11px] font-bold ' + stCls + '">' + h(t.status) + '</span></td>' +
+        '<td class="p-2 border text-center whitespace-nowrap" onclick="event.stopPropagation()">' +
+          '<button onclick="openTransferModal(\'' + h(t.id) + '\')" class="square-btn bg-edu-blue text-white px-2 py-1 text-[10px] font-bold ml-1">قرار</button>' +
+          '<button onclick="trfDelete(\'' + h(t.id) + '\')" class="square-btn bg-red-500 text-white px-2 py-1 text-[10px] font-bold">حذف</button>' +
+        '</td></tr>';
+    }).join('');
+  };
+
+  window.openTransferModal = function (id) {
+    const t = trfLoad().find(x => String(x.id) === String(id));
+    if (!t) { toast('تعذّر العثور على الطلب'); return; }
+    _trfCurrentId = id;
+    const info = $('trfModalInfo');
+    if (info) {
+      info.innerHTML =
+        '<p><b>رقم التعريف:</b> <span class="font-mono">' + h(t.studentId) + '</span></p>' +
+        '<p><b>اللقب والاسم:</b> ' + h((t.surname || '') + ' ' + (t.name || '')) + '</p>' +
+        '<p><b>تاريخ الميلاد:</b> ' + h(t.birthDate || '—') + '</p>' +
+        '<p><b>المستوى:</b> ' + h(t.level || '') + ' &nbsp; <b>الفوج المقترح:</b> ' + h(t.group || '—') + '</p>' +
+        '<p><b>المؤسسة الأصلية:</b> ' + h(t.fromSchool || '') + '</p>' +
+        '<p><b>مديرية التربية الأصلية:</b> ' + h(t.fromDir || '—') + '</p>' +
+        '<p><b>تاريخ الطلب:</b> ' + h(t.requestDate || '') + '</p>' +
+        (t.notes ? '<p><b>ملاحظات سابقة:</b> ' + h(t.notes) + '</p>' : '');
+    }
+    if ($('trfDecision')) $('trfDecision').value = (t.status === 'مرفوض' ? 'مرفوض' : 'مقبول');
+    if ($('trfNotes')) $('trfNotes').value = t.notes || '';
+    const m = $('transferDecisionModal');
+    if (m) m.classList.remove('hidden');
+  };
+  window.closeTransferModal = function () {
+    _trfCurrentId = null;
+    const m = $('transferDecisionModal');
+    if (m) m.classList.add('hidden');
+  };
+  window.trfConfirmDecision = function () {
+    if (!_trfCurrentId) return;
+    const list = trfLoad();
+    const idx = list.findIndex(x => String(x.id) === String(_trfCurrentId));
+    if (idx < 0) { toast('تعذّر العثور على الطلب'); return; }
+    const decision = ($('trfDecision') || {}).value || 'مقبول';
+    const notes = (($('trfNotes') || {}).value || '').trim();
+    list[idx].status = decision;
+    list[idx].notes = notes;
+    list[idx].decidedAt = todayISO();
+    // عند القبول: إضافة التلميذ إلى قائمة التلاميذ إن لم يكن موجوداً
+    if (decision === 'مقبول' && typeof studentsData !== 'undefined') {
+      const t = list[idx];
+      const exists = (studentsData || []).some(s => String(s.id) === String(t.studentId));
+      if (!exists && t.studentId) {
+        studentsData.push({
+          id: t.studentId, surname: t.surname || '', name: t.name || '',
+          birthDate: t.birthDate || '', level: t.level || 'أولى', group: t.group || '1',
+          gender: t.gender || '', status: 'خارجي', examReg: 'غير مسجل'
+        });
+        if (typeof saveToDB === 'function') saveToDB();
+      }
+    }
+    trfSave(list);
+    closeTransferModal();
+    renderTransfersList();
+    toast(decision === 'مقبول' ? 'تم قبول التحويل' : 'تم رفض التحويل');
+  };
+  window.trfDelete = function (id) {
+    const go = () => {
+      trfSave(trfLoad().filter(x => String(x.id) !== String(id)));
+      renderTransfersList();
+      toast('تم حذف الطلب');
+    };
+    if (typeof showConfirm === 'function') showConfirm('حذف طلب التحويل', 'هل تريد حذف هذا الطلب نهائياً؟', go); else go();
+  };
+  window.trfAddSample = function () {
+    const date = (($('trfDate') || {}).value) || todayISO();
+    const list = trfLoad();
+    const id = 'TRF-' + Date.now();
+    // نافذة بسيطة لإدخال بيانات الطلب
+    const surname = prompt('لقب التلميذ الوافد:', '') || '';
+    const name = prompt('اسم التلميذ الوافد:', '') || '';
+    if (!surname && !name) return;
+    const studentId = prompt('رقم التعريف:', 'TRF' + String(Date.now()).slice(-8)) || ('TRF' + String(Date.now()).slice(-8));
+    const level = prompt('المستوى (أولى/ثانية/ثالثة/رابعة):', 'أولى') || 'أولى';
+    const fromSchool = prompt('المؤسسة الأصلية:', '') || '';
+    list.push({
+      id, studentId, surname, name, level, group: '1',
+      fromSchool, fromDir: '', birthDate: '', gender: '',
+      requestDate: date, status: 'قيد الانتظار', notes: '', decidedAt: ''
+    });
+    trfSave(list);
+    renderTransfersList();
+    toast('تمت إضافة طلب التحويل');
+  };
 })();
 </script>
 </body>
