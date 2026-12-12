@@ -2043,6 +2043,7 @@
                             <button onclick="gbExport()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
                             <button onclick="gbPrint()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة وثيقة المراقبة</button>
                             <button onclick="gbDownloadMonitor()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-download"></i> تحميل وثيقة المراقبة</button>
+                            <button onclick="gbExemptAll()" class="square-btn bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-ban"></i> إعفاء الكل</button>
                         </div>
                         <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
                             <thead><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">تاريخ الميلاد</th><th class="border p-2">التقييم المستمر /20</th><th class="border p-2">معدل الفروض /20</th><th class="border p-2">الاختبار /20</th><th class="border p-2">المعدل</th><th class="border p-2">التقديرات</th></tr></thead>
@@ -7734,26 +7735,73 @@
     saveBook(wb, 'نقاط_' + $('gbLevel').value + '_' + $('gbGroup').value + '_' + s + '.xlsx');
   };
   const fd = v => v === '' || v == null ? '' : f2(v);
+  window.gbExemptAll = function () {
+    const s = ($('gbSubject') || {}).value || '';
+    const level = ($('gbLevel') || {}).value || '';
+    const group = ($('gbGroup') || {}).value || '';
+    if (!s) { toast('اختر المادة أولاً'); return; }
+    if (!level || !group) { toast('اختر المستوى والفوج أولاً'); return; }
+    const L = typeof gbList === 'function' ? gbList() : [];
+    if (!L.length) { toast('لا يوجد تلاميذ في هذا الفوج'); return; }
+    const doExempt = () => {
+      if (!window._exemptions) window._exemptions = {};
+      L.forEach(st => {
+        const key = String(st.id) + '|' + s;
+        window._exemptions[key] = {
+          continuous: 'معفى', tests: 'معفى', exam: 'معفى',
+          average: 'معفى', appreciation: 'معفى', subject: s
+        };
+      });
+      try { localStorage.setItem('edu_exemptions', JSON.stringify(window._exemptions)); } catch (e) {}
+      if (typeof saveToDB === 'function') try { saveToDB(); } catch (e) {}
+      if (typeof gbRender === 'function') gbRender();
+      else if (typeof gbRefresh === 'function') gbRefresh();
+      toast('تم إعفاء الكل: ' + L.length + ' تلميذ في مادة ' + s);
+    };
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({
+        title: 'إعفاء الكل',
+        html: 'هل تريد إعفاء <strong>' + L.length + '</strong> تلميذ<br>في مادة: <strong>' + s + '</strong><br>للفوج: <strong>' + (typeof gl === 'function' ? gl(level, group) : (level + ' ' + group)) + '</strong>؟',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، إعفاء الكل',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#d97706'
+      }).then(r => { if (r.isConfirmed) doExempt(); });
+    } else {
+      if (confirm('إعفاء ' + L.length + ' تلميذ في مادة ' + s + '؟')) doExempt();
+    }
+  };
+
   window.gbPrint = function () {
     const t = $('gbTerm').value, s = $('gbSubject').value, L = gbList(); if (!L.length) { toast('لا توجد بيانات للطباعة'); return; }
+    const level = $('gbLevel').value, group = $('gbGroup').value;
+    const teacher = (typeof teacherForSubject === 'function' ? teacherForSubject(level, group, s) : '') || '......................';
     const ninSample = (L[0] && L[0].id) ? L[0].id : newDocCode();
-    const body = '<table style="font-size:11px"><thead><tr><th>ر</th>' + GB_HEAD.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
+    // باركود فقط بدون أي رقم أسفله
+    const barOnly = '<div data-docbar style="margin-top:4px;padding-top:2px;text-align:center;page-break-inside:avoid">' +
+      barcodeSVG(ninSample, { width: 1.15, height: 24, displayValue: false, margin: 0 }) + '</div>';
+    const body = '<table style="font-size:10px"><thead><tr><th>ر</th>' + GB_HEAD.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
       gbSheetRows(t, s, L).map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map((c, j) => '<td>' + h(j >= 4 && j <= 7 ? fd(c) : c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
-      '<div class="sg"><span>الأستاذ(ة): ......................</span><span>مدير المؤسسة</span></div>' +
-      medBarBlock(ninSample);
-    // طباعة مخصّصة بصفحة واحدة تقريباً
-    const title = 'وثيقة المراقبة — حجز نقاط التلاميذ';
-    const sub = 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value) + ' — ' + t + ' — المادة: ' + s;
-    const htmlDoc = '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + h(title) + '</title>' +
+      '<div class="sg"><span>الأستاذ(ة) المسند إليه الفوج: ' + h(teacher) + '</span><span>مدير المؤسسة</span></div>' +
+      barOnly;
+    // سطر واحد ثابت على الجانب: وثيقة المراقبة + الفوج + الفصل + المادة + السنة
+    const monLine = 'وثيقة المراقبة الفوج التربوي: ' + gl(level, group) + ' — ' + t + ' — المادة: ' + s + '، السنة الدراسية ' + S.year;
+    const htmlDoc = '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>وثيقة المراقبة</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
-      '<style>@page{size:A4;margin:7mm}body{font-family:Cairo,sans-serif;direction:rtl;font-size:10.5px;color:#000;margin:0}' +
-      '.c{text-align:center;font-weight:700;margin:1px 0}table{width:100%;border-collapse:collapse;margin-top:4px}th,td{border:1px solid #000;padding:2px 3px;text-align:center}th{background:#e5e7eb}' +
-      '.sg{display:flex;justify-content:space-between;margin-top:12px;font-weight:700}' +
-      '.num{font-family:"Times New Roman",Times,serif;font-weight:700}</style></head><body>' +
-      '<p class="c">' + S.rep + '</p><p class="c">' + S.min + '</p>' +
-      '<div style="display:flex;justify-content:space-between;margin-top:4px;font-weight:700;font-size:11px"><span>' + S.dir + '</span><span>' + S.name + '</span><span>السنة الدراسية: ' + S.year + '</span></div>' +
-      '<h2 class="c" style="margin:10px 0 4px;border-bottom:2px solid #000;display:inline-block;padding:0 12px;position:relative;right:50%;transform:translateX(50%)">' + h(title) + '</h2>' +
-      '<p class="c">' + h(sub) + '</p>' + body + '</body></html>';
+      '<style>@page{size:A4;margin:5mm}body{font-family:Cairo,sans-serif;direction:rtl;font-size:10px;color:#000;margin:0;line-height:1.2}' +
+      '.c{text-align:center;font-weight:700;margin:0}table{width:100%;border-collapse:collapse;margin-top:3px}th,td{border:1px solid #000;padding:1.5px 2px;text-align:center;font-size:9.5px}th{background:#e5e7eb;font-size:9px}' +
+      '.sg{display:flex;justify-content:space-between;margin-top:8px;font-weight:700;font-size:11px}' +
+      '.hdr-side{text-align:right;font-weight:700;font-size:11px;line-height:1.45;margin:0}' +
+      '.mon-line{text-align:right;font-weight:800;font-size:11px;margin:3px 0 2px;white-space:nowrap}' +
+      '.num{font-family:"Times New Roman",Times,serif;font-weight:700}' +
+      '@media print{body{font-size:9.5px}th,td{padding:1px 2px;font-size:9px}}</style></head><body>' +
+      '<p class="c" style="font-size:11px">' + S.rep + '</p>' +
+      '<p class="c" style="font-size:11px">' + S.min + '</p>' +
+      '<p class="hdr-side">' + S.dir + '</p>' +
+      '<p class="hdr-side">' + S.name + '</p>' +
+      '<p class="mon-line">' + h(monLine) + '</p>' +
+      body + '</body></html>';
     const w = window.open('', '_blank');
     if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
     w.document.write(htmlDoc); w.document.close();
@@ -7778,27 +7826,35 @@
   window.gbDownloadMonitor = function () {
     const t = $('gbTerm').value, s = $('gbSubject').value, L = gbList();
     if (!L.length) { toast('لا توجد بيانات للتحميل'); return; }
+    const level = $('gbLevel').value, group = $('gbGroup').value;
+    const teacher = (typeof teacherForSubject === 'function' ? teacherForSubject(level, group, s) : '') || '......................';
     const ninSample = (L[0] && L[0].id) ? L[0].id : newDocCode();
-    const body = '<table style="font-size:11px"><thead><tr><th>ر</th>' + GB_HEAD.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
+    const barOnly = '<div data-docbar style="margin-top:4px;padding-top:2px;text-align:center;page-break-inside:avoid">' +
+      barcodeSVG(ninSample, { width: 1.15, height: 24, displayValue: false, margin: 0 }) + '</div>';
+    const body = '<table style="font-size:10px"><thead><tr><th>ر</th>' + GB_HEAD.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
       gbSheetRows(t, s, L).map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map((c, j) => '<td>' + h(j >= 4 && j <= 7 ? fd(c) : c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
-      '<div class="sg"><span>الأستاذ(ة): ......................</span><span>مدير المؤسسة</span></div>' +
-      medBarBlock(ninSample);
-    const title = 'وثيقة المراقبة — حجز نقاط التلاميذ';
-    const sub = 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value) + ' — ' + t + ' — المادة: ' + s;
-    const htmlDoc = '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + h(title) + '</title>' +
+      '<div class="sg"><span>الأستاذ(ة) المسند إليه الفوج: ' + h(teacher) + '</span><span>مدير المؤسسة</span></div>' +
+      barOnly;
+    const monLine = 'وثيقة المراقبة الفوج التربوي: ' + gl(level, group) + ' — ' + t + ' — المادة: ' + s + '، السنة الدراسية ' + S.year;
+    const htmlDoc = '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>وثيقة المراقبة</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
-      '<style>@page{size:A4;margin:7mm}body{font-family:Cairo,sans-serif;direction:rtl;font-size:10.5px;color:#000;margin:0}' +
-      '.c{text-align:center;font-weight:700;margin:1px 0}table{width:100%;border-collapse:collapse;margin-top:4px}th,td{border:1px solid #000;padding:2px 3px;text-align:center}th{background:#e5e7eb}' +
-      '.sg{display:flex;justify-content:space-between;margin-top:12px;font-weight:700}' +
-      '.num{font-family:"Times New Roman",Times,serif;font-weight:700}</style></head><body>' +
-      '<p class="c">' + S.rep + '</p><p class="c">' + S.min + '</p>' +
-      '<div style="display:flex;justify-content:space-between;margin-top:4px;font-weight:700;font-size:11px"><span>' + S.dir + '</span><span>' + S.name + '</span><span>السنة الدراسية: ' + S.year + '</span></div>' +
-      '<h2 class="c" style="margin:10px 0 4px">' + h(title) + '</h2>' +
-      '<p class="c">' + h(sub) + '</p>' + body + '</body></html>';
+      '<style>@page{size:A4;margin:5mm}body{font-family:Cairo,sans-serif;direction:rtl;font-size:10px;color:#000;margin:0;line-height:1.2}' +
+      '.c{text-align:center;font-weight:700;margin:0}table{width:100%;border-collapse:collapse;margin-top:3px}th,td{border:1px solid #000;padding:1.5px 2px;text-align:center;font-size:9.5px}th{background:#e5e7eb;font-size:9px}' +
+      '.sg{display:flex;justify-content:space-between;margin-top:8px;font-weight:700;font-size:11px}' +
+      '.hdr-side{text-align:right;font-weight:700;font-size:11px;line-height:1.45;margin:0}' +
+      '.mon-line{text-align:right;font-weight:800;font-size:11px;margin:3px 0 2px;white-space:nowrap}' +
+      '.num{font-family:"Times New Roman",Times,serif;font-weight:700}' +
+      '@media print{body{font-size:9.5px}th,td{padding:1px 2px;font-size:9px}}</style></head><body>' +
+      '<p class="c" style="font-size:11px">' + S.rep + '</p>' +
+      '<p class="c" style="font-size:11px">' + S.min + '</p>' +
+      '<p class="hdr-side">' + S.dir + '</p>' +
+      '<p class="hdr-side">' + S.name + '</p>' +
+      '<p class="mon-line">' + h(monLine) + '</p>' +
+      body + '</body></html>';
     const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'وثيقة_المراقبة_' + $('gbLevel').value + '_' + $('gbGroup').value + '_' + s + '.html';
+    a.download = 'وثيقة_المراقبة_' + level + '_' + group + '_' + s + '.html';
     a.click();
     URL.revokeObjectURL(a.href);
     toast('تم تحميل وثيقة المراقبة');
