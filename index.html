@@ -6,20 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الأرضية الرقمية لوزارة التربية الوطنية : فضاء المؤسسة</title>
     <!-- Tailwind CSS -->
+    <!-- أنماط احتياطية: تضمن عمل الإخفاء/الإظهار حتى لو تأخر تحميل Tailwind -->
+    <style>.hidden{display:none}</style>
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <!-- Google Fonts: Cairo + Noto Kufi Arabic (بديل Droid Arabic Kufi) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
     <!-- SheetJS for Excel -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" defer></script>
     <!-- JsBarcode -->
-    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js" defer></script>
     <!-- QRCode -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <!-- SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 
     <script>
         tailwind.config = {
@@ -436,7 +440,7 @@
                             <option value="تلمسان">تلمسان</option>
                             <option value="تيارت">تيارت</option>
                             <option value="تيزي وزو">تيزي وزو</option>
-                            <option value="الجزائر غرب">الجزائر غرب</option>
+                            <option value="الجزائر غرب" selected>الجزائر غرب</option>
                             <option value="الجزائر وسط">الجزائر وسط</option>
                             <option value="الجزائر شرق">الجزائر شرق</option>
                             <option value="الجلفة">الجلفة</option>
@@ -508,44 +512,7 @@
                             نسيت كلمة المرور
                         </a>
                     </div>
-                    <div class="pt-2 border-t border-slate-200">
-                        <button type="button" onclick="openDzairSSOModal()" class="square-btn w-full text-white py-2.5 text-xs font-bold flex items-center justify-center gap-2" style="background:linear-gradient(135deg,#0d7377,#14919b);border:none;">
-                            <i class="fa-solid fa-shield-halved"></i> الدخول الموحد dzaïr
-                        </button>
-                    </div>
                 </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Dzaïr Digital Services SSO Modal -->
-    <div id="dzairSSOOverlay" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4" style="background:rgba(15,23,42,0.75);">
-        <div class="bg-white border border-slate-300 shadow-2xl p-0" style="border-radius:0; width:min(720px, 96vw); max-width:720px;">
-            <div class="bg-white border border-slate-200 m-8 p-12">
-                <div class="bg-red-50 p-6 mb-5" style="border:none !important;">
-                    <h3 class="text-lg font-extrabold text-red-800 mb-5 flex items-center gap-2">
-                        <i class="fa-solid fa-shield-halved"></i> الدخول الموحد — dzaïr digital services
-                    </h3>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-bold text-slate-700 mb-2">اسم المستخدم</label>
-                            <input type="text" id="dzairUser" value="" placeholder="اسم المستخدم" class="w-full text-sm p-3 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue font-mono" style="border-radius:0;" autocomplete="off">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-slate-700 mb-2">كلمة المرور</label>
-                            <input type="password" id="dzairPass" value="" placeholder="كلمة المرور" class="w-full text-sm p-3 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue" style="border-radius:0;" autocomplete="off">
-                        </div>
-                        <p id="dzairError" class="text-xs text-red-600 font-bold hidden text-center"></p>
-                    </div>
-                </div>
-                <div class="flex items-center justify-center gap-4">
-                    <button onclick="attemptDzairLogin()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-2.5 text-sm font-bold flex items-center gap-2">
-                        <i class="fa-solid fa-right-to-bracket"></i> الدخول
-                    </button>
-                    <button onclick="closeDzairSSOModal()" class="square-btn bg-slate-400 hover:bg-slate-500 text-white px-8 py-2.5 text-sm font-bold flex items-center gap-2">
-                        <i class="fa-solid fa-xmark"></i> إلغاء
-                    </button>
-                </div>
             </div>
         </div>
     </div>
@@ -648,7 +615,7 @@
                         <button type="submit" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 text-sm font-bold flex items-center gap-2">
                             <i class="fa-solid fa-share-from-square"></i> حفظ الطلب
                         </button>
-                        <button type="button" onclick="closeForgotPasswordModal()" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-8 py-3 text-sm font-bold flex items-center gap-2">
+                        <button type="button" onclick="closeForgotPasswordModal()" class="square-btn bg-red-500 hover:bg-red-600 text-white px-8 py-3 text-sm font-bold flex items-center gap-2">
                             <i class="fa-solid fa-xmark"></i> إلغاء
                         </button>
                     </div>
@@ -661,11 +628,12 @@
     <header id="mainHeader" class="bg-edu-blue text-white shadow-md no-print hidden">
         <div class="max-w-[95vw] mx-auto px-4 py-2 flex flex-wrap justify-between items-center text-sm md:text-base font-semibold">
 
-            <div class="flex items-center space-x-3 space-x-reverse">
+            <div class="flex items-center gap-6 md:gap-10">
                 <img src="https://amatti.education.dz/assets/img/logo_white.png" 
                      alt="شعار وزارة التربية الوطنية" 
                      class="h-12 w-auto object-contain"
                      onerror="this.onerror=null; this.src='https://placehold.co/120x50/0066b2/ffffff?text=التربية+الوطنية';">
+                <span class="hidden sm:block self-stretch w-px bg-white/40 my-1" aria-hidden="true"></span>
                 <div class="flex flex-col leading-tight">
                     <span class="text-sm md:text-base font-bold">مديرية التربية للجزائر غرب</span>
                     <span class="text-xs md:text-sm font-semibold text-blue-100">متوسطة الشهيد خالد مكاوي (سطاوالي)</span>
@@ -675,13 +643,17 @@
                 <span class="bg-emerald-800 px-3 py-1.5 flex items-center gap-1.5" title="حماية بيانات المنصة مفعّلة">
                     <i class="fa-solid fa-shield-halved text-emerald-300"></i> حماية البيانات
                 </span>
+                <button onclick="triggerAction('parent-notifs')" id="headerNotifBtn" class="square-btn relative bg-orange-500 hover:bg-orange-600 text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1.5" title="إشعارات أولياء التلاميذ">
+                    <i class="fa-solid fa-bell"></i> إشعارات الأولياء
+                    <span id="headerNotifBadge" class="hidden absolute -top-2 -left-2 bg-red-600 text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 flex items-center justify-center" style="border-radius:9999px;">0</span>
+                </button>
                 <button onclick="openAccountDBModal()" class="square-btn bg-edu-darkblue hover:bg-blue-900 text-white px-3 py-1.5 flex items-center gap-1.5 border-0">
                     <i class="fa-solid fa-user-gear text-yellow-300"></i> حساب المؤسسة
                 </button>
                 <button onclick="exportFullBackup()" class="square-btn bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1.5" title="تصدير نسخة احتياطية كاملة — احفظها على جهازك">
                     <i class="fa-solid fa-database"></i> نسخة احتياطية
                 </button>
-                <label class="square-btn bg-teal-700 hover:bg-teal-800 text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer" title="استيراد نسخة احتياطية سابقة">
+                <label class="square-btn bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer" title="استيراد نسخة احتياطية سابقة">
                     <i class="fa-solid fa-file-import"></i> استعادة
                     <input type="file" accept=".json,application/json" class="hidden" onchange="importFullBackup(event)">
                 </label>
@@ -706,11 +678,11 @@
 
             <!-- Top Action Navigation Buttons -->
             <div class="flex flex-wrap justify-start items-center gap-2 mb-6">
-                <button onclick="openStructuresModal()" class="square-btn bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 text-sm font-bold shadow-sm transition flex items-center gap-2">
+                <button onclick="openStructuresModal()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-sm font-bold shadow-sm transition flex items-center gap-2">
                     <i class="fa-solid fa-building-circle-check"></i>
                     تسيير الهياكل
                 </button>
-                <button onclick="navigateTo('parents')" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-sm font-bold shadow-sm transition flex items-center gap-2">
+                <button onclick="navigateTo('parents')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-bold shadow-sm transition flex items-center gap-2">
                     <i class="fa-solid fa-users-rectangle"></i>
                     فضاء أولياء التلاميذ
                 </button>
@@ -740,23 +712,23 @@
                         <i class="fa-solid fa-calendar-days"></i>
                         التوزيعات السنوية <span class="js-year">2026-2027</span>
                     </button>
-                    <button onclick="openOfficialDoc('المناهج الدراسية')" class="square-btn bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
+                    <button onclick="openOfficialDoc('المناهج الدراسية')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-book-open"></i>
                         المناهج الدراسية
                     </button>
-                    <button onclick="openOfficialDoc('القانون الأساسي للتربية')" class="square-btn bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
+                    <button onclick="openOfficialDoc('القانون الأساسي للتربية')" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-scale-balanced"></i>
                         القانون الأساسي للتربية
                     </button>
-                    <button onclick="openOfficialDoc('تعهد ميثاق الأخلاقيات')" class="square-btn bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
+                    <button onclick="openOfficialDoc('تعهد ميثاق الأخلاقيات')" class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-handshake"></i>
                         تعهد ميثاق الأخلاقيات
                     </button>
-                    <button onclick="openStruckStudentsModal()" class="square-btn bg-slate-800 hover:bg-black text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
+                    <button onclick="openStruckStudentsModal()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-user-slash"></i>
                         التلاميذ المشطوبين
                     </button>
-                    <button onclick="navigateTo('general-stats')" class="square-btn bg-cyan-700 hover:bg-cyan-800 text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
+                    <button onclick="navigateTo('general-stats')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-chart-pie"></i>
                         الإحصائيات العامة
                     </button>
@@ -838,7 +810,7 @@
                         <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
                             <i class="fa-solid fa-users-gear"></i> تسيير المستخدمين
                         </h2>
-                        <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-4 py-2 text-xs font-bold">
+                        <button onclick="navigateTo('home')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-xs font-bold">
                             <i class="fa-solid fa-house"></i> الرئيسية
                         </button>
                     </div>
@@ -867,7 +839,7 @@
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">التعريف الوطني</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-id-card"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-red-500 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
                         </div>
                         <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm border border-slate-200 cursor-pointer" onclick="triggerAction('installation')">
                             <div class="flex justify-between items-start">
@@ -878,7 +850,7 @@
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">عملية الإدماج</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-list-check"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-red-500 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
                         </div>
                         <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm border border-slate-200 cursor-pointer" onclick="triggerAction('absences')">
                             <div class="flex justify-between items-start">
@@ -889,23 +861,23 @@
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">الخدمات الاجتماعية</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-handshake"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-red-500 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">منحة المردودية</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-list-ol"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-red-500 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">الانتماء النقابي</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-users-between-lines"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-red-500 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">قوائم التأهيل</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-rectangle-list"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-red-500 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
                         </div>
                         <div class="square-card bg-slate-200 p-4 flex flex-col justify-between h-44 opacity-60 cursor-not-allowed border border-slate-300">
                             <div class="flex justify-between items-start"><h3 class="font-bold text-slate-500">الامتحانات المهنية</h3><div class="w-12 h-12 rounded-full bg-slate-400 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-graduation-cap"></i></div></div>
-                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-slate-400 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
+                            <div class="mt-auto"><button disabled class="square-btn px-6 py-1.5 bg-red-500 text-white font-bold text-xs"><i class="fa-solid fa-lock"></i> مغلقة</button></div>
                         </div>
                     </div>
                 </div>
@@ -925,6 +897,10 @@
                             </button>
 <button onclick="openStaffEditor('')" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-user-plus"></i> إضافة موظف</button>
 <button onclick="exportStaffExcel()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-export"></i> تصدير بيانات الموظفين</button>
+<button onclick="printStaffList('teachers')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-print"></i> طباعة القائمة الاسمية للأساتذة</button>
+<button onclick="printStaffList('employees')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-print"></i> طباعة القائمة الاسمية للموظفين</button>
+<button onclick="printStaffList('admins')" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-print"></i> طباعة القائمة الاسمية للإداريين</button>
+
 <button onclick="deleteAllTeachers()" class="square-btn bg-orange-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-user-slash"></i> حذف جميع الأساتذة</button>
 <button onclick="deleteAllStaff()" class="square-btn bg-red-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-trash-can"></i> حذف جميع الموظفين</button>
                         </div>
@@ -1001,11 +977,11 @@
                             عرض 0 - 0 من أصل 0 مستخدم
                         </span>
                         <div class="flex items-center space-x-2 space-x-reverse">
-                            <button id="btnPrev" onclick="prevPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnPrev" onclick="prevPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 <i class="fa-solid fa-chevron-right ml-1"></i> السابق
                             </button>
                             <span id="pageIndicator" class="text-xs font-bold bg-edu-blue text-white px-3 py-1.5">1 / 1</span>
-                            <button id="btnNext" onclick="nextPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnNext" onclick="nextPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 التالي <i class="fa-solid fa-chevron-left mr-1"></i>
                             </button>
                         </div>
@@ -1023,7 +999,7 @@
                         <h2 class="text-lg md:text-xl font-bold text-edu-blue flex items-center gap-2">
                             <i class="fa-solid fa-graduation-cap"></i> فضاء التمدرس
                         </h2>
-                        <p class="text-xs text-slate-600 mt-2 border-t border-slate-200 pt-2">الأيقونات المفعّلة فقط: الدخول المدرسي · إسناد المواد · التمدرس بالأرقام</p>
+                        <p class="text-xs text-slate-600 mt-2 border-t border-slate-200 pt-2">الأيقونات المفعّلة فقط: الدخول المدرسي · إسناد المواد · التمدرس بالأرقام · إشعارات أولياء التلاميذ</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
@@ -1071,6 +1047,23 @@
                             </div>
                             <div class="mt-auto">
                                 <button onclick="triggerAction('numbers')" class="square-btn w-auto px-6 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white font-bold text-xs shadow transition flex items-center gap-1">
+                                    <i class="fa-solid fa-right-to-bracket"></i> الدخول
+                                </button>
+                            </div>
+                        </div>
+
+                        
+                        <!-- إشعارات أولياء التلاميذ -->
+                        <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md relative">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-slate-800 text-base">إشعارات أولياء التلاميذ</h3>
+                                <div class="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center text-xl shadow relative">
+                                    <i class="fa-solid fa-bell"></i>
+                                    <span id="schoolingNotifCount" class="hidden absolute -top-1 -left-1 bg-red-600 text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 flex items-center justify-center" style="border-radius:9999px;">0</span>
+                                </div>
+                            </div>
+                            <div class="mt-auto">
+                                <button onclick="triggerAction('parent-notifs')" class="square-btn w-auto px-6 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white font-bold text-xs shadow transition flex items-center gap-1">
                                     <i class="fa-solid fa-right-to-bracket"></i> الدخول
                                 </button>
                             </div>
@@ -1137,7 +1130,7 @@
                             </div>
                             <div class="flex justify-between items-start pt-1">
                                 <h3 class="font-bold text-slate-800 text-base">متابعة الدخول المدرسي الجديد</h3>
-                                <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl shadow">
+                                <div class="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center text-xl shadow">
                                     <i class="fa-solid fa-clipboard-list"></i>
                                 </div>
                             </div>
@@ -1197,7 +1190,7 @@
                         </h2>
                         <div class="flex items-center gap-2 flex-wrap">
                             <select id="numbersYearSelect" onchange="switchSchoolYear(this.value)" class="text-xs p-2 bg-white border border-slate-300" style="border-radius:0;"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select>
-                            <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold flex items-center gap-2">
+                            <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-xmark"></i> العودة
                             </button>
                         </div>
@@ -1307,16 +1300,16 @@
                             <button onclick="setTimetableMode('student')" id="btnTtStudent" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-user-graduate"></i> جدول التلميذ
                             </button>
-                            <button onclick="setTimetableMode('teacher')" id="btnTtTeacher" class="square-btn bg-slate-400 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="setTimetableMode('teacher')" id="btnTtTeacher" class="square-btn bg-red-500 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-chalkboard-user"></i> جدول الأستاذ
                             </button>
                             <button onclick="generateTimetable()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> توليد الجداول
                             </button>
-                            <button onclick="printTimetable()" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="printTimetable()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-print"></i> طباعة
                             </button>
-                            <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-4 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-xmark"></i> العودة
                             </button>
                         </div>
@@ -1388,11 +1381,11 @@
                             </h2>
                             <p class="text-xs text-slate-500 mt-1 border-t border-slate-200 pt-1">استيراد التلاميذ (حفظ نهائي تلقائي) · التصفية حسب المستوى والفوج · التفويج الآلي · تعديل البيانات · طباعة القوائم والشهادات</p>
                         </div>
-                        <div class="flex items-center gap-2 flex-wrap">
+                        <div class="entry-list-only flex items-center gap-2 flex-wrap">
                             <button onclick="autoAssignGroups()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-robot"></i> التفويج الآلي
                             </button>
-                            <button id="btnEntryCancel" onclick="entryCancelChanges()" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-1 disabled:opacity-50" title="التراجع عن آخر العمليات غير المؤكدة">
+                            <button id="btnEntryCancel" onclick="entryCancelChanges()" class="square-btn bg-red-500 hover:bg-red-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-1 disabled:opacity-50" title="التراجع عن آخر العمليات غير المؤكدة">
                                 <i class="fa-solid fa-xmark"></i> إلغاء
                             </button>
                             <button onclick="deleteAllStudents()" class="square-btn bg-red-700 hover:bg-red-800 text-white px-3 py-2 text-xs font-bold flex items-center gap-1" title="حذف جميع التلاميذ من القائمة">
@@ -1404,6 +1397,17 @@
                             </button>
                         </div>
                     </div>
+
+                    
+                    <!-- تبويبات الدخول المدرسي -->
+                    <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
+                        <button type="button" id="entryTabBtn_list" onclick="switchEntryTab('list')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-list ml-1"></i> قائمة التلاميذ</button>
+                        <button type="button" id="entryTabBtn_files" onclick="switchEntryTab('files')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-folder-open ml-1"></i> ملفات التلاميذ</button>
+                        <button type="button" id="entryTabBtn_exc" onclick="switchEntryTab('exc')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-gavel ml-1"></i> المجلس الاستثنائي</button>
+                        <button type="button" id="entryTabBtn_struck" onclick="switchEntryTab('struck')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-user-slash ml-1"></i> المشطوبين</button>
+                    </div>
+
+                    <div id="entryPanel_list">
 
                     <!-- قوائم التصفية الاختيارية — نافذة زرقاء باهتة بدون حدود — موسّعة وواضحة -->
                     <div class="bg-blue-50 p-4 mb-4 grid grid-cols-1 md:grid-cols-3 gap-4" style="border:none !important; box-shadow:none !important; outline:none !important;">
@@ -1480,22 +1484,156 @@
                             عرض 0 - 0 من أصل 0 تلميذ
                         </span>
                         <div class="flex items-center space-x-2 space-x-reverse">
-                            <button id="btnPrevStudents" onclick="prevStudentsPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnPrevStudents" onclick="prevStudentsPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 <i class="fa-solid fa-chevron-right ml-1"></i> السابق
                             </button>
                             <span id="studentsPageIndicator" class="text-xs font-bold bg-edu-blue text-white px-3 py-1.5">1 / 1</span>
-                            <button id="btnNextStudents" onclick="nextStudentsPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnNextStudents" onclick="nextStudentsPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 التالي <i class="fa-solid fa-chevron-left mr-1"></i>
                             </button>
                         </div>
                     </div>
 
+                    
+                    </div><!-- /entryPanel_list -->
+
+                    <!-- تبويب: ملفات التلاميذ -->
+                    <div id="entryPanel_files" class="hidden">
+                        <div class="bg-blue-50 p-4 mb-4 grid grid-cols-1 md:grid-cols-4 gap-3" style="border:none;">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-800 mb-1">المستوى</label>
+                                <select id="sfLevel" onchange="sfOnLevel()" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;">
+                                    <option value="">-- كل المستويات --</option><option value="أولى">أولى</option><option value="ثانية">ثانية</option><option value="ثالثة">ثالثة</option><option value="رابعة">رابعة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-800 mb-1">الفوج</label>
+                                <select id="sfGroup" onchange="sfFilter()" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;">
+                                    <option value="">-- كل الأفواج --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-800 mb-1">حالة الملف</label>
+                                <select id="sfStatus" onchange="sfFilter()" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;">
+                                    <option value="">-- الكل --</option><option value="complete">ملفات كاملة</option><option value="incomplete">ملفات ناقصة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-800 mb-1">بحث</label>
+                                <input id="sfSearch" type="text" onkeyup="sfFilter()" placeholder="اللقب أو الاسم أو رقم التعريف..." class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div id="sfStats" class="flex flex-wrap gap-2 text-xs"></div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="sfPrintMissing()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-print"></i> طباعة قائمة النقص</button>
+                                <button onclick="sfExport()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-slate-200 p-2 overflow-x-auto">
+                            <table class="w-full text-right text-xs border-collapse">
+                                <thead id="sfHead"></thead>
+                                <tbody id="sfBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 pt-3 border-t border-slate-200 gap-3">
+                            <span id="sfInfo" class="text-xs font-semibold text-slate-600">عرض 0 - 0 من أصل 0 تلميذ</span>
+                            <div class="flex items-center space-x-2 space-x-reverse">
+                                <button id="sfPrev" onclick="sfPrevPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold disabled:opacity-50"><i class="fa-solid fa-chevron-right ml-1"></i> السابق</button>
+                                <span id="sfPageInd" class="text-xs font-bold bg-edu-blue text-white px-3 py-1.5">1 / 1</span>
+                                <button id="sfNext" onclick="sfNextPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold disabled:opacity-50">التالي <i class="fa-solid fa-chevron-left mr-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تبويب: المجلس الاستثنائي -->
+                    <div id="entryPanel_exc" class="hidden">
+                        <div class="bg-orange-50 border border-orange-200 p-3 mb-4 text-xs text-slate-700">
+                            يُسجَّل في هذا التبويب كل قرار استثنائي يخص تلميذاً (قبول استثنائي، إعادة إدماج تلميذ مشطوب، تغيير الفوج، إعادة السنة ...) مع إمكانية طباعة القرار الفردي أو محضر المجلس.
+                        </div>
+                        <div class="bg-blue-50 p-4 mb-4 grid grid-cols-1 md:grid-cols-4 gap-3" style="border:none;">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-800 mb-1">تاريخ الانعقاد</label>
+                                <input id="ecDate" type="date" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-800 mb-1">التلميذ(ة)</label>
+                                <input id="ecStudent" list="ecStudentList" placeholder="ابحث برقم التعريف أو الاسم..." class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;" autocomplete="off">
+                                <datalist id="ecStudentList"></datalist>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-800 mb-1">القرار</label>
+                                <select id="ecDecision" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;"></select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-800 mb-1">موضوع الحالة</label>
+                                <select id="ecCase" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;"></select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-800 mb-1">ملاحظات / تسبيب القرار</label>
+                                <input id="ecNotes" type="text" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;" placeholder="اختياري">
+                            </div>
+                            <div class="md:col-span-4">
+                                <button onclick="ecAdd()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-plus"></i> تسجيل القرار</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <select id="ecFilter" onchange="ecRender()" class="text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;">
+                                    <option value="">كل القرارات</option><option>موافقة</option><option>رفض</option><option>تأجيل</option>
+                                </select>
+                                <span id="ecStats" class="text-xs font-bold text-slate-600"></span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="ecPrintMinutes()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-print"></i> طباعة المحضر</button>
+                                <button onclick="ecExport()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-slate-200 p-2 overflow-x-auto">
+                            <table class="w-full text-right text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 border-b-2 border-slate-300">
+                                        <th class="p-2 border text-center">ر.ت</th><th class="p-2 border">التاريخ</th><th class="p-2 border">التلميذ(ة)</th><th class="p-2 border">القسم</th>
+                                        <th class="p-2 border">موضوع الحالة</th><th class="p-2 border text-center">القرار</th><th class="p-2 border">ملاحظات</th><th class="p-2 border text-center">عمليات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ecBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- تبويب: المشطوبين -->
+                    <div id="entryPanel_struck" class="hidden">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <input id="esSearch" type="text" onkeyup="esRender()" placeholder="بحث: اللقب أو الاسم أو رقم التعريف..." class="text-xs p-2 bg-white border border-slate-300 w-64" style="border-radius:0;">
+                                <span id="esStats" class="text-xs font-bold text-slate-600"></span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="esPrintList()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-print"></i> طباعة القائمة</button>
+                                <button onclick="esExport()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-slate-200 p-2 overflow-x-auto">
+                            <table class="w-full text-right text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 border-b-2 border-slate-300">
+                                        <th class="p-2.5 border">رقم التعريف</th><th class="p-2.5 border">اللقب</th><th class="p-2.5 border">الاسم</th><th class="p-2.5 border">الجنس</th>
+                                        <th class="p-2.5 border">تاريخ الميلاد</th><th class="p-2.5 border">المستوى</th><th class="p-2.5 border text-center">الفوج</th><th class="p-2.5 border">تاريخ الشطب</th><th class="p-2.5 border text-center">عمليات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="esBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
                     <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end gap-3 flex-wrap">
-                        <button onclick="printNominalList()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
+                        <button onclick="printNominalList()" class="entry-list-only square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-print"></i> طباعة القوائم الاسمية
                         </button>
-                        <span class="text-[11px] text-emerald-700 font-bold flex items-center gap-1 ml-auto"><i class="fa-solid fa-circle-check"></i> الحفظ تلقائي ونهائي بمجرد الاستيراد وعند كل تعديل</span>
-                        <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold flex items-center gap-2">
+                        <span class="entry-list-only text-[11px] text-emerald-700 font-bold flex items-center gap-1 ml-auto"><i class="fa-solid fa-circle-check"></i> الحفظ تلقائي ونهائي بمجرد الاستيراد وعند كل تعديل</span>
+                        <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-arrow-right"></i> رجوع
                         </button>
                         <button onclick="navigateTo('home')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
@@ -1519,16 +1657,16 @@
                             <button onclick="printCandidatesList()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-print"></i> طباعة القائمة الاسمية للمترشحين
                             </button>
-                            <button onclick="printBemRegForms()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="printBemRegForms()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-print"></i> طباعة استمارات التسجيل
                             </button>
-                            <button onclick="downloadBemRegForms()" class="square-btn bg-slate-700 hover:bg-slate-800 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="downloadBemRegForms()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-download"></i> تحميل استمارات التسجيل
                             </button>
                             <button onclick="exportCandidatesExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-file-excel"></i> تصدير Excel
                             </button>
-                            <button onclick="registerAllCandidates()" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="registerAllCandidates()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-user-check"></i> تسجيل الكل
                             </button>
                             <button onclick="unregisterAllCandidates()" class="square-btn bg-red-800 hover:bg-red-900 text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
@@ -1585,18 +1723,18 @@
                     <div class="flex flex-col sm:flex-row justify-between items-center mt-4 pt-3 border-t border-slate-200 gap-3">
                         <span id="examsPaginationInfo" class="text-xs font-semibold text-slate-600">عرض 0 - 0 من أصل 0 مترشح</span>
                         <div class="flex items-center space-x-2 space-x-reverse">
-                            <button id="btnPrevExams" onclick="examsPage--;renderOfficialExams()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnPrevExams" onclick="examsPage--;renderOfficialExams()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 <i class="fa-solid fa-chevron-right ml-1"></i> السابق
                             </button>
                             <span id="examsPageIndicator" class="text-xs font-bold bg-edu-blue text-white px-3 py-1.5">1 / 1</span>
-                            <button id="btnNextExams" onclick="examsPage++;renderOfficialExams()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnNextExams" onclick="examsPage++;renderOfficialExams()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 التالي <i class="fa-solid fa-chevron-left mr-1"></i>
                             </button>
                         </div>
                     </div>
 
                     <div class="mt-5 pt-4 border-t border-slate-200 flex justify-end gap-3 flex-wrap">
-                        <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold flex items-center gap-2">
+                        <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-arrow-right"></i> رجوع
                         </button>
                         <button onclick="navigateTo('home')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
@@ -1614,7 +1752,7 @@
                             <i class="fa-solid fa-calendar-check text-amber-600"></i> حالة أول أكتوبر - من رابعة إلى أولى
                         </h2>
                         <div class="flex gap-2 flex-wrap">
-                            <button onclick="exportOctoberData()" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-1.5 text-xs font-bold flex items-center gap-1">
+                            <button onclick="exportOctoberData()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-file-excel"></i> تصدير البيانات
                             </button>
                             <button onclick="confirmRegistrationNumbers()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 text-xs font-bold flex items-center gap-1">
@@ -1649,11 +1787,11 @@
                             عرض 0 - 0 من أصل 0 تلميذ
                         </span>
                         <div class="flex items-center space-x-2 space-x-reverse">
-                            <button id="btnPrevOctober" onclick="prevOctoberPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnPrevOctober" onclick="prevOctoberPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 <i class="fa-solid fa-chevron-right ml-1"></i> السابق
                             </button>
                             <span id="octoberPageIndicator" class="text-xs font-bold bg-edu-blue text-white px-3 py-1.5">1 / 1</span>
-                            <button id="btnNextOctober" onclick="nextOctoberPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnNextOctober" onclick="nextOctoberPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 التالي <i class="fa-solid fa-chevron-left mr-1"></i>
                             </button>
                         </div>
@@ -1666,7 +1804,7 @@
                         <button onclick="showToast('تم اعتماد حالة أول أكتوبر بنجاح'); saveToDB();" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> حفظ
                         </button>
-                        <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold flex items-center gap-2">
+                        <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-xmark"></i> إلغاء
                         </button>
                     </div>
@@ -1720,10 +1858,10 @@
                             <button onclick="openAssignModal()" class="square-btn w-full bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3">
                                 <i class="fa-solid fa-plus"></i> إسناد المواد
                             </button>
-                            <button onclick="autoAssignTeachersBySubject()" class="square-btn w-full bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3">
+                            <button onclick="autoAssignTeachersBySubject()" class="square-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> إسناد آلي للأساتذة حسب المادة
                             </button>
-                            <button onclick="addSubstituteFromSide()" class="square-btn w-full bg-white text-amber-800 px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3" style="border:2px solid #c2410c !important;">
+                            <button onclick="addSubstituteFromSide()" class="square-btn w-full bg-white text-orange-800 px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3" style="border:2px solid #c2410c !important;">
                                 <i class="fa-solid fa-user-plus"></i> إضافة استخلاف / تكملة نصاب
                             </button>
                             <input type="file" id="assignTeachersExcelInput" accept=".csv,.xlsx,.xls" class="hidden" onchange="importAssignedTeachers(event)">
@@ -1733,13 +1871,17 @@
                             <button onclick="clearAllAssignments()" class="square-btn w-full bg-red-600 hover:bg-red-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1">
                                 <i class="fa-solid fa-trash-can"></i> إلغاء الإسناد الكلي للأساتذة
                             </button>
+<button onclick="printAssignedTeachers()" class="square-btn w-full bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mt-3">
+<i class="fa-solid fa-print"></i> طباعة القائمة الاسمية للأساتذة المسندين
+</button>
+
                             <div class="mt-3 pt-3 border-t border-slate-200">
                                 <label class="block text-xs font-bold text-slate-700 mb-1">تصفية حسب المستوى</label>
                                 <select id="assignFLevel" onchange="onAssignFilter()" class="w-full text-xs p-2 border border-slate-300 bg-white mb-2" style="border-radius:0"><option value="">-- كل المستويات --</option><option value="أولى">أولى</option><option value="ثانية">ثانية</option><option value="ثالثة">ثالثة</option><option value="رابعة">رابعة</option></select>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">تصفية حسب الفوج التربوي</label>
                                 <select id="assignFGroup" onchange="onAssignFilter()" class="w-full text-xs p-2 border border-slate-300 bg-white mb-3" style="border-radius:0"><option value="">-- الفوج --</option></select>
                                 <button onclick="downloadBookingLists()" class="square-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 mb-2"><i class="fa-solid fa-file-excel"></i> تحميل قوائم الحجز (Excel)</button>
-                                <button onclick="exportBemTeachersList()" class="square-btn w-full bg-teal-700 hover:bg-teal-800 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> تصدير قائمة الأساتذة للامتحانات الرسمية (BEM)</button>
+                                <button onclick="exportBemTeachersList()" class="square-btn w-full bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> تصدير قائمة الأساتذة للامتحانات الرسمية (BEM)</button>
                             </div>
                         </div>
 
@@ -1822,7 +1964,7 @@
                                 </select>
                             </div>
                             <div class="flex items-end gap-2 flex-wrap">
-                                <button onclick="applyFullExemption()" class="square-btn flex-1 bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 text-xs font-bold flex items-center justify-center gap-2">
+                                <button onclick="applyFullExemption()" class="square-btn flex-1 bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold flex items-center justify-center gap-2">
                                     <i class="fa-solid fa-ban"></i> اعفاء كلي
                                 </button>
                                 <button onclick="cancelFullExemption()" class="square-btn flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold flex items-center justify-center gap-2">
@@ -1855,7 +1997,7 @@
                         <button onclick="saveToDB(); showToast('تم حفظ إسناد المواد لجميع الأساتذة')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> حفظ
                         </button>
-                        <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold flex items-center gap-2">
+                        <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-xmark"></i> إلغاء
                         </button>
                         <button onclick="navigateTo('home')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
@@ -1874,7 +2016,7 @@
                             <i class="fa-solid fa-user-check"></i> المواظبة المدرسية — غيابات التلاميذ والشطب
                         </h2>
                         <div class="flex gap-2 flex-wrap">
-                            <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-4 py-2 text-xs font-bold flex items-center gap-1">
+                            <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-xmark"></i> العودة
                             </button>
                         </div>
@@ -1916,10 +2058,10 @@
                         <button onclick="saveSelectedAbsences()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                             <i class="fa-solid fa-floppy-disk"></i> تسجيل الغيابات المحددة
                         </button>
-                        <button onclick="printAttendanceList()" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                        <button onclick="printAttendanceList()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                             <i class="fa-solid fa-print"></i> طباعة قائمة الغيابات
                         </button>
-                        <button onclick="openStruckStudentsModal()" class="square-btn bg-slate-800 hover:bg-black text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                        <button onclick="openStruckStudentsModal()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                             <i class="fa-solid fa-user-slash"></i> التلاميذ المشطوبين
                         </button>
                     </div>
@@ -1974,7 +2116,7 @@
                         </h2>
                         <div class="flex items-center gap-2 flex-wrap">
                             <select id="gsYearSelect" onchange="switchSchoolYear(this.value)" class="text-xs p-2 bg-white border border-slate-300" style="border-radius:0;"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select>
-                            <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold flex items-center gap-2">
+                            <button onclick="navigateTo('home')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-house"></i> الرئيسية
                             </button>
                         </div>
@@ -2057,11 +2199,11 @@
                     <div id="gbP1">
                         <div class="flex flex-wrap gap-2 mb-4">
                             <input type="file" id="gbFile" accept=".xlsx,.xls,.csv" class="hidden" onchange="gbImport(event)">
-                            <button onclick="document.getElementById('gbFile').click()" class="square-btn bg-teal-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-import"></i> استيراد نقاط التلاميذ</button>
+                            <button onclick="document.getElementById('gbFile').click()" class="square-btn bg-emerald-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-import"></i> استيراد نقاط التلاميذ</button>
                             <button onclick="gbExport()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
-                            <button onclick="gbPrint()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة وثيقة المراقبة</button>
-                            <button onclick="gbDownloadMonitor()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-download"></i> تحميل وثيقة المراقبة</button>
-                            <button onclick="gbExemptAll()" class="square-btn bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-ban"></i> إعفاء الكل</button>
+                            <button onclick="gbPrint()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة وثيقة المراقبة</button>
+                            <button onclick="gbDownloadMonitor()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-download"></i> تحميل وثيقة المراقبة</button>
+                            <button onclick="gbExemptAll()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-ban"></i> إعفاء الكل</button>
                         </div>
                         <div class="overflow-x-auto border border-slate-300"><table class="w-full text-xs text-right border-collapse">
                             <thead><tr class="bg-slate-100"><th class="border p-2">ر</th><th class="border p-2">رقم التعريف</th><th class="border p-2">اللقب</th><th class="border p-2">الاسم</th><th class="border p-2">تاريخ الميلاد</th><th class="border p-2">التقييم المستمر /20</th><th class="border p-2">معدل الفروض /20</th><th class="border p-2">الاختبار /20</th><th class="border p-2">المعدل</th><th class="border p-2">التقديرات</th></tr></thead>
@@ -2071,11 +2213,11 @@
                     <div id="gbP2" class="hidden" style="max-width:100%;overflow:hidden;">
                         <div class="bg-white border border-slate-300 p-3" style="max-width:100%;overflow:hidden;box-sizing:border-box;">
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <button onclick="gbCoefs()" class="square-btn bg-amber-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-scale-balanced"></i> معاملات المواد</button>
+                                <button onclick="gbCoefs()" class="square-btn bg-orange-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-scale-balanced"></i> معاملات المواد</button>
                                 <button onclick="gbAutoCouncilDecisions()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-wand-magic-sparkles"></i> حجز قرار المجلس آلياً</button>
-                                <button onclick="gbAutoCouncilNotes()" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-comment-dots"></i> حجز الملاحظات آلياً</button>
-                                <button onclick="exportCouncilResultsExcel()" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير النتائج العامة</button>
-                                <button onclick="gbPrintCouncil()" class="square-btn bg-slate-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة قرارات المجلس</button>
+                                <button onclick="gbAutoCouncilNotes()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-comment-dots"></i> حجز الملاحظات آلياً</button>
+                                <button onclick="exportCouncilResultsExcel()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير النتائج العامة</button>
+                                <button onclick="gbPrintCouncil()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة قرارات المجلس</button>
                                 <button onclick="announceResultsToParents()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2 shadow-sm" style="background:#b91c1c;">
                                     <i class="fa-solid fa-bullhorn"></i> إعلان النتائج في فضاء الأولياء
                                 </button>
@@ -2103,10 +2245,10 @@
                                 <button onclick="gbAutoFinalDecisions()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                     <i class="fa-solid fa-magic"></i> قرار آلي حسب المعدل
                                 </button>
-                                <button onclick="gbPrintFinal()" class="square-btn bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                <button onclick="gbPrintFinal()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                     <i class="fa-solid fa-print"></i> طباعة
                                 </button>
-                                <button onclick="exportFinalDecisionsExcel()" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                <button onclick="exportFinalDecisionsExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                     <i class="fa-solid fa-file-excel"></i> تصدير Excel
                                 </button>
                             </div>
@@ -2232,7 +2374,7 @@
                         </div>
                     </div>
 
-                    <div class="flex justify-end mt-4"><button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold">العودة</button></div>
+                    <div class="flex justify-end mt-4"><button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 text-xs font-bold">العودة</button></div>
                 </div>
             </div>
 
@@ -2318,7 +2460,7 @@
                         <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
                             <i class="fa-solid fa-right-left text-emerald-600"></i> متابعة التحويلات — الوافدون
                         </h2>
-                        <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">
+                        <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 text-xs font-bold">
                             <i class="fa-solid fa-xmark"></i> العودة
                         </button>
                     </div>
@@ -2379,7 +2521,7 @@
                             <button onclick="trfConfirmDecision()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-sm font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-check"></i> تأكيد
                             </button>
-                            <button onclick="closeTransferModal()" class="square-btn bg-slate-400 hover:bg-slate-500 text-white px-6 py-2.5 text-sm font-bold flex items-center gap-2">
+                            <button onclick="closeTransferModal()" class="square-btn bg-red-500 hover:bg-red-600 text-white px-6 py-2.5 text-sm font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-xmark"></i> إلغاء
                             </button>
                         </div>
@@ -2424,11 +2566,11 @@
                     <div class="flex flex-col sm:flex-row justify-between items-center mt-4 pt-3 border-t border-slate-200 gap-3">
                         <span id="parentsPaginationInfo" class="text-xs font-semibold text-slate-600">عرض 0 - 0 من أصل 0</span>
                         <div class="flex items-center space-x-2 space-x-reverse">
-                            <button id="btnPrevParents" onclick="prevParentsPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnPrevParents" onclick="prevParentsPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 <i class="fa-solid fa-chevron-right ml-1"></i> السابق
                             </button>
                             <span id="parentsPageIndicator" class="text-xs font-bold bg-edu-blue text-white px-3 py-1.5">1 / 1</span>
-                            <button id="btnNextParents" onclick="nextParentsPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition disabled:opacity-50">
+                            <button id="btnNextParents" onclick="nextParentsPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold transition disabled:opacity-50">
                                 التالي <i class="fa-solid fa-chevron-left mr-1"></i>
                             </button>
                         </div>
@@ -2436,14 +2578,14 @@
 
                     <div id="parentsResultsBanner" class="hidden mb-4 p-3 bg-red-50 border border-red-300 text-red-800 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
                         <span id="parentsResultsText"><i class="fa-solid fa-bullhorn ml-1"></i> تم إعلان نتائج مجالس الأقسام في فضاء الأولياء</span>
-                        <button onclick="revokeResultsAnnouncement()" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-3 py-1.5 text-[11px] font-bold">إلغاء الإعلان</button>
+                        <button onclick="revokeResultsAnnouncement()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-3 py-1.5 text-[11px] font-bold">إلغاء الإعلان</button>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
                         <div class="flex flex-wrap gap-2">
                             <button onclick="activateAllStudentAccounts()" class="square-btn bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-user-check"></i> تفعيل كل حسابات التلاميذ
                             </button>
-                            <button onclick="deactivateAllStudentAccounts()" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
+                            <button onclick="deactivateAllStudentAccounts()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-user-slash"></i> تعطيل الكل
                             </button>
                         </div>
@@ -2451,7 +2593,7 @@
                             <button onclick="saveToDB(); showToast('تم حفظ التغييرات على حسابات الأولياء')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-floppy-disk"></i> حفظ
                             </button>
-                            <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold flex items-center gap-2">
+                            <button onclick="navigateTo('home')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-xmark"></i> إلغاء
                             </button>
                         </div>
@@ -2488,7 +2630,7 @@
                                     <i class="fa-solid fa-check"></i> تأكيد التفعيل
                                 </button>
                                 <div class="or-circle">or</div>
-                                <button onclick="closeParentActivateModal()" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
+                                <button onclick="closeParentActivateModal()" class="square-btn bg-red-500 hover:bg-red-600 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
                                     <i class="fa-solid fa-xmark"></i> إلغاء
                                 </button>
                             </div>
@@ -2504,7 +2646,7 @@
                         <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
                             <i class="fa-solid fa-user-clock"></i> متابعة وتسجيل غيابات المستخدمين — <span class="js-year">2026-2027</span>
                         </h2>
-                        <button onclick="navigateTo('users-hub')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-4 py-2 text-xs font-bold"><i class="fa-solid fa-xmark"></i> العودة</button>
+                        <button onclick="navigateTo('users-hub')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-xmark"></i> العودة</button>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 bg-slate-50 p-4 border border-slate-200">
@@ -2538,7 +2680,7 @@
                     <div class="flex flex-wrap items-end gap-3 mb-3">
                         <div><label class="block text-xs font-bold mb-1">تصفية حسب الموظف</label><select id="absFilterUser" onchange="renderUserAbsences()" class="text-xs p-2 border bg-white" style="min-width:200px"></select></div>
                         <div><label class="block text-xs font-bold mb-1">تصفية حسب الشهر</label><input type="month" id="absFilterMonth" onchange="renderUserAbsences()" class="text-xs p-2 border bg-white"></div>
-                        <button onclick="document.getElementById('absFilterUser').value='';document.getElementById('absFilterMonth').value='';renderUserAbsences()" class="square-btn bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-2 text-xs font-bold">إلغاء التصفية</button>
+                        <button onclick="document.getElementById('absFilterUser').value='';document.getElementById('absFilterMonth').value='';renderUserAbsences()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold">إلغاء التصفية</button>
                     </div>
                     <div id="absStats" class="grid grid-cols-3 gap-3 mb-4"></div>
 
@@ -2602,7 +2744,7 @@
                     </div>
 
                     <div class="mt-4 flex justify-end">
-                        <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">
+                        <button onclick="navigateTo('home')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 text-xs font-bold">
                             العودة للرئيسية
                         </button>
                     </div>
@@ -2648,7 +2790,7 @@
                         <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
                             <i class="fa-solid fa-file-signature text-emerald-600"></i> محاضر التنصيب
                         </h2>
-                        <button onclick="navigateTo('users-hub')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">العودة</button>
+                        <button onclick="navigateTo('users-hub')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 text-xs font-bold">العودة</button>
                     </div>
 
                     <!-- تبويبات أنواع المحاضر -->
@@ -2694,11 +2836,11 @@
                     <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                         <span id="instPageInfo" class="text-xs font-semibold text-slate-600">عرض 0 - 0 من أصل 0</span>
                         <div class="flex items-center gap-2">
-                            <button id="instBtnPrev" onclick="instPrevPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold disabled:opacity-50">
+                            <button id="instBtnPrev" onclick="instPrevPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold disabled:opacity-50">
                                 <i class="fa-solid fa-chevron-right ml-1"></i> السابق
                             </button>
                             <span id="instPageIndicator" class="text-xs font-bold bg-edu-blue text-white px-3 py-1.5">1 / 1</span>
-                            <button id="instBtnNext" onclick="instNextPage()" class="square-btn px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold disabled:opacity-50">
+                            <button id="instBtnNext" onclick="instNextPage()" class="square-btn px-4 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white text-xs font-bold disabled:opacity-50">
                                 التالي <i class="fa-solid fa-chevron-left mr-1"></i>
                             </button>
                         </div>
@@ -2740,15 +2882,15 @@
                                     <i class="fa-solid fa-users"></i>
                                     حجز عدد الأفواج لمستوى أولى متوسط
                                 </button>
-                                <button onclick="openGroupsModal('ثانية')" class="square-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-3 text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
+                                <button onclick="openGroupsModal('ثانية')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
                                     <i class="fa-solid fa-users"></i>
                                     حجز عدد الأفواج للثانية متوسط
                                 </button>
-                                <button onclick="openGroupsModal('ثالثة')" class="square-btn bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-3 text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
+                                <button onclick="openGroupsModal('ثالثة')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-3 text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
                                     <i class="fa-solid fa-users"></i>
                                     حجز عدد الأفواج للثالثة متوسط
                                 </button>
-                                <button onclick="openGroupsModal('رابعة')" class="square-btn bg-sky-600 hover:bg-sky-700 text-white px-4 py-3 text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
+                                <button onclick="openGroupsModal('رابعة')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-3 text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
                                     <i class="fa-solid fa-users"></i>
                                     حجز عدد الأفواج للرابعة متوسط
                                 </button>
@@ -2759,7 +2901,7 @@
                             <button onclick="saveToDB(); showToast('تم حفظ الخريطة التربوية');" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-floppy-disk"></i> حفظ
                             </button>
-                            <button onclick="navigateTo('home')" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2 text-xs font-bold flex items-center gap-2">
+                            <button onclick="navigateTo('home')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-xmark"></i> إلغاء
                             </button>
                         </div>
@@ -2779,7 +2921,7 @@
                         <div class="flex gap-2 flex-wrap">
                             <button onclick="renderEntryMonitor()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-rotate"></i> تحديث</button>
                             <button onclick="navigateTo('entry')" class="square-btn bg-emerald-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-door-open"></i> الدخول المدرسي</button>
-                            <button onclick="navigateTo('schooling')" class="square-btn bg-slate-300 text-slate-800 px-4 py-2 text-xs font-bold">العودة</button>
+                            <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 text-white px-4 py-2 text-xs font-bold">العودة</button>
                         </div>
                     </div>
                     <p class="text-xs text-slate-600 mb-4">لوحة متابعة حالة استيراد التلاميذ والتفويج والتسجيل حسب المستوى والفوج للسنة الدراسية النشطة — البيانات محفوظة تلقائياً ولا تُحذف.</p>
@@ -2803,6 +2945,122 @@
                     </div>
                 </div>
             </div>
+            
+            <!-- إشعارات أولياء التلاميذ -->
+            <div id="view-parent-notifs" class="view-page hidden">
+                <div class="bg-white border border-slate-300 p-4 md:p-6">
+                    <div class="bg-orange-50 border border-orange-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
+                        <h2 class="text-lg md:text-xl font-bold text-orange-700 flex items-center gap-2">
+                            <i class="fa-solid fa-bell text-orange-500"></i> إشعارات أولياء التلاميذ
+                        </h2>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="pnStats" class="text-xs bg-orange-500 text-white px-3 py-1.5 font-bold">عدد الإشعارات المنشورة: 0</span>
+                            <button onclick="navigateTo('parents')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-users-rectangle"></i> فضاء أولياء التلاميذ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                        <!-- نموذج الإنشاء -->
+                        <div class="lg:col-span-2 bg-blue-50 p-4 space-y-3" style="border:none;">
+                            <h3 class="text-sm font-extrabold text-edu-blue flex items-center gap-2"><i class="fa-solid fa-pen-to-square"></i> إشعار جديد</h3>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">قالب جاهز</label>
+                                <select id="pnTemplate" onchange="pnTemplateChange()" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;"></select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">نوع الإشعار</label>
+                                    <select id="pnType" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">الأولوية</label>
+                                    <select id="pnPriority" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;">
+                                        <option>عادي</option><option>مهم</option><option>عاجل</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">الفئة المستهدفة</label>
+                                <select id="pnMode" onchange="pnModeChange()" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;">
+                                    <option value="all">جميع الأولياء</option>
+                                    <option value="level">أولياء تلاميذ مستوى معيّن</option>
+                                    <option value="group">أولياء تلاميذ فوج معيّن</option>
+                                    <option value="student">ولي تلميذ محدّد</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div id="pnLevelWrap" class="hidden">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">المستوى</label>
+                                    <select id="pnLevel" onchange="pnLevelChange()" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;">
+                                        <option value="">-- المستوى --</option><option>أولى</option><option>ثانية</option><option>ثالثة</option><option>رابعة</option>
+                                    </select>
+                                </div>
+                                <div id="pnGroupWrap" class="hidden">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">الفوج</label>
+                                    <select id="pnGroup" onchange="pnPreview()" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;"><option value="">-- الفوج --</option></select>
+                                </div>
+                            </div>
+                            <div id="pnStudentWrap" class="hidden">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">التلميذ(ة)</label>
+                                <input id="pnStudent" list="pnStudentList" oninput="pnPreview()" placeholder="ابحث برقم التعريف أو الاسم..." class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;" autocomplete="off">
+                                <datalist id="pnStudentList"></datalist>
+                            </div>
+                            <p id="pnRecipients" class="text-[11px] font-bold text-slate-600 bg-white p-2" style="border:1px dashed #94a3b8;">عدد المستلمين: —</p>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">عنوان الإشعار</label>
+                                <input id="pnTitle" type="text" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;" placeholder="عنوان مختصر">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">نص الإشعار</label>
+                                <textarea id="pnBody" rows="5" class="w-full text-xs p-2 bg-white" style="border:1px solid #cbd5e1;border-radius:0;" placeholder="اكتب نص الإشعار الموجّه للأولياء..."></textarea>
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <button onclick="pnSend()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> نشر الإشعار
+                                </button>
+                                <button onclick="pnCopy()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-2">
+                                    <i class="fa-solid fa-copy"></i> نسخ النص
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- السجل -->
+                        <div class="lg:col-span-3">
+                            <div class="mb-3">
+                                <input id="pnSearch" type="text" onkeyup="pnRenderHistory()" placeholder="ابحث في الإشعارات المنشورة..." class="w-full text-sm p-2.5 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue" style="border-radius:0;">
+                            </div>
+                            <div class="bg-white border border-slate-200 p-2 overflow-x-auto">
+                                <table class="w-full text-right text-xs border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-100 border-b-2 border-slate-300">
+                                            <th class="p-2 border">التاريخ</th>
+                                            <th class="p-2 border">النوع</th>
+                                            <th class="p-2 border text-center">الأولوية</th>
+                                            <th class="p-2 border">العنوان</th>
+                                            <th class="p-2 border">الفئة المستهدفة</th>
+                                            <th class="p-2 border text-center">المستلمون</th>
+                                            <th class="p-2 border text-center">عمليات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pnHistoryBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end gap-3 flex-wrap">
+                        <button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-right"></i> رجوع
+                        </button>
+                        <button onclick="navigateTo('home')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-house"></i> العودة إلى الصفحة الرئيسية
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <div id="view-info" class="view-page hidden text-center py-12">
                 <i class="fa-solid fa-circle-info text-5xl text-edu-blue mb-4"></i>
                 <h3 id="infoTitle" class="text-xl font-bold text-slate-800 mb-2"></h3>
@@ -2894,7 +3152,7 @@
                 <button onclick="saveStructures()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
                     <i class="fa-solid fa-floppy-disk"></i> حجز وحفظ
                 </button>
-                <button onclick="closeStructuresModal()" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-6 py-2.5 text-xs font-bold flex items-center gap-2">
+                <button onclick="closeStructuresModal()" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
                     <i class="fa-solid fa-xmark"></i> إلغاء
                 </button>
             </div>
@@ -2920,7 +3178,7 @@
                     <button type="button" onclick="confirmNINUpdate()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i> حفظ التحيين
                     </button>
-                    <button type="button" onclick="closeNINModal()" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">إلغاء</button>
+                    <button type="button" onclick="closeNINModal()" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 text-xs font-bold">إلغاء</button>
                 </div>
             </div>
         </div>
@@ -2969,7 +3227,7 @@
                     <button onclick="saveStrike()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i> حفظ الإشعار
                     </button>
-                    <button onclick="closeAddStrikeModal()" class="square-btn bg-slate-800 hover:bg-black text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
+                    <button onclick="closeAddStrikeModal()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                         <i class="fa-solid fa-xmark"></i> إلغاء
                     </button>
                 </div>
@@ -2988,7 +3246,7 @@
                     <button onclick="confirmDeleteStrike()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold">
                         متأكد
                     </button>
-                    <button onclick="closeDeleteConfirm()" class="square-btn bg-slate-900 hover:bg-black text-white px-6 py-2 text-xs font-bold">
+                    <button onclick="closeDeleteConfirm()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-6 py-2 text-xs font-bold">
                         إلغاء
                     </button>
                 </div>
@@ -3036,7 +3294,7 @@
                             <option value="رابعة-4">رابعة متوسط 4</option>
                         </select>
                     </div>
-                    <button onclick="addSubstituteTeacher()" class="square-btn bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1" title="إضافة أستاذ مستخلف">
+                    <button onclick="addSubstituteTeacher()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1" title="إضافة أستاذ مستخلف">
                         <i class="fa-solid fa-plus"></i> أستاذ مستخلف
                     </button>
                 </div>
@@ -3044,7 +3302,7 @@
                     <button onclick="saveAssignment()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i> حفظ الإسناد
                     </button>
-                    <button onclick="closeAssignModal()" class="square-btn bg-slate-800 hover:bg-black text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
+                    <button onclick="closeAssignModal()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                         <i class="fa-solid fa-xmark"></i> إلغاء
                     </button>
                 </div>
@@ -3129,7 +3387,7 @@
                             <i class="fa-solid fa-check"></i> حفظ المستخلف
                         </button>
                         <div class="or-circle">or</div>
-                        <button onclick="closeSubstituteModal()" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-8 py-3 text-sm font-bold flex items-center gap-2">
+                        <button onclick="closeSubstituteModal()" class="square-btn bg-red-500 hover:bg-red-600 text-white px-8 py-3 text-sm font-bold flex items-center gap-2">
                             <i class="fa-solid fa-xmark"></i> إلغاء
                         </button>
                     </div>
@@ -3163,7 +3421,7 @@
                         </button>
                         <div class="or-circle">or</div>
                         <button onclick="closeGroupsModal()" 
-                                class="square-btn flex-1 bg-slate-700 hover:bg-slate-900 text-white py-4 text-sm font-extrabold tracking-wide shadow-md transition flex items-center justify-center gap-2"
+                                class="square-btn flex-1 bg-edu-blue hover:bg-edu-darkblue text-white py-4 text-sm font-extrabold tracking-wide shadow-md transition flex items-center justify-center gap-2"
                                 style="min-height: 52px;">
                             <i class="fa-solid fa-xmark"></i>
                             إلغاء
@@ -3267,7 +3525,7 @@
                         <button onclick="saveEditStudent()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> حفظ
                         </button>
-                        <button onclick="closeEditStudentModal()" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
+                        <button onclick="closeEditStudentModal()" class="square-btn bg-red-500 hover:bg-red-600 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-xmark"></i> إلغاء
                         </button>
                     </div>
@@ -3313,7 +3571,7 @@
                         </table>
                     </div>
                     <div class="flex justify-end mt-5 pt-3 border-t border-slate-200">
-                        <button onclick="closeStruckStudentsModal()" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
+                        <button onclick="closeStruckStudentsModal()" class="square-btn bg-red-500 hover:bg-red-600 text-white px-6 py-2 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-xmark"></i> إغلاق
                         </button>
                     </div>
@@ -3329,7 +3587,7 @@
                 <h3 class="text-lg font-bold text-edu-blue">محضر تنصيب</h3>
                 <div class="flex gap-2">
                     <button onclick="window.print()" class="square-btn bg-edu-blue text-white px-4 py-1.5 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة</button>
-                    <button onclick="closeInstallationPrint()" class="square-btn bg-slate-300 px-4 py-1.5 text-xs font-bold">إغلاق</button>
+                    <button onclick="closeInstallationPrint()" class="square-btn bg-orange-500 px-4 py-1.5 text-xs font-bold">إغلاق</button>
                 </div>
             </div>
             <div id="installationPrintContent" class="print-area bg-white p-6 border border-slate-300 kufi-font">
@@ -3360,7 +3618,7 @@
                     <button onclick="saveExamReg()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-2 text-xs font-bold flex items-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i> حفظ
                     </button>
-                    <button onclick="closeExamRegModal()" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-8 py-2 text-xs font-bold flex items-center gap-2">
+                    <button onclick="closeExamRegModal()" class="square-btn bg-red-500 hover:bg-red-600 text-white px-8 py-2 text-xs font-bold flex items-center gap-2">
                         <i class="fa-solid fa-xmark"></i> إلغاء
                     </button>
                 </div>
@@ -3550,7 +3808,8 @@
         const USERS_KEY = 'edu_platform_users_v1'; // الموظفون مشتركون بين السنوات
         // المفاتيح التي تُحفظ منفصلة لكل سنة دراسية (يُضاف لها اللاحقة @السنة تلقائياً)
         const YEARLY_KEYS = ['edu_platform_db_v1', 'edu_timetable', 'edu_exemptions', 'edu_exam_guard',
-            'edu_results_announced', 'edu_grades_v1', 'edu_council_v1', 'edu_final_v1', 'edu_coef_v1'];
+            'edu_results_announced', 'edu_grades_v1', 'edu_council_v1', 'edu_final_v1', 'edu_coef_v1',
+'edu_parent_notifs_v1', 'edu_exc_council_v1', 'edu_student_files_v1'];
 
         const _lsGet = Storage.prototype.getItem, _lsSet = Storage.prototype.setItem, _lsDel = Storage.prototype.removeItem;
         let ACTIVE_YEAR = (function () {
@@ -3928,7 +4187,7 @@
 
             if (viewId === 'users') { filteredUsers = [...usersData]; currentPage = 1; renderUsersTable(); }
             else if (viewId === 'nin') renderNINTable();
-            else if (viewId === 'entry') { filteredStudents = [...studentsData]; studentsCurrentPage = 1; renderStudentsTable(); }
+            else if (viewId === 'entry') { filteredStudents = [...studentsData]; studentsCurrentPage = 1; renderStudentsTable(); if (typeof switchEntryTab === 'function') switchEntryTab(window.__entryTab || 'list'); }
             else if (viewId === 'october-status') { octoberCurrentPage = 1; renderOctoberStatusTable(); }
             else if (viewId === 'assign-subjects') renderAssignSubjectsTable();
             else if (viewId === 'parents') { renderParentsTable(); if (typeof refreshParentsResultsBanner === 'function') refreshParentsResultsBanner(); }
@@ -3943,7 +4202,9 @@
             else if (viewId === 'bem-results') { if (typeof startBemCountdown === 'function') startBemCountdown(); }
             else if (viewId === 'entry-monitor' && typeof renderEntryMonitor === 'function') renderEntryMonitor();
             else if (viewId === 'transfers' && typeof renderTransfersList === 'function') renderTransfersList();
+            else if (viewId === 'parent-notifs' && typeof pnRender === 'function') pnRender();
             try { refreshAllGroupFilters(); } catch (e) {}
+            try { if (window.__pnBadge) window.__pnBadge(); } catch (e) {}
         }
 
         // ========== USERS TABLE ==========
@@ -4054,7 +4315,7 @@
                         <td class="p-3 border border-slate-200">${s.status || 'خارجي'}</td>
                         <td class="p-3 border border-slate-200 text-center whitespace-nowrap">
                             <button onclick="openEditStudentModal(${realIdx >= 0 ? realIdx : 0})" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-2 py-1 text-xs font-bold ml-1" title="تعديل معلومات التلميذ"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
-                            <button onclick="strikeStudent(${realIdx >= 0 ? realIdx : 0})" class="square-btn bg-black hover:bg-slate-900 text-white px-2 py-1 text-xs font-bold" title="شطب تلميذ"><i class="fa-solid fa-user-slash"></i> شطب</button>
+                            <button onclick="strikeStudent(${realIdx >= 0 ? realIdx : 0})" class="square-btn bg-red-600 hover:bg-red-700 text-white px-2 py-1 text-xs font-bold" title="شطب تلميذ"><i class="fa-solid fa-user-slash"></i> شطب</button>
                         </td>`;
                     frag.appendChild(tr);
                 });
@@ -4203,10 +4464,10 @@
                     <td class="p-2.5 border text-xs text-slate-600">${struckDate}</td>
                     <td class="p-2.5 border text-center whitespace-nowrap">
                         <div class="flex flex-wrap gap-1 justify-center">
-                            <button onclick='printStruckNotice(struckStudents[${realIdx}], 1)' class="square-btn bg-slate-700 hover:bg-slate-800 text-white px-2 py-1 text-[10px] font-bold" title="الإشعار الأول">إ1</button>
-                            <button onclick='printStruckNotice(struckStudents[${realIdx}], 2)' class="square-btn bg-slate-700 hover:bg-slate-800 text-white px-2 py-1 text-[10px] font-bold" title="الإشعار الثاني">إ2</button>
-                            <button onclick='printStruckNotice(struckStudents[${realIdx}], 3)' class="square-btn bg-slate-700 hover:bg-slate-800 text-white px-2 py-1 text-[10px] font-bold" title="الإشعار الثالث">إ3</button>
-                            <button onclick='printStruckNotice(struckStudents[${realIdx}], "excuse")' class="square-btn bg-amber-600 hover:bg-amber-700 text-white px-2 py-1 text-[10px] font-bold" title="إعذار">إعذار</button>
+                            <button onclick='printStruckNotice(struckStudents[${realIdx}], 1)' class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-[10px] font-bold" title="الإشعار الأول">إ1</button>
+                            <button onclick='printStruckNotice(struckStudents[${realIdx}], 2)' class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-[10px] font-bold" title="الإشعار الثاني">إ2</button>
+                            <button onclick='printStruckNotice(struckStudents[${realIdx}], 3)' class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-[10px] font-bold" title="الإشعار الثالث">إ3</button>
+                            <button onclick='printStruckNotice(struckStudents[${realIdx}], "excuse")' class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-[10px] font-bold" title="إعذار">إعذار</button>
                             <button onclick="restoreStruckStudent(${realIdx})" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 text-[10px] font-bold">
                                 <i class="fa-solid fa-rotate-left"></i>
                             </button>
@@ -4612,8 +4873,8 @@
                     <td class="p-2.5 border text-center">${cell(ex.appreciation)}</td>
                     <td class="p-2.5 border text-center">
                         ${isExempt
-                            ? `<button onclick="cancelManualExemption('${safeId}')" class="square-btn bg-slate-500 hover:bg-slate-600 text-white px-2 py-1 text-xs font-bold" title="إلغاء الإعفاء"><i class="fa-solid fa-rotate-left"></i> إلغاء</button>`
-                            : `<button onclick="applyManualExemption('${safeId}')" class="square-btn bg-amber-600 hover:bg-amber-700 text-white px-2 py-1 text-xs font-bold" title="إعفاء يدوي"><i class="fa-solid fa-ban"></i> إعفاء يدوي</button>`
+                            ? `<button onclick="cancelManualExemption('${safeId}')" class="square-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 text-xs font-bold" title="إلغاء الإعفاء"><i class="fa-solid fa-rotate-left"></i> إلغاء</button>`
+                            : `<button onclick="applyManualExemption('${safeId}')" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-xs font-bold" title="إعفاء يدوي"><i class="fa-solid fa-ban"></i> إعفاء يدوي</button>`
                         }
                     </td>`;
                 frag.appendChild(tr);
@@ -5481,8 +5742,8 @@
                         <td class="border border-slate-200 text-center">${regBadge(s)}</td>
                         <td class="border border-slate-200 text-center whitespace-nowrap">
                             <button onclick="openExamRegModal(${idx})" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 text-xs font-bold ml-1"><i class="fa-solid fa-user-check"></i> تسجيل</button>
-                            <button onclick="printBemRegFormOne(${idx})" class="square-btn bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 text-xs font-bold ml-1" title="استمارة التسجيل"><i class="fa-solid fa-file-lines"></i> استمارة</button>
-                            <button onclick="openStudentInfoView(${idx})" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-2.5 py-1 text-xs font-bold" title="معلومات التلميذ (قراءة فقط)"><i class="fa-solid fa-id-card"></i> معلومات التلميذ</button>
+                            <button onclick="printBemRegFormOne(${idx})" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2.5 py-1 text-xs font-bold ml-1" title="استمارة التسجيل"><i class="fa-solid fa-file-lines"></i> استمارة</button>
+                            <button onclick="openStudentInfoView(${idx})" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2.5 py-1 text-xs font-bold" title="معلومات التلميذ (قراءة فقط)"><i class="fa-solid fa-id-card"></i> معلومات التلميذ</button>
                         </td>
                     </tr>`;
                 }).join('');
@@ -5942,7 +6203,7 @@
                                 : `<span class="bg-red-100 text-red-800 px-2 py-0.5 text-xs font-bold">معطل</span>`}
                         </td>
                         <td class="p-2.5 border text-center whitespace-nowrap">
-                            <button onclick="openParentActivateModal('${p.id}')" class="square-btn px-3 py-1 text-xs font-bold text-white bg-teal-600 hover:bg-teal-700">
+                            <button onclick="openParentActivateModal('${p.id}')" class="square-btn px-3 py-1 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">
                                 <i class="fa-solid fa-user-check"></i> تفعيل حساب الولي
                             </button>
                         </td>`;
@@ -6870,46 +7131,15 @@
                 document.getElementById('mainHeader').classList.remove('hidden');
                 document.getElementById('mainContent').classList.remove('hidden');
                 try { sessionStorage.setItem('edu_logged_in', '1'); } catch(e) {}
-                bootYearState();
-                navigateTo('home');
-                showToast('مرحباً — تم الدخول بنجاح إلى فضاء المؤسسة');
+                try { navigateTo('home'); } catch (e) { console.warn(e); }
+                try { showToast('مرحباً — تم الدخول بنجاح إلى فضاء المؤسسة'); } catch (e) {}
+                try {
+                    Promise.resolve(bootYearState())
+                        .then(function () { try { navigateTo('home'); } catch (e) {} })
+                        .catch(function (e) { console.warn('boot', e); });
+                } catch (e) { console.warn('boot', e); }
             } else {
                 err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
-                err.classList.remove('hidden');
-            }
-        }
-
-        function openDzairSSOModal() {
-            document.getElementById('dzairError').classList.add('hidden');
-            const u = document.getElementById('dzairUser');
-            const p = document.getElementById('dzairPass');
-            if (u) u.value = '';
-            if (p) p.value = '';
-            document.getElementById('dzairSSOOverlay').classList.remove('hidden');
-        }
-        function closeDzairSSOModal() {
-            document.getElementById('dzairSSOOverlay').classList.add('hidden');
-        }
-        function attemptDzairLogin() {
-            const user = (document.getElementById('dzairUser').value || '').trim();
-            const pass = (document.getElementById('dzairPass').value || '').trim();
-            const err = document.getElementById('dzairError');
-            if (user === '100010571039680000' && pass === 'alger2026') {
-                err.classList.add('hidden');
-                closeDzairSSOModal();
-                // Complete login as admin
-                document.getElementById('loginDirectorate').value = 'مديرية التربية للجزائر غرب';
-                document.getElementById('loginUser').value = 'admin';
-                document.getElementById('loginPass').value = getStoredPassword();
-                document.getElementById('loginOverlay').classList.add('hidden');
-                document.getElementById('mainHeader').classList.remove('hidden');
-                document.getElementById('mainContent').classList.remove('hidden');
-                try { sessionStorage.setItem('edu_logged_in', '1'); } catch(e) {}
-                bootYearState();
-                navigateTo('home');
-                showToast('تم الدخول الموحد عبر dzaïr digital services بنجاح');
-            } else {
-                err.textContent = 'بيانات الدخول الموحد غير صحيحة';
                 err.classList.remove('hidden');
             }
         }
@@ -6991,21 +7221,31 @@
             }
         });
 
-        window.onload = function() {
-            // استعادة الجلسة والصفحة الحالية عند تحديث الصفحة
+        function restoreSession() {
+            // استعادة الجلسة والصفحة الحالية عند تحديث الصفحة — فوراً دون انتظار تحميل الموارد الخارجية
             try {
                 const loggedIn = sessionStorage.getItem('edu_logged_in') === '1';
                 if (loggedIn) {
                     document.getElementById('loginOverlay').classList.add('hidden');
                     document.getElementById('mainHeader').classList.remove('hidden');
                     document.getElementById('mainContent').classList.remove('hidden');
-                    bootYearState();
                     const lastView = sessionStorage.getItem('edu_current_view') || 'home';
-                    navigateTo(lastView);
-                    if (typeof renderExamGuardTable === 'function') renderExamGuardTable();
+                    try { navigateTo(lastView); } catch (e) { console.warn(e); }
+                    try {
+                        Promise.resolve(bootYearState()).then(function () {
+                            try {
+                                const v = sessionStorage.getItem('edu_current_view') || lastView;
+                                if (v !== 'bem-results') navigateTo(v);
+                                if (typeof renderExamGuardTable === 'function') renderExamGuardTable();
+                            } catch (e) {}
+                        }).catch(function (e) { console.warn('boot', e); });
+                    } catch (e) { console.warn('boot', e); }
+                    try { if (typeof renderExamGuardTable === 'function') renderExamGuardTable(); } catch (e) {}
                 }
-            } catch(e) {}
-        };
+            } catch (e) {}
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreSession);
+        else restoreSession();
 
         // ========== حساب المؤسسة — تصدير / استيراد قاعدة بيانات موحدة ==========
         function openAccountDBModal() {
@@ -7263,7 +7503,7 @@
                     </label>
                 </div>
                 <div class="mt-5 flex justify-end">
-                    <button onclick="closeAccountDBModal()" class="square-btn bg-slate-300 hover:bg-slate-400 text-slate-800 px-5 py-2 text-xs font-bold">إغلاق</button>
+                    <button onclick="closeAccountDBModal()" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 text-xs font-bold">إغلاق</button>
                 </div>
             </div>
         </div>
@@ -7521,20 +7761,23 @@
     o.style.zIndex = 9000;
     o.innerHTML = '<div class="modal-clean-box modal-expanded flex flex-col" style="background:#fff;max-width:' + ((opts && opts.w) || 1100) + 'px;max-height:92vh">' +
       '<div class="bg-slate-100 p-3 flex justify-between items-center"><h3 class="text-base font-extrabold text-edu-blue">' + title + '</h3>' +
-      '<button data-x class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-4 py-1.5 text-xs font-bold">غلق النافذة</button></div>' +
+      '<button data-x class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-1.5 text-xs font-bold">غلق النافذة</button></div>' +
       '<div class="p-4 overflow-y-auto" style="flex:1;background:#fff"><div class="bg-white p-4" style="border:2px solid #94a3b8">' + inner + '</div></div></div>';
     o.querySelector('[data-x]').onclick = () => closeWin(id);
     document.body.appendChild(o); return o;
   }
   window.closeWin = closeWin;
-  if (typeof Swal !== 'undefined' && !Swal.__locked) {
-    const _f = Swal.fire.bind(Swal);
-    Swal.fire = function (o) {
-      if (o && typeof o === 'object' && !o.toast && !o.timer) { o = Object.assign({ allowOutsideClick: false, allowEscapeKey: false }, o); return _f(o); }
-      return _f.apply(null, arguments);
-    };
-    Swal.__locked = true;
+  function __lockSwal() {
+    if (typeof Swal !== 'undefined' && !Swal.__locked) {
+      const _f = Swal.fire.bind(Swal);
+      Swal.fire = function (o) {
+        if (o && typeof o === 'object' && !o.toast && !o.timer) { o = Object.assign({ allowOutsideClick: false, allowEscapeKey: false }, o); return _f(o); }
+        return _f.apply(null, arguments);
+      };
+      Swal.__locked = true;
+    }
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __lockSwal); else __lockSwal();
 
   /* ===== قراءة Excel مع تجاوز أسطر ترويسة المؤسسة تلقائياً ===== */
   const nk = c => nz(String(c == null ? '' : c)).toLowerCase().replace(/[\s_\-.:\/()]+/g, '');
@@ -9089,9 +9332,9 @@
         '<td class="p-2 border text-center font-bold ' + (cnt >= 5 ? 'text-red-600' : '') + '">' + cnt + '</td>' +
         '<td class="p-2 border text-center font-mono">' + h(last) + '</td>' +
         '<td class="p-2 border text-center whitespace-nowrap">' +
-          '<button onclick=\'printStruckNotice(' + JSON.stringify({ id: st.id, surname: st.surname, name: st.name, level: st.level, group: st.group, birthDate: st.birthDate }) + ', 1)\' class="square-btn bg-slate-700 text-white px-1.5 py-1 text-[10px] font-bold ml-0.5" title="الإشعار الأول">إ1</button>' +
-          '<button onclick=\'printStruckNotice(' + JSON.stringify({ id: st.id, surname: st.surname, name: st.name, level: st.level, group: st.group, birthDate: st.birthDate }) + ', 2)\' class="square-btn bg-slate-700 text-white px-1.5 py-1 text-[10px] font-bold ml-0.5" title="الإشعار الثاني">إ2</button>' +
-          '<button onclick=\'printStruckNotice(' + JSON.stringify({ id: st.id, surname: st.surname, name: st.name, level: st.level, group: st.group, birthDate: st.birthDate }) + ', 3)\' class="square-btn bg-slate-700 text-white px-1.5 py-1 text-[10px] font-bold ml-0.5" title="الإشعار الثالث">إ3</button>' +
+          '<button onclick=\'printStruckNotice(' + JSON.stringify({ id: st.id, surname: st.surname, name: st.name, level: st.level, group: st.group, birthDate: st.birthDate }) + ', 1)\' class="square-btn bg-orange-600 text-white px-1.5 py-1 text-[10px] font-bold ml-0.5" title="الإشعار الأول">إ1</button>' +
+          '<button onclick=\'printStruckNotice(' + JSON.stringify({ id: st.id, surname: st.surname, name: st.name, level: st.level, group: st.group, birthDate: st.birthDate }) + ', 2)\' class="square-btn bg-orange-600 text-white px-1.5 py-1 text-[10px] font-bold ml-0.5" title="الإشعار الثاني">إ2</button>' +
+          '<button onclick=\'printStruckNotice(' + JSON.stringify({ id: st.id, surname: st.surname, name: st.name, level: st.level, group: st.group, birthDate: st.birthDate }) + ', 3)\' class="square-btn bg-orange-600 text-white px-1.5 py-1 text-[10px] font-bold ml-0.5" title="الإشعار الثالث">إ3</button>' +
           '<button onclick=\'printStruckNotice(' + JSON.stringify({ id: st.id, surname: st.surname, name: st.name, level: st.level, group: st.group, birthDate: st.birthDate }) + ', "excuse")\' class="square-btn bg-emerald-700 text-white px-1.5 py-1 text-[10px] font-bold" title="إعذار">إعذار</button>' +
         '</td></tr>';
     }).join('');
@@ -9548,7 +9791,7 @@
     const A = bemAnalyse();
     let html = '<div class="bg-amber-50 border border-amber-200 p-4 mb-4"><h3 class="font-bold text-amber-900 text-sm mb-2">تحليل نتائج شهادة التعليم المتوسط (BEM) — ' + h(ACTIVE_YEAR) + '</h3>' +
       '<p class="text-xs text-slate-600 mb-3">استورد ملف Excel لنتائج المترشحين (أعمدة: رقم التعريف، المعدل، النتيجة اختياري) ليُحلَّل حسب الفوج والمجال. يمكنك تحميل نموذج جاهز بأسماء المترشحين.</p>' +
-      '<div class="flex flex-wrap gap-2"><button onclick="bemTemplateDownload()" class="square-btn bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-download"></i> تحميل نموذج الإدخال</button>' +
+      '<div class="flex flex-wrap gap-2"><button onclick="bemTemplateDownload()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-download"></i> تحميل نموذج الإدخال</button>' +
       '<label class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-upload"></i> استيراد النتائج<input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="bemResImport(event)"></label>' +
       '<button onclick="exportBemAnalysisExcel()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> تصدير التحليل Excel</button>' +
       '<button onclick="bemResClear()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-trash"></i> مسح النتائج</button></div></div>';
@@ -10009,6 +10252,735 @@
     toast('تمت إضافة طلب التحويل');
   };
 })();
+</script>
+<script>
+/* ===== إضافات المنصة: إشعارات أولياء التلاميذ + تبويبات الدخول المدرسي + طباعة القوائم الاسمية ===== */
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var toast = function (m) { try { showToast(m); } catch (e) { alert(m); } };
+  var nz = function (s) {
+    return String(s || '').replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u0652]/g, '');
+  };
+
+  /* ---------- الوصول الآمن إلى بيانات المنصة ---------- */
+  function SD() { return (typeof studentsData !== 'undefined' && Array.isArray(studentsData)) ? studentsData : []; }
+  function XD() { return (typeof struckStudents !== 'undefined' && Array.isArray(struckStudents)) ? struckStudents : []; }
+  function UD() { return (typeof usersData !== 'undefined' && Array.isArray(usersData)) ? usersData : []; }
+  function AD() { return (typeof assignmentsData !== 'undefined' && Array.isArray(assignmentsData)) ? assignmentsData : []; }
+  function PD() { return (typeof parentsData !== 'undefined' && Array.isArray(parentsData)) ? parentsData : []; }
+  function yr() { try { return getActiveYear(); } catch (e) { return ''; } }
+  function fullName(s) { return ((s.surname || '') + ' ' + (s.name || '')).trim(); }
+  function clsLabel(level, group) {
+    try { return formatGroupLabel(level, group); } catch (e) { return ((level || '') + ' ' + (group || '')).trim(); }
+  }
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function fmtDate(d) { try { return new Date(d).toLocaleDateString('ar-DZ'); } catch (e) { return d || ''; } }
+  function groupsOf(level) {
+    var n = 6;
+    try { if (groupsPerLevel && groupsPerLevel[level]) n = Math.max(1, parseInt(groupsPerLevel[level], 10) || 6); } catch (e) {}
+    return n;
+  }
+
+  /* ---------- تخزين مرتبط بالسنة الدراسية (المفاتيح مسجّلة في YEARLY_KEYS) ---------- */
+  var K_NOTIF = 'edu_parent_notifs_v1', K_EXC = 'edu_exc_council_v1', K_FILES = 'edu_student_files_v1';
+  function load(k, d) {
+    try {
+      var v = localStorage.getItem(k);
+      if (!v) return d;
+      var o = JSON.parse(v);
+      return (o && Array.isArray(o) === Array.isArray(d)) ? o : d;
+    } catch (e) { return d; }
+  }
+  function save(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch (e) { toast('تعذّر الحفظ — مساحة التخزين ممتلئة أو غير متاحة'); return false; }
+  }
+
+  function ask(title, text, ok) {
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({ title: title, text: text, icon: 'warning', showCancelButton: true, confirmButtonText: 'نعم', cancelButtonText: 'تراجع', confirmButtonColor: '#dc2626', reverseButtons: true })
+        .then(function (r) { if (r.isConfirmed) ok(); });
+    } else if (confirm(title + '\n' + text)) { ok(); }
+  }
+
+  /* ---------- طباعة وثيقة رسمية (ترويسة المؤسسة) ---------- */
+  function printDoc(title, body, sub) {
+    if (typeof window.printOfficialDoc === 'function') return window.printOfficialDoc(title, body, sub);
+    var w = window.open('', '_blank');
+    if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
+    w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + esc(title) + '</title>' +
+      '<style>body{font-family:Cairo,sans-serif;direction:rtl}table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:4px;text-align:center}</style></head><body>' +
+      '<h2 style="text-align:center">' + esc(title) + '</h2>' + (sub ? '<p style="text-align:center">' + sub + '</p>' : '') + body + '</body></html>');
+    w.document.close();
+    setTimeout(function () { w.print(); }, 400);
+  }
+  function tbl(head, rows) {
+    return '<table><thead><tr>' + head.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table>';
+  }
+  var SIGN = '<div class="sg"><span></span><span>مدير المؤسسة</span></div>';
+
+  function xlsx(file, sheet, title, head, rows) {
+    if (typeof XLSX === 'undefined') { toast('مكتبة Excel لم تُحمَّل بعد — أعد المحاولة بعد لحظات'); return; }
+    var aoa = [['مديرية التربية للجزائر غرب — متوسطة الشهيد خالد مكاوي (سطاوالي)'], [title + ' — السنة الدراسية ' + yr()], [''], head].concat(rows);
+    var ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = head.map(function () { return { wch: 18 }; });
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, sheet);
+    wb.Workbook = { Views: [{ RTL: true }] };
+    XLSX.writeFile(wb, file);
+    toast('تم التصدير بنجاح');
+  }
+
+  /* =====================================================================
+     1) إشعارات أولياء التلاميذ
+     ===================================================================== */
+  var PN_TYPES = ['إعلان عام', 'اجتماع أولياء التلاميذ', 'غياب / تأخر', 'انضباط وسلوك', 'كشف النقاط والنتائج', 'إعلان إداري', 'نشاط / حدث مدرسي', 'أخرى'];
+  var PN_TEMPLATES = [
+    { label: 'دعوة لاجتماع أولياء التلاميذ', type: 'اجتماع أولياء التلاميذ', title: 'دعوة لحضور اجتماع أولياء التلاميذ', body: 'نتشرف بدعوتكم لحضور اجتماع أولياء التلاميذ يوم ........ على الساعة ........ بمقر المؤسسة، وذلك لمناقشة سير الدراسة والنتائج المحصّل عليها. حضوركم ضروري.' },
+    { label: 'إشعار بغياب التلميذ', type: 'غياب / تأخر', title: 'إشعار بغياب التلميذ(ة)', body: 'نعلمكم بأن ابنكم(ابنتكم) قد تغيّب(ت) عن الدراسة. يُرجى الاتصال بإدارة المؤسسة وتقديم مبرر الغياب في أقرب الآجال.' },
+    { label: 'تسليم كشوف النقاط', type: 'كشف النقاط والنتائج', title: 'تسليم كشوف نقاط الفصل', body: 'نعلمكم بأنه سيتم تسليم كشوف نقاط الفصل لأولياء التلاميذ يوم ........ ابتداءً من الساعة ........ بمقر المؤسسة.' },
+    { label: 'تنبيه انضباط', type: 'انضباط وسلوك', title: 'تنبيه بخصوص انضباط التلميذ(ة)', body: 'نلفت انتباهكم إلى أن ابنكم(ابنتكم) سُجّلت عليه(ها) مخالفات تتعلق بالانضباط. نرجو منكم الحضور إلى المؤسسة لمقابلة الإدارة.' },
+    { label: 'إعلان عطلة / تغيير توقيت', type: 'إعلان إداري', title: 'إعلان هام', body: 'نعلمكم بأنه تقرر ........ ابتداءً من يوم ........ . نرجو منكم أخذ العلم والالتزام بذلك.' }
+  ];
+
+  function pnAudienceStudents(a) {
+    var list = SD();
+    if (a.mode === 'level') return list.filter(function (s) { return s.level === a.level; });
+    if (a.mode === 'group') return list.filter(function (s) { return s.level === a.level && String(s.group) === String(a.group); });
+    if (a.mode === 'student') return list.filter(function (s) { return String(s.id) === String(a.studentId); });
+    return list.slice();
+  }
+  function pnAudienceLabel(a) {
+    if (a.mode === 'level') return 'أولياء تلاميذ ' + a.level + ' متوسط';
+    if (a.mode === 'group') return 'أولياء تلاميذ ' + clsLabel(a.level, a.group);
+    if (a.mode === 'student') {
+      var s = SD().filter(function (x) { return String(x.id) === String(a.studentId); })[0];
+      return 'ولي التلميذ(ة): ' + (s ? fullName(s) : a.studentId);
+    }
+    return 'جميع أولياء التلاميذ';
+  }
+  function pnActiveCount(list) {
+    var ids = {};
+    list.forEach(function (s) { ids[String(s.id)] = 1; });
+    return PD().filter(function (p) { return ids[String(p.id)] && p.active; }).length;
+  }
+
+  function pnFillStatic() {
+    var t = $('pnType');
+    if (t && !t.options.length) t.innerHTML = PN_TYPES.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    var tp = $('pnTemplate');
+    if (tp && tp.options.length < 2) {
+      tp.innerHTML = '<option value="">-- قالب جاهز (اختياري) --</option>' + PN_TEMPLATES.map(function (x, i) { return '<option value="' + i + '">' + esc(x.label) + '</option>'; }).join('');
+    }
+    var dl = $('pnStudentList');
+    if (dl) dl.innerHTML = SD().map(function (s) { return '<option value="' + esc(s.id + ' — ' + fullName(s)) + '"></option>'; }).join('');
+  }
+  window.pnTemplateChange = function () {
+    var i = $('pnTemplate').value;
+    if (i === '') return;
+    var t = PN_TEMPLATES[parseInt(i, 10)];
+    if (!t) return;
+    $('pnType').value = t.type; $('pnTitle').value = t.title; $('pnBody').value = t.body;
+  };
+  window.pnModeChange = function () {
+    var m = $('pnMode').value;
+    $('pnLevelWrap').classList.toggle('hidden', !(m === 'level' || m === 'group'));
+    $('pnGroupWrap').classList.toggle('hidden', m !== 'group');
+    $('pnStudentWrap').classList.toggle('hidden', m !== 'student');
+    window.pnPreview();
+  };
+  window.pnLevelChange = function () {
+    var lv = $('pnLevel').value, g = $('pnGroup');
+    var n = lv ? groupsOf(lv) : 0, h = '<option value="">-- الفوج --</option>';
+    for (var i = 1; i <= n; i++) h += '<option value="' + i + '">' + i + '</option>';
+    g.innerHTML = h;
+    window.pnPreview();
+  };
+  function pnReadAudience(silent) {
+    var m = $('pnMode').value, a = { mode: m };
+    if (m === 'level' || m === 'group') {
+      a.level = $('pnLevel').value;
+      if (!a.level) { if (!silent) toast('اختر المستوى'); return null; }
+    }
+    if (m === 'group') {
+      a.group = $('pnGroup').value;
+      if (!a.group) { if (!silent) toast('اختر الفوج'); return null; }
+    }
+    if (m === 'student') {
+      var id = String($('pnStudent').value || '').split('—')[0].trim();
+      var s = SD().filter(function (x) { return String(x.id) === id; })[0];
+      if (!s) { if (!silent) toast('اختر التلميذ من القائمة المقترحة'); return null; }
+      a.studentId = s.id;
+    }
+    return a;
+  }
+  window.pnPreview = function () {
+    var el = $('pnRecipients');
+    if (!el) return;
+    var a = pnReadAudience(true);
+    if (!a) { el.textContent = 'حدّد الفئة المستهدفة لعرض عدد المستلمين'; return; }
+    var list = pnAudienceStudents(a), act = pnActiveCount(list);
+    el.textContent = 'عدد المستلمين: ' + list.length + ' — حسابات مفعّلة: ' + act;
+  };
+  window.pnSend = function () {
+    var a = pnReadAudience(false);
+    if (!a) return;
+    var title = $('pnTitle').value.trim(), body = $('pnBody').value.trim();
+    if (!title || !body) { toast('أدخل عنوان الإشعار ونصه'); return; }
+    var rec = pnAudienceStudents(a);
+    if (!rec.length) { toast('لا يوجد تلاميذ في الفئة المحددة — استورد التلاميذ أولاً من الدخول المدرسي'); return; }
+    var list = load(K_NOTIF, []);
+    list.unshift({
+      id: 'N' + Date.now(), ts: new Date().toISOString(), type: $('pnType').value, priority: $('pnPriority').value,
+      audience: a, audienceLabel: pnAudienceLabel(a), title: title, body: body, recipients: rec.length, active: pnActiveCount(rec)
+    });
+    if (!save(K_NOTIF, list)) return;
+    $('pnTitle').value = ''; $('pnBody').value = ''; $('pnTemplate').value = '';
+    pnRenderHistory(); pnBadge();
+    toast('تم نشر الإشعار لـ ' + rec.length + ' ولي');
+  };
+  window.pnCopy = function () {
+    var t = ($('pnTitle').value.trim() + '\n' + $('pnBody').value.trim()).trim();
+    if (!t) { toast('لا يوجد نص للنسخ'); return; }
+    try { navigator.clipboard.writeText(t).then(function () { toast('تم نسخ نص الإشعار'); }, function () { toast('تعذّر النسخ'); }); }
+    catch (e) { toast('تعذّر النسخ'); }
+  };
+  function pnRenderHistory() {
+    var tb = $('pnHistoryBody');
+    if (!tb) return;
+    var q = (($('pnSearch') || {}).value || '').trim().toLowerCase();
+    var all = load(K_NOTIF, []);
+    var list = all.filter(function (n) {
+      return !q || (n.title + ' ' + n.body + ' ' + n.audienceLabel + ' ' + n.type).toLowerCase().indexOf(q) > -1;
+    });
+    var st = $('pnStats');
+    if (st) st.textContent = 'عدد الإشعارات المنشورة: ' + all.length;
+    if (!list.length) {
+      tb.innerHTML = '<tr><td colspan="7" class="text-center p-6 text-slate-500">' + (q ? 'لا توجد نتائج للبحث.' : 'لا توجد إشعارات منشورة بعد.') + '</td></tr>';
+      return;
+    }
+    tb.innerHTML = list.map(function (n) {
+      var pr = n.priority === 'عاجل' ? 'bg-red-600' : (n.priority === 'مهم' ? 'bg-orange-500' : 'bg-edu-blue');
+      return '<tr class="border-b hover:bg-slate-50">' +
+        '<td class="p-2 border font-mono text-[11px]">' + esc(fmtDate(n.ts)) + '</td>' +
+        '<td class="p-2 border">' + esc(n.type) + '</td>' +
+        '<td class="p-2 border text-center"><span class="' + pr + ' text-white text-[10px] font-bold px-2 py-0.5">' + esc(n.priority) + '</span></td>' +
+        '<td class="p-2 border font-semibold">' + esc(n.title) + '</td>' +
+        '<td class="p-2 border">' + esc(n.audienceLabel) + '</td>' +
+        '<td class="p-2 border text-center font-mono">' + esc(n.recipients) + '</td>' +
+        '<td class="p-2 border text-center whitespace-nowrap">' +
+        '<button onclick="pnView(\'' + esc(n.id) + '\')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-2 py-1 text-xs ml-1" title="عرض"><i class="fa-solid fa-eye"></i></button>' +
+        '<button onclick="pnPrint(\'' + esc(n.id) + '\')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 text-xs ml-1" title="طباعة"><i class="fa-solid fa-print"></i></button>' +
+        '<button onclick="pnDelete(\'' + esc(n.id) + '\')" class="square-btn bg-red-600 hover:bg-red-700 text-white px-2 py-1 text-xs" title="حذف"><i class="fa-solid fa-trash-can"></i></button>' +
+        '</td></tr>';
+    }).join('');
+  }
+  function pnFind(id) { return load(K_NOTIF, []).filter(function (n) { return n.id === id; })[0]; }
+  window.pnView = function (id) {
+    var n = pnFind(id);
+    if (!n) return;
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({
+        title: n.title, confirmButtonText: 'إغلاق', confirmButtonColor: '#0066b2', width: 620,
+        html: '<div style="direction:rtl;text-align:right;line-height:2;white-space:pre-wrap"><b>الفئة المستهدفة:</b> ' + esc(n.audienceLabel) +
+          '<br><b>النوع:</b> ' + esc(n.type) + ' — <b>الأولوية:</b> ' + esc(n.priority) + '<hr style="margin:8px 0">' + esc(n.body) + '</div>'
+      });
+    } else { alert(n.title + '\n\n' + n.body); }
+  };
+  window.pnPrint = function (id) {
+    var n = pnFind(id);
+    if (!n) return;
+    printDoc('إشعار إلى أولياء التلاميذ',
+      '<p style="text-align:right;font-weight:700;margin-top:18px">إلى السادة: ' + esc(n.audienceLabel) + '</p>' +
+      '<p style="text-align:right;font-weight:700">الموضوع: ' + esc(n.title) + '</p>' +
+      '<div style="text-align:right;line-height:2.1;margin-top:14px;white-space:pre-wrap;font-size:14px">' + esc(n.body) + '</div>' +
+      '<p style="text-align:left;margin-top:14px">حرر بتاريخ: ' + esc(fmtDate(n.ts)) + '</p>' + SIGN,
+      '<span>' + esc(n.type) + '</span>');
+  };
+  window.pnDelete = function (id) {
+    ask('حذف الإشعار', 'هل تريد حذف هذا الإشعار نهائياً؟', function () {
+      save(K_NOTIF, load(K_NOTIF, []).filter(function (n) { return n.id !== id; }));
+      pnRenderHistory(); pnBadge(); toast('تم حذف الإشعار');
+    });
+  };
+  window.pnRender = function () {
+    pnFillStatic();
+    window.pnModeChange();
+    pnRenderHistory();
+    pnBadge();
+  };
+  window.pnRenderHistory = pnRenderHistory;
+  function pnBadge() {
+    var n = 0;
+    try {
+      n = load(K_NOTIF, []).filter(function (x) { return Date.now() - new Date(x.ts).getTime() < 7 * 864e5; }).length;
+    } catch (e) {}
+    var b = $('headerNotifBadge');
+    if (b) { b.textContent = n; b.classList.toggle('hidden', n === 0); }
+    var c = $('schoolingNotifCount');
+    if (c) { c.textContent = n; c.classList.toggle('hidden', n === 0); }
+  }
+  window.__pnBadge = pnBadge;
+
+  /* =====================================================================
+     2) تبويبات الدخول المدرسي
+     ===================================================================== */
+  var ENTRY_TABS = ['list', 'files', 'exc', 'struck'];
+  window.__entryTab = 'list';
+  window.switchEntryTab = function (tab) {
+    if (ENTRY_TABS.indexOf(tab) < 0) tab = 'list';
+    window.__entryTab = tab;
+    ENTRY_TABS.forEach(function (t) {
+      var p = $('entryPanel_' + t);
+      if (p) p.classList.toggle('hidden', t !== tab);
+      var b = $('entryTabBtn_' + t);
+      if (b) b.classList.toggle('active-tab', t === tab);
+    });
+    var els = document.querySelectorAll('#view-entry .entry-list-only');
+    for (var i = 0; i < els.length; i++) els[i].style.display = (tab === 'list') ? '' : 'none';
+    if (tab === 'files') sfRender();
+    else if (tab === 'exc') ecRender();
+    else if (tab === 'struck') esRender();
+  };
+
+  /* ---------- 2.أ) ملفات التلاميذ ---------- */
+  var SF_DOCS = [
+    { k: 'birth', label: 'مستخرج شهادة الميلاد', short: 'ش.الميلاد' },
+    { k: 'photo', label: 'الصور الشمسية', short: 'الصور' },
+    { k: 'resid', label: 'شهادة الإقامة', short: 'الإقامة' },
+    { k: 'parent', label: 'نسخة بطاقة تعريف الولي', short: 'بطاقة الولي' },
+    { k: 'medical', label: 'الشهادة الطبية / الدفتر الصحي', short: 'الطبية' },
+    { k: 'report', label: 'كشف نقاط السنة السابقة', short: 'كشف النقاط' },
+    { k: 'transfer', label: 'شهادة التحويل / الانتقال (للوافدين)', short: 'التحويل' },
+    { k: 'insur', label: 'وثيقة التأمين المدرسي', short: 'التأمين' }
+  ];
+  var sfPage = 1, SF_SIZE = 15, sfFiltered = [];
+
+  function sfKey(s) { return String(s.id || (s.surname + '|' + s.name + '|' + s.birthDate)); }
+  function sfRec(key) {
+    var all = load(K_FILES, {});
+    var r = all[key] || {};
+    return { docs: r.docs || {}, note: r.note || '' };
+  }
+  function sfWrite(key, rec) {
+    var all = load(K_FILES, {});
+    all[key] = { docs: rec.docs, note: rec.note, updated: new Date().toISOString() };
+    return save(K_FILES, all);
+  }
+  function sfCount(rec) { var n = 0; SF_DOCS.forEach(function (d) { if (rec.docs[d.k]) n++; }); return n; }
+  function sfMissing(rec) { return SF_DOCS.filter(function (d) { return !rec.docs[d.k]; }).map(function (d) { return d.label; }); }
+
+  window.sfOnLevel = function () {
+    var lv = $('sfLevel').value, g = $('sfGroup');
+    var n = lv ? groupsOf(lv) : 6, h = '<option value="">-- كل الأفواج --</option>';
+    for (var i = 1; i <= n; i++) h += '<option value="' + i + '">' + i + '</option>';
+    g.innerHTML = h;
+    sfPage = 1; sfRender();
+  };
+  window.sfFilter = function () { sfPage = 1; sfRender(); };
+  function sfCompute() {
+    var lv = ($('sfLevel') || {}).value || '', gp = ($('sfGroup') || {}).value || '';
+    var q = (($('sfSearch') || {}).value || '').trim().toLowerCase(), stt = ($('sfStatus') || {}).value || '';
+    var all = load(K_FILES, {});
+    sfFiltered = SD().filter(function (s) {
+      if (lv && s.level !== lv) return false;
+      if (gp && String(s.group) !== String(gp)) return false;
+      if (q && (String(s.id || '') + ' ' + fullName(s)).toLowerCase().indexOf(q) < 0) return false;
+      if (stt) {
+        var r = all[sfKey(s)] || { docs: {} }, c = 0;
+        SF_DOCS.forEach(function (d) { if (r.docs && r.docs[d.k]) c++; });
+        if (stt === 'complete' && c !== SF_DOCS.length) return false;
+        if (stt === 'incomplete' && c === SF_DOCS.length) return false;
+      }
+      return true;
+    });
+  }
+  function sfRender() {
+    var head = $('sfHead'), body = $('sfBody');
+    if (!head || !body) return;
+    head.innerHTML = '<tr class="bg-slate-100 border-b-2 border-slate-300">' +
+      '<th class="p-2 border">رقم التعريف</th><th class="p-2 border">اللقب والاسم</th><th class="p-2 border">القسم</th>' +
+      SF_DOCS.map(function (d) { return '<th class="p-2 border text-center" title="' + esc(d.label) + '">' + esc(d.short) + '</th>'; }).join('') +
+      '<th class="p-2 border text-center">الاكتمال</th><th class="p-2 border text-center">عمليات</th></tr>';
+    sfCompute();
+    var all = load(K_FILES, {});
+    var total = sfFiltered.length, pages = Math.ceil(total / SF_SIZE) || 1;
+    if (sfPage > pages) sfPage = pages;
+    if (sfPage < 1) sfPage = 1;
+    var st = (sfPage - 1) * SF_SIZE, en = Math.min(st + SF_SIZE, total);
+    var full = 0;
+    sfFiltered.forEach(function (s) {
+      var r = all[sfKey(s)] || { docs: {} }, c = 0;
+      SF_DOCS.forEach(function (d) { if (r.docs && r.docs[d.k]) c++; });
+      if (c === SF_DOCS.length) full++;
+    });
+    var stats = $('sfStats');
+    if (stats) stats.innerHTML =
+      '<span class="bg-edu-blue text-white px-3 py-1 font-bold">المعروضون: ' + total + '</span>' +
+      '<span class="bg-emerald-600 text-white px-3 py-1 font-bold">ملفات كاملة: ' + full + '</span>' +
+      '<span class="bg-orange-500 text-white px-3 py-1 font-bold">ملفات ناقصة: ' + (total - full) + '</span>';
+    if (!total) {
+      body.innerHTML = '<tr><td colspan="' + (SF_DOCS.length + 5) + '" class="text-center p-6 text-slate-500">' +
+        (SD().length ? 'لا توجد نتائج مطابقة.' : 'لا يوجد تلاميذ. استورد قائمة التلاميذ أولاً.') + '</td></tr>';
+    } else {
+      var rows = '';
+      for (var i = st; i < en; i++) {
+        var s = sfFiltered[i], r = all[sfKey(s)] || { docs: {} }, c = 0;
+        SF_DOCS.forEach(function (d) { if (r.docs && r.docs[d.k]) c++; });
+        var pct = Math.round(c * 100 / SF_DOCS.length);
+        var col = pct === 100 ? 'bg-emerald-600' : (pct >= 50 ? 'bg-orange-500' : 'bg-red-600');
+        rows += '<tr class="border-b hover:bg-slate-50">' +
+          '<td class="p-2 border font-mono font-bold text-edu-blue">' + esc(s.id || '') + '</td>' +
+          '<td class="p-2 border font-semibold">' + esc(fullName(s)) + '</td>' +
+          '<td class="p-2 border">' + esc(clsLabel(s.level, s.group)) + '</td>' +
+          SF_DOCS.map(function (d) {
+            return '<td class="p-2 border text-center"><input type="checkbox" ' + (r.docs && r.docs[d.k] ? 'checked' : '') +
+              ' onchange="sfToggle(' + i + ',\'' + d.k + '\',this.checked)" style="width:15px;height:15px;cursor:pointer"></td>';
+          }).join('') +
+          '<td class="p-2 border text-center"><span class="' + col + ' text-white font-bold px-2 py-0.5 text-[11px]">' + c + '/' + SF_DOCS.length + '</span></td>' +
+          '<td class="p-2 border text-center whitespace-nowrap">' +
+          '<button onclick="sfEdit(' + i + ')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-2 py-1 text-xs ml-1" title="فتح الملف وإضافة ملاحظة"><i class="fa-solid fa-folder-open"></i></button>' +
+          '<button onclick="sfComplete(' + i + ')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 text-xs ml-1" title="اعتبار الملف كاملاً"><i class="fa-solid fa-check-double"></i></button>' +
+          '<button onclick="sfPrint(' + i + ')" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-xs" title="طباعة بطاقة الملف"><i class="fa-solid fa-print"></i></button>' +
+          '</td></tr>';
+      }
+      body.innerHTML = rows;
+    }
+    $('sfInfo').textContent = 'عرض ' + (total ? st + 1 : 0) + ' - ' + en + ' من أصل ' + total + ' تلميذ';
+    $('sfPageInd').textContent = sfPage + ' / ' + pages;
+    $('sfPrev').disabled = sfPage === 1;
+    $('sfNext').disabled = sfPage === pages;
+  }
+  window.sfPrevPage = function () { if (sfPage > 1) { sfPage--; sfRender(); } };
+  window.sfNextPage = function () { sfPage++; sfRender(); };
+  window.sfToggle = function (idx, k, v) {
+    var s = sfFiltered[idx];
+    if (!s) return;
+    var rec = sfRec(sfKey(s));
+    rec.docs[k] = !!v;
+    if (sfWrite(sfKey(s), rec)) sfRender();
+  };
+  window.sfComplete = function (idx) {
+    var s = sfFiltered[idx];
+    if (!s) return;
+    var rec = sfRec(sfKey(s));
+    SF_DOCS.forEach(function (d) { rec.docs[d.k] = true; });
+    if (sfWrite(sfKey(s), rec)) { sfRender(); toast('تم اعتبار ملف ' + fullName(s) + ' كاملاً'); }
+  };
+  window.sfEdit = function (idx) {
+    var s = sfFiltered[idx];
+    if (!s) return;
+    var key = sfKey(s), rec = sfRec(key);
+    if (typeof Swal === 'undefined') { toast('نافذة التحرير غير متاحة حالياً'); return; }
+    Swal.fire({
+      title: 'ملف التلميذ(ة): ' + fullName(s), width: 640, showCancelButton: true,
+      confirmButtonText: 'حفظ', cancelButtonText: 'إلغاء', confirmButtonColor: '#0066b2',
+      html: '<div style="direction:rtl;text-align:right">' +
+        '<div style="font-size:12px;margin-bottom:8px;color:#475569">' + esc(s.id || '') + ' — ' + esc(clsLabel(s.level, s.group)) + '</div>' +
+        SF_DOCS.map(function (d) {
+          return '<label style="display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px;cursor:pointer"><input type="checkbox" id="sfc_' + d.k + '" ' + (rec.docs[d.k] ? 'checked' : '') + '> ' + esc(d.label) + '</label>';
+        }).join('') +
+        '<label style="display:block;margin-top:10px;font-size:12px;font-weight:700">ملاحظات</label>' +
+        '<textarea id="sfc_note" rows="3" style="width:100%;border:1px solid #cbd5e1;padding:6px;font-size:13px">' + esc(rec.note) + '</textarea></div>',
+      preConfirm: function () {
+        var out = { docs: {}, note: ($('sfc_note').value || '').trim() };
+        SF_DOCS.forEach(function (d) { out.docs[d.k] = !!$('sfc_' + d.k).checked; });
+        return out;
+      }
+    }).then(function (r) {
+      if (!r.isConfirmed) return;
+      if (sfWrite(key, r.value)) { sfRender(); toast('تم حفظ ملف التلميذ'); }
+    });
+  };
+  window.sfPrint = function (idx) {
+    var s = sfFiltered[idx];
+    if (!s) return;
+    var rec = sfRec(sfKey(s));
+    var par = PD().filter(function (p) { return String(p.id) === String(s.id); })[0] || {};
+    var info = '<table style="margin-top:12px"><tbody>' +
+      '<tr><th>رقم التعريف</th><td>' + esc(s.id || '') + '</td><th>اللقب والاسم</th><td>' + esc(fullName(s)) + '</td></tr>' +
+      '<tr><th>تاريخ الميلاد</th><td>' + esc(s.birthDate || '') + '</td><th>مكان الميلاد</th><td>' + esc(s.birthPlace || '') + '</td></tr>' +
+      '<tr><th>القسم</th><td>' + esc(clsLabel(s.level, s.group)) + '</td><th>هاتف الولي</th><td>' + esc(par.phone || s.phone || '') + '</td></tr>' +
+      '<tr><th>العنوان</th><td colspan="3">' + esc(s.address || '') + '</td></tr></tbody></table>';
+    var docs = tbl(['ر.ت', 'الوثيقة', 'الحالة'], SF_DOCS.map(function (d, i) { return [i + 1, d.label, rec.docs[d.k] ? '✔ مودعة' : '✘ ناقصة']; }));
+    printDoc('بطاقة ملف التلميذ', info + '<h3 style="text-align:right;margin:14px 0 0">وثائق الملف</h3>' + docs +
+      '<p style="text-align:right;margin-top:10px"><b>الاكتمال:</b> ' + sfCount(rec) + ' / ' + SF_DOCS.length + '</p>' +
+      (rec.note ? '<p style="text-align:right"><b>ملاحظات:</b> ' + esc(rec.note) + '</p>' : '') + SIGN, '');
+  };
+  window.sfPrintMissing = function () {
+    sfCompute();
+    var all = load(K_FILES, {}), rows = [], n = 0;
+    sfFiltered.forEach(function (s) {
+      var r = all[sfKey(s)] || { docs: {} };
+      var miss = SF_DOCS.filter(function (d) { return !(r.docs && r.docs[d.k]); }).map(function (d) { return d.label; });
+      if (miss.length) { n++; rows.push([n, s.id || '', fullName(s), clsLabel(s.level, s.group), miss.join(' ، ')]); }
+    });
+    if (!rows.length) { toast('لا توجد ملفات ناقصة ضمن القائمة المعروضة'); return; }
+    printDoc('قائمة التلاميذ ذوي الملفات الناقصة', tbl(['ر.ت', 'رقم التعريف', 'اللقب والاسم', 'القسم', 'الوثائق الناقصة'], rows) +
+      '<p style="text-align:right;margin-top:8px">العدد: ' + n + '</p>' + SIGN, 'السنة الدراسية: ' + esc(yr()));
+  };
+  window.sfExport = function () {
+    sfCompute();
+    if (!sfFiltered.length) { toast('لا توجد بيانات للتصدير'); return; }
+    var all = load(K_FILES, {});
+    var head = ['ر.ت', 'رقم التعريف', 'اللقب', 'الاسم', 'القسم'].concat(SF_DOCS.map(function (d) { return d.label; })).concat(['عدد الوثائق', 'ملاحظات']);
+    var rows = sfFiltered.map(function (s, i) {
+      var r = all[sfKey(s)] || { docs: {}, note: '' }, c = 0;
+      var cells = SF_DOCS.map(function (d) { var ok = !!(r.docs && r.docs[d.k]); if (ok) c++; return ok ? 'نعم' : 'لا'; });
+      return [i + 1, s.id || '', s.surname || '', s.name || '', clsLabel(s.level, s.group)].concat(cells).concat([c + '/' + SF_DOCS.length, r.note || '']);
+    });
+    xlsx('ملفات_التلاميذ_' + yr() + '.xlsx', 'ملفات التلاميذ', 'متابعة ملفات التلاميذ', head, rows);
+  };
+
+  /* ---------- 2.ب) المجلس الاستثنائي ---------- */
+  var EC_CASES = ['قبول استثنائي (تجاوز السن / وافد)', 'إعادة إدماج تلميذ مشطوب', 'إعادة السنة استثنائياً', 'ترقية استثنائية', 'تغيير الفوج / المستوى', 'حالة اجتماعية أو صحية خاصة', 'أخرى'];
+  var EC_DECISIONS = ['موافقة', 'رفض', 'تأجيل'];
+  var ecMap = {};
+
+  function ecFillStatic() {
+    var c = $('ecCase');
+    if (c && !c.options.length) c.innerHTML = EC_CASES.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    var d = $('ecDecision');
+    if (d && !d.options.length) d.innerHTML = EC_DECISIONS.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    if ($('ecDate') && !$('ecDate').value) $('ecDate').value = today();
+    ecMap = {};
+    var opts = '';
+    SD().forEach(function (s) {
+      var lab = (s.id || '') + ' — ' + fullName(s) + ' (' + clsLabel(s.level, s.group) + ')';
+      ecMap[lab] = { s: s, struck: false }; opts += '<option value="' + esc(lab) + '"></option>';
+    });
+    XD().forEach(function (s) {
+      var lab = (s.id || '') + ' — ' + fullName(s) + ' (مشطوب)';
+      ecMap[lab] = { s: s, struck: true }; opts += '<option value="' + esc(lab) + '"></option>';
+    });
+    var dl = $('ecStudentList');
+    if (dl) dl.innerHTML = opts;
+  }
+  function ecRender() {
+    ecFillStatic();
+    var tb = $('ecBody');
+    if (!tb) return;
+    var f = ($('ecFilter') || {}).value || '';
+    var all = load(K_EXC, []);
+    var list = all.filter(function (r) { return !f || r.decision === f; });
+    var st = $('ecStats');
+    if (st) st.textContent = 'عدد القرارات: ' + all.length + ' — موافقة: ' + all.filter(function (r) { return r.decision === 'موافقة'; }).length +
+      ' — رفض: ' + all.filter(function (r) { return r.decision === 'رفض'; }).length + ' — تأجيل: ' + all.filter(function (r) { return r.decision === 'تأجيل'; }).length;
+    if (!list.length) {
+      tb.innerHTML = '<tr><td colspan="8" class="text-center p-6 text-slate-500">لا توجد قرارات مسجّلة.</td></tr>';
+      return;
+    }
+    tb.innerHTML = list.map(function (r, i) {
+      var col = r.decision === 'موافقة' ? 'bg-emerald-600' : (r.decision === 'رفض' ? 'bg-red-600' : 'bg-orange-500');
+      return '<tr class="border-b hover:bg-slate-50">' +
+        '<td class="p-2 border text-center">' + (i + 1) + '</td>' +
+        '<td class="p-2 border font-mono text-[11px]">' + esc(r.date) + '</td>' +
+        '<td class="p-2 border font-semibold">' + esc(r.studentName) + (r.struck ? ' <span class="text-red-600 text-[10px]">(مشطوب)</span>' : '') + '</td>' +
+        '<td class="p-2 border">' + esc(r.classLabel) + '</td>' +
+        '<td class="p-2 border">' + esc(r.caseType) + '</td>' +
+        '<td class="p-2 border text-center"><span class="' + col + ' text-white text-[11px] font-bold px-2 py-0.5">' + esc(r.decision) + '</span></td>' +
+        '<td class="p-2 border">' + esc(r.notes || '') + '</td>' +
+        '<td class="p-2 border text-center whitespace-nowrap">' +
+        '<button onclick="ecPrintOne(\'' + esc(r.id) + '\')" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-xs ml-1" title="طباعة القرار"><i class="fa-solid fa-print"></i></button>' +
+        '<button onclick="ecDelete(\'' + esc(r.id) + '\')" class="square-btn bg-red-600 hover:bg-red-700 text-white px-2 py-1 text-xs" title="حذف"><i class="fa-solid fa-trash-can"></i></button>' +
+        '</td></tr>';
+    }).join('');
+  }
+  window.ecRender = ecRender;
+  window.ecAdd = function () {
+    var ent = ecMap[$('ecStudent').value];
+    if (!ent) { toast('اختر التلميذ من القائمة المقترحة'); return; }
+    var date = $('ecDate').value || today(), cs = $('ecCase').value, dec = $('ecDecision').value;
+    var rec = {
+      id: 'EC' + Date.now(), date: date, studentId: ent.s.id || '', studentName: fullName(ent.s),
+      classLabel: clsLabel(ent.s.level, ent.s.group), struck: ent.struck, caseType: cs, decision: dec, notes: ($('ecNotes').value || '').trim()
+    };
+    var list = load(K_EXC, []);
+    list.unshift(rec);
+    if (!save(K_EXC, list)) return;
+    $('ecStudent').value = ''; $('ecNotes').value = '';
+    ecRender();
+    toast('تم تسجيل قرار المجلس الاستثنائي');
+    if (ent.struck && dec === 'موافقة' && cs === EC_CASES[1]) {
+      ask('تنفيذ القرار', 'سيتم استرجاع التلميذ(ة) ' + rec.studentName + ' من قائمة المشطوبين إلى قائمة التلاميذ. متابعة؟', function () {
+        var idx = XD().indexOf(ent.s);
+        if (idx > -1 && typeof restoreStruckStudent === 'function') { restoreStruckStudent(idx); ecRender(); }
+      });
+    }
+  };
+  window.ecDelete = function (id) {
+    ask('حذف القرار', 'هل تريد حذف هذا القرار نهائياً؟', function () {
+      save(K_EXC, load(K_EXC, []).filter(function (r) { return r.id !== id; }));
+      ecRender(); toast('تم حذف القرار');
+    });
+  };
+  window.ecPrintOne = function (id) {
+    var r = load(K_EXC, []).filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    printDoc('قرار المجلس الاستثنائي',
+      '<table style="margin-top:14px"><tbody>' +
+      '<tr><th>تاريخ الانعقاد</th><td>' + esc(r.date) + '</td><th>التلميذ(ة)</th><td>' + esc(r.studentName) + '</td></tr>' +
+      '<tr><th>رقم التعريف</th><td>' + esc(r.studentId) + '</td><th>القسم</th><td>' + esc(r.classLabel) + '</td></tr>' +
+      '<tr><th>موضوع الحالة</th><td colspan="3">' + esc(r.caseType) + '</td></tr>' +
+      '<tr><th>القرار</th><td colspan="3"><b>' + esc(r.decision) + '</b></td></tr>' +
+      '<tr><th>ملاحظات</th><td colspan="3">' + esc(r.notes || '—') + '</td></tr></tbody></table>' +
+      '<div class="sg"><span>أعضاء المجلس</span><span>مدير المؤسسة</span></div>', 'السنة الدراسية: ' + esc(yr()));
+  };
+  window.ecPrintMinutes = function () {
+    var f = ($('ecFilter') || {}).value || '';
+    var list = load(K_EXC, []).filter(function (r) { return !f || r.decision === f; });
+    if (!list.length) { toast('لا توجد قرارات لطباعتها'); return; }
+    printDoc('محضر المجلس الاستثنائي',
+      '<p style="text-align:right;line-height:2;margin-top:12px">اجتمع المجلس الاستثنائي بمتوسطة الشهيد خالد مكاوي (سطاوالي) للنظر في الحالات الاستثنائية للتلاميذ، وبعد المداولة تقرر ما يلي:</p>' +
+      tbl(['ر.ت', 'التاريخ', 'التلميذ(ة)', 'القسم', 'موضوع الحالة', 'القرار', 'ملاحظات'],
+        list.map(function (r, i) { return [i + 1, r.date, r.studentName + (r.struck ? ' (مشطوب)' : ''), r.classLabel, r.caseType, r.decision, r.notes || '']; })) +
+      '<div class="sg"><span>أعضاء المجلس</span><span>مدير المؤسسة</span></div>', 'السنة الدراسية: ' + esc(yr()));
+  };
+  window.ecExport = function () {
+    var list = load(K_EXC, []);
+    if (!list.length) { toast('لا توجد قرارات للتصدير'); return; }
+    xlsx('المجلس_الاستثنائي_' + yr() + '.xlsx', 'المجلس الاستثنائي', 'قرارات المجلس الاستثنائي',
+      ['ر.ت', 'التاريخ', 'رقم التعريف', 'التلميذ(ة)', 'القسم', 'موضوع الحالة', 'القرار', 'ملاحظات'],
+      list.map(function (r, i) { return [i + 1, r.date, r.studentId, r.studentName, r.classLabel, r.caseType, r.decision, r.notes || '']; }));
+  };
+
+  /* ---------- 2.ج) المشطوبون ---------- */
+  function esRender() {
+    var tb = $('esBody');
+    if (!tb) return;
+    var q = (($('esSearch') || {}).value || '').trim().toLowerCase();
+    var all = XD();
+    var rows = [];
+    all.forEach(function (s, i) {
+      if (q && (String(s.id || '') + ' ' + fullName(s)).toLowerCase().indexOf(q) < 0) return;
+      rows.push({ s: s, i: i });
+    });
+    var st = $('esStats');
+    if (st) st.textContent = 'عدد التلاميذ المشطوبين: ' + all.length;
+    if (!rows.length) {
+      tb.innerHTML = '<tr><td colspan="9" class="text-center p-6 text-slate-500">' + (q ? 'لا توجد نتائج للبحث.' : 'لا يوجد تلاميذ مشطوبون حالياً.') + '</td></tr>';
+      return;
+    }
+    tb.innerHTML = rows.map(function (o) {
+      var s = o.s, i = o.i;
+      var d = s.struckAt ? new Date(s.struckAt).toLocaleDateString('ar-DZ') : '—';
+      return '<tr class="border-b hover:bg-slate-50">' +
+        '<td class="p-2 border font-mono font-bold text-edu-blue">' + esc(s.id || '') + '</td>' +
+        '<td class="p-2 border font-semibold">' + esc(s.surname || '') + '</td>' +
+        '<td class="p-2 border">' + esc(s.name || '') + '</td>' +
+        '<td class="p-2 border">' + esc(s.gender || '') + '</td>' +
+        '<td class="p-2 border font-mono">' + esc(s.birthDate || '') + '</td>' +
+        '<td class="p-2 border font-bold">' + esc(s.level || '') + '</td>' +
+        '<td class="p-2 border text-center font-mono">' + esc(s.group || '') + '</td>' +
+        '<td class="p-2 border text-xs">' + esc(d) + '</td>' +
+        '<td class="p-2 border text-center whitespace-nowrap"><div class="flex flex-wrap gap-1 justify-center">' +
+        '<button onclick="printStruckNotice(struckStudents[' + i + '],1)" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-[10px] font-bold" title="الإشعار الأول">إ1</button>' +
+        '<button onclick="printStruckNotice(struckStudents[' + i + '],2)" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-[10px] font-bold" title="الإشعار الثاني">إ2</button>' +
+        '<button onclick="printStruckNotice(struckStudents[' + i + '],3)" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-[10px] font-bold" title="الإشعار الثالث">إ3</button>' +
+        '<button onclick="printStruckNotice(struckStudents[' + i + '],\'excuse\')" class="square-btn bg-red-600 hover:bg-red-700 text-white px-2 py-1 text-[10px] font-bold" title="إعذار">إعذار</button>' +
+        '<button onclick="restoreStruckStudent(' + i + ')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 text-[10px] font-bold" title="استرجاع التلميذ"><i class="fa-solid fa-rotate-left"></i></button>' +
+        '</div></td></tr>';
+    }).join('');
+  }
+  window.esRender = esRender;
+  window.esPrintList = function () {
+    var all = XD();
+    if (!all.length) { toast('لا يوجد تلاميذ مشطوبون'); return; }
+    printDoc('القائمة الاسمية للتلاميذ المشطوبين',
+      tbl(['ر.ت', 'رقم التعريف', 'اللقب', 'الاسم', 'تاريخ الميلاد', 'المستوى', 'الفوج', 'تاريخ الشطب'],
+        all.map(function (s, i) { return [i + 1, s.id || '', s.surname || '', s.name || '', s.birthDate || '', s.level || '', s.group || '', s.struckAt ? new Date(s.struckAt).toLocaleDateString('ar-DZ') : '—']; })) +
+      '<p style="text-align:right;margin-top:8px">العدد: ' + all.length + '</p>' + SIGN, 'السنة الدراسية: ' + esc(yr()));
+  };
+  window.esExport = function () {
+    var all = XD();
+    if (!all.length) { toast('لا يوجد تلاميذ مشطوبون'); return; }
+    xlsx('التلاميذ_المشطوبون_' + yr() + '.xlsx', 'المشطوبون', 'قائمة التلاميذ المشطوبين',
+      ['ر.ت', 'رقم التعريف', 'اللقب', 'الاسم', 'الجنس', 'تاريخ الميلاد', 'المستوى', 'الفوج', 'تاريخ الشطب'],
+      all.map(function (s, i) { return [i + 1, s.id || '', s.surname || '', s.name || '', s.gender || '', s.birthDate || '', s.level || '', s.group || '', s.struckAt ? new Date(s.struckAt).toLocaleDateString('ar-DZ') : '—']; }));
+  };
+  // بقاء تبويب المشطوبين متزامناً عند الاسترجاع من أي مكان
+  if (typeof window.renderStruckStudentsTable === 'function') {
+    var _orig = window.renderStruckStudentsTable;
+    window.renderStruckStudentsTable = function () {
+      var r = _orig.apply(this, arguments);
+      try { if (window.__entryTab === 'struck') esRender(); } catch (e) {}
+      return r;
+    };
+  }
+
+  /* =====================================================================
+     3) إسناد المواد: طباعة القائمة الاسمية للأساتذة المسندين
+     ===================================================================== */
+  window.printAssignedTeachers = function () {
+    var y = yr();
+    var list = AD().filter(function (a) { return a && (!a.year || a.year === y); });
+    var lv = ($('assignFLevel') || {}).value || '', gp = ($('assignFGroup') || {}).value || '';
+    if (lv) list = list.filter(function (a) { return a.level === lv; });
+    if (gp) list = list.filter(function (a) { return String(a.group) === String(gp); });
+    if (!list.length) { toast('لا توجد إسنادات لطباعتها — أسند المواد للأساتذة أولاً'); return; }
+    var users = UD(), map = {}, order = [];
+    list.forEach(function (a) {
+      var name = String(a.teacher || a.responsible || '').replace(/\s*\(مستخلف\)\s*/g, '').trim() || '—';
+      var key = a.teacherId ? String(a.teacherId) : name;
+      if (!map[key]) { map[key] = { name: name, id: a.teacherId || '', subjects: [], classes: [], sub: false }; order.push(key); }
+      var m = map[key];
+      if (a.subject && m.subjects.indexOf(a.subject) < 0) m.subjects.push(a.subject);
+      var c = clsLabel(a.level, a.group);
+      if (c && m.classes.indexOf(c) < 0) m.classes.push(c);
+      if (/مستخلف/.test(String(a.teacher || ''))) m.sub = true;
+    });
+    order.sort(function (a, b) { return map[a].name.localeCompare(map[b].name, 'ar'); });
+    var rows = order.map(function (k, i) {
+      var m = map[k];
+      var u = users.filter(function (x) { return m.id && String(x.id) === String(m.id); })[0] || {};
+      return [i + 1, m.name, u.role || 'أستاذ', m.subjects.join(' ، '), m.classes.join(' ، '), m.classes.length, m.sub ? 'استخلاف / تكملة نصاب' : ''];
+    });
+    var sub = 'السنة الدراسية: ' + esc(y) + (lv ? ' — المستوى: ' + esc(lv) : '') + (gp ? ' — الفوج: ' + esc(gp) : '');
+    printDoc('القائمة الاسمية للأساتذة المسندين',
+      tbl(['ر.ت', 'اللقب والاسم', 'الرتبة', 'المادة', 'الأقسام المسندة', 'عدد الأقسام', 'ملاحظات'], rows) +
+      '<p style="text-align:right;margin-top:8px">عدد الأساتذة المسندين: ' + rows.length + '</p>' + SIGN, sub);
+  };
+
+  /* =====================================================================
+     4) ملفات المستخدمين: طباعة القوائم الاسمية
+     ===================================================================== */
+  var ADMIN_RE = /مشرف|مقتصد|مساعد|مدير|ناظر|كاتب|مستشار|امين|وكيل|اداري/;
+  window.printStaffList = function (kind) {
+    var all = UD().slice();
+    var isT = function (u) { return typeof window.isTeacherUser === 'function' ? window.isTeacherUser(u) : !!u.subject; };
+    var isA = function (u) { return !isT(u) && ADMIN_RE.test(nz(u.role)); };
+    var list, title, withSubject = false;
+    if (kind === 'teachers') { list = all.filter(isT); title = 'القائمة الاسمية للأساتذة'; withSubject = true; }
+    else if (kind === 'admins') { list = all.filter(isA); title = 'القائمة الاسمية للإداريين'; }
+    else { list = all; title = 'القائمة الاسمية للموظفين'; withSubject = true; }
+    if (!list.length) { toast('لا توجد بيانات لطباعتها ضمن هذه الفئة — تحقق من ملف الموظفين'); return; }
+    list.sort(function (a, b) { return String(a.surname || '').localeCompare(String(b.surname || ''), 'ar'); });
+    var head = ['ر.ت', 'رقم التعريف', 'اللقب', 'الاسم', 'تاريخ الميلاد', 'مكان الميلاد', 'الصفة / الرتبة'];
+    if (withSubject) head.push('المادة');
+    head.push('رقم الهاتف', 'الإمضاء');
+    var rows = list.map(function (u, i) {
+      var r = [i + 1, u.id || '', u.surname || '', u.name || '', u.birthDate || '', u.birthPlace || '', u.role || ''];
+      if (withSubject) r.push(u.subject || '');
+      r.push(u.phone || '', '');
+      return r;
+    });
+    printDoc(title, tbl(head, rows) + '<p style="text-align:right;margin-top:8px">العدد الإجمالي: ' + rows.length + '</p>' + SIGN, 'السنة الدراسية: ' + esc(yr()));
+  };
+
+  /* ---------- تهيئة عند تحميل الصفحة ---------- */
+  function init() { try { pnBadge(); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
 </script>
 </body>
 </html>
