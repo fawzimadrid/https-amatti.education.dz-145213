@@ -409,21 +409,20 @@
         <div style="position:absolute;inset:0;background:rgba(15,23,42,0.55);"></div>
         <div class="relative bg-white shadow-2xl p-0" style="border-radius:0; width:min(580px, 96vw); max-width:580px; border:1px solid #cbd5e1;">
             <div class="bg-white p-8 md:p-10">
-                <div class="text-center mb-6">
+                <div class="text-center mb-8">
                     <img src="https://amatti.education.dz/assets/img/logo_black.png" 
                          alt="شعار وزارة التربية الوطنية" 
-                         class="mx-auto mb-3 object-contain"
-                         style="height:140px; max-width:100%;"
-                         onerror="this.onerror=null; this.src='https://placehold.co/320x140/0066b2/ffffff?text=التربية+الوطنية';">
+                         class="mx-auto mb-2 object-contain"
+                         style="height:120px; max-width:100%;"
+                         onerror="this.onerror=null; this.src='https://placehold.co/280x100/0066b2/ffffff?text=التربية+الوطنية';">
                 </div>
                 <form id="form_login" onsubmit="event.preventDefault(); attemptLogin();" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">اختيار المديرية</label>
-                        <div class="relative flex items-stretch">
-                            <span class="inline-flex items-center justify-center bg-edu-blue text-white px-3 border border-edu-blue border-l-0" style="border-radius:0; min-width:48px;" title="اختيار المديرية">
-                                <i class="fa-solid fa-location-dot"></i>
+                        <div class="flex items-stretch w-full border border-slate-300 bg-white" style="border-radius:0;">
+                            <span class="inline-flex items-center gap-1 bg-edu-blue text-white text-xs font-bold px-3 py-3 whitespace-nowrap" style="border-radius:0;">
+                                <i class="fa-solid fa-location-dot"></i> اختيار المديرية
                             </span>
-                            <select id="loginDirectorate" name="iap" class="w-full text-sm p-3 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue" style="border-radius:0; border-right:0;">
+                            <select id="loginDirectorate" name="iap" class="flex-1 text-sm p-3 border-0 bg-white focus:outline-none focus:border-edu-blue" style="border-radius:0;">
                             <option value="">-- الرجاء اختيار مديرية التربية --</option>
                             <option value="أدرار">أدرار</option>
                             <option value="الشلف">الشلف</option>
@@ -493,7 +492,7 @@
                             <i class="fa-solid fa-user absolute right-3 top-1/2 -translate-y-1/2 text-edu-blue"></i>
                             <input type="text" id="loginUser" name="username" value="" placeholder="اسم المستخدم" 
                                    class="w-full text-sm p-3 pr-10 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue" 
-                                   style="border-radius:0;" autocomplete="username" readonly onfocus="this.removeAttribute('readonly');">
+                                   style="border-radius:0;" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
                         </div>
                     </div>
                     <div>
@@ -501,10 +500,9 @@
                             <i class="fa-solid fa-lock absolute right-3 top-1/2 -translate-y-1/2 text-edu-blue"></i>
                             <input type="password" id="loginPass" name="password" value="" placeholder="كلمة المرور" 
                                    class="w-full text-sm p-3 pr-10 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue" 
-                                   style="border-radius:0; -webkit-text-security:circle;" autocomplete="current-password" readonly onfocus="this.removeAttribute('readonly');">
+                                   style="border-radius:0; -webkit-text-security:circle;" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
                         </div>
                     </div>
-                    <p id="loginError" class="text-xs text-red-600 font-bold hidden text-center"></p>
                     <button type="submit" id="login_btn" class="square-btn w-full bg-edu-blue hover:bg-edu-darkblue text-white py-3.5 text-sm font-bold flex items-center justify-center gap-2">
                         <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
                     </button>
@@ -515,6 +513,7 @@
                     </div>
                 </form>
             </div>
+            <p id="loginError" class="text-xs font-bold hidden text-center mx-auto mt-3 px-3 py-1.5" style="color:#fff;background:#7f1d1d;border:none;border-radius:0;width:fit-content;max-width:90%;"></p>
         </div>
     </div>
 
@@ -575,67 +574,17 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">مديرية التربية</label>
                             <select id="iap2" name="iap" required class="w-full text-sm p-2.5 border border-slate-300 bg-white focus:outline-none focus:border-edu-blue" style="border-radius:0;">
-<option value="">مديرية التربية</option>
-                                <option value="أدرار">أدرار</option>
-                                <option value="الشلف">الشلف</option>
-                                <option value="الأغواط">الأغواط</option>
-                                <option value="أم البواقي">أم البواقي</option>
-                                <option value="باتنة">باتنة</option>
-                                <option value="بجاية">بجاية</option>
-                                <option value="بسكرة">بسكرة</option>
-                                <option value="بشار">بشار</option>
-                                <option value="البليدة">البليدة</option>
-                                <option value="البويرة">البويرة</option>
-                                <option value="تمنراست">تمنراست</option>
-                                <option value="تبسة">تبسة</option>
-                                <option value="تلمسان">تلمسان</option>
-                                <option value="تيارت">تيارت</option>
-                                <option value="تيزي وزو">تيزي وزو</option>
+                                <option value="">مديرية التربية</option>
                                 <option value="الجزائر غرب">الجزائر غرب</option>
                                 <option value="الجزائر وسط">الجزائر وسط</option>
                                 <option value="الجزائر شرق">الجزائر شرق</option>
-                                <option value="الجلفة">الجلفة</option>
-                                <option value="جيجل">جيجل</option>
-                                <option value="سطيف">سطيف</option>
-                                <option value="سعيدة">سعيدة</option>
-                                <option value="سكيكدة">سكيكدة</option>
-                                <option value="سيدي بلعباس">سيدي بلعباس</option>
-                                <option value="عنابة">عنابة</option>
-                                <option value="قالمة">قالمة</option>
-                                <option value="قسنطينة">قسنطينة</option>
-                                <option value="المدية">المدية</option>
-                                <option value="مستغانم">مستغانم</option>
-                                <option value="المسيلة">المسيلة</option>
-                                <option value="معسكر">معسكر</option>
-                                <option value="ورقلة">ورقلة</option>
                                 <option value="وهران">وهران</option>
-                                <option value="البيض">البيض</option>
-                                <option value="إليزي">إليزي</option>
-                                <option value="برج بوعريريج">برج بوعريريج</option>
-                                <option value="بومرداس">بومرداس</option>
-                                <option value="الطارف">الطارف</option>
-                                <option value="تندوف">تندوف</option>
-                                <option value="تيسمسيلت">تيسمسيلت</option>
-                                <option value="الوادي">الوادي</option>
-                                <option value="خنشلة">خنشلة</option>
-                                <option value="سوق أهراس">سوق أهراس</option>
-                                <option value="تيبازة">تيبازة</option>
-                                <option value="ميلة">ميلة</option>
-                                <option value="عين الدفلى">عين الدفلى</option>
-                                <option value="النعامة">النعامة</option>
-                                <option value="عين تيموشنت">عين تيموشنت</option>
-                                <option value="غرداية">غرداية</option>
-                                <option value="غليزان">غليزان</option>
-                                <option value="تيميمون">تيميمون</option>
-                                <option value="برج باجي مختار">برج باجي مختار</option>
-                                <option value="أولاد جلال">أولاد جلال</option>
-                                <option value="بني عباس">بني عباس</option>
-                                <option value="عين صالح">عين صالح</option>
-                                <option value="عين قزام">عين قزام</option>
-                                <option value="تقرت">تقرت</option>
-                                <option value="جانت">جانت</option>
-                                <option value="المغير">المغير</option>
-                                <option value="المنيعة">المنيعة</option>
+                                <option value="قسنطينة">قسنطينة</option>
+                                <option value="عنابة">عنابة</option>
+                                <option value="سطيف">سطيف</option>
+                                <option value="تلمسان">تلمسان</option>
+                                <option value="باتنة">باتنة</option>
+                                <option value="بجاية">بجاية</option>
                             </select>
                         </div>
                     </div>
@@ -684,7 +633,7 @@
                      alt="شعار وزارة التربية الوطنية" 
                      class="h-12 w-auto object-contain"
                      onerror="this.onerror=null; this.src='https://placehold.co/120x50/0066b2/ffffff?text=التربية+الوطنية';">
-                <span class="hidden sm:block self-stretch w-px bg-white/40 my-1" aria-hidden="true" style="margin-inline: 2rem;"></span>
+                <span class="hidden sm:block self-stretch w-px bg-white/40 my-1" aria-hidden="true" style="margin-inline: 2.5rem;"></span>
                 <div class="flex flex-col leading-tight" style="margin-inline-start: 1.5rem;">
                     <span class="text-sm md:text-base font-bold">مديرية التربية للجزائر غرب</span>
                     <span class="text-xs md:text-sm font-semibold text-blue-100">متوسطة الشهيد خالد مكاوي (سطاوالي)</span>
@@ -740,166 +689,7 @@
                 </button>
             </div>
 
-            
-            <!-- تسيير الهياكل والمرافق — صفحة كاملة -->
-            <div id="view-structures" class="view-page hidden">
-                <div class="bg-white border border-slate-300 p-4 md:p-6">
-                    <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
-                        <h2 class="text-lg font-bold text-orange-800 flex items-center gap-2">
-                            <i class="fa-solid fa-building-circle-check"></i> تسيير الهياكل والمرافق المؤسساتية
-                        </h2>
-                        <div class="flex gap-2 flex-wrap">
-                            <button onclick="saveStructures()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold flex items-center gap-2">
-                                <i class="fa-solid fa-floppy-disk"></i> حجز وحفظ
-                            </button>
-                            <button onclick="navigateTo('home')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 text-xs font-bold">العودة</button>
-                        </div>
-                    </div>
-                    <p class="text-xs text-slate-600 mb-4">حجز وتحديث أعداد الهياكل والمرافق والعتاد — القيم محفوظة في قاعدة بيانات المنصة.</p>
-
-                    <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
-                        <button type="button" id="structTabRooms" onclick="switchStructTab('rooms')" class="square-btn active-tab px-4 py-2 text-xs font-bold"><i class="fa-solid fa-door-open text-edu-blue"></i> القاعات والمرافق</button>
-                        <button type="button" id="structTabEquip" onclick="switchStructTab('equip')" class="square-btn px-4 py-2 text-xs font-bold"><i class="fa-solid fa-toolbox text-orange-600"></i> العتاد</button>
-                        <button type="button" id="structTabIT" onclick="switchStructTab('it')" class="square-btn px-4 py-2 text-xs font-bold"><i class="fa-solid fa-computer text-emerald-600"></i> الإعلام الآلي</button>
-                    </div>
-
-                    <!-- تبويب القاعات -->
-                    <div id="structPanel_rooms">
-                        <div class="bg-white p-4 border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="p-4 border border-slate-200 bg-slate-50">
-                                <h4 class="font-bold text-sm text-slate-700 mb-3">القاعات التدريسية والمخابر</h4>
-                                <div class="space-y-3 text-xs">
-                                    <div class="flex justify-between items-center gap-2">
-                                        <label>عدد الحجرات / الأقسام:</label>
-                                        <input type="number" id="structRooms" min="0" max="100" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                    </div>
-                                    <div class="flex justify-between items-center gap-2">
-                                        <label>المخابر المجهزة:</label>
-                                        <input type="number" id="structLabs" min="0" max="50" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                    </div>
-                                    <div class="flex justify-between items-center gap-2">
-                                        <label>ورشات التكنولوجيا:</label>
-                                        <input type="number" id="structWorkshops" min="0" max="20" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                    </div>
-                                    <div class="flex justify-between items-center gap-2">
-                                        <label>قاعات الإعلام الآلي:</label>
-                                        <input type="number" id="structIT" min="0" max="20" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 border border-slate-200 bg-slate-50">
-                                <h4 class="font-bold text-sm text-slate-700 mb-3">المرافق العامة</h4>
-                                <div class="space-y-3 text-xs">
-                                    <div class="flex justify-between items-center gap-2">
-                                        <label>المكتبة:</label>
-                                        <select id="structLibrary" class="w-36 p-2 border border-slate-300 bg-white" style="border-radius:0;">
-                                            <option value="متوفرة">متوفرة</option>
-                                            <option value="غير متوفرة">غير متوفرة</option>
-                                        </select>
-                                    </div>
-                                    <div class="flex justify-between items-center gap-2">
-                                        <label>الملعب / الساحة:</label>
-                                        <select id="structStadium" class="w-36 p-2 border border-slate-300 bg-white" style="border-radius:0;">
-                                            <option value="عملي">عملي</option>
-                                            <option value="غير عملي">غير عملي</option>
-                                            <option value="غير متوفر">غير متوفر</option>
-                                        </select>
-                                    </div>
-                                    <div class="flex justify-between items-center gap-2">
-                                        <label>نظام الإطعام:</label>
-                                        <select id="structBoard" class="w-36 p-2 border border-slate-300 bg-white" style="border-radius:0;">
-                                            <option value="نصف داخلي">نصف داخلي</option>
-                                            <option value="داخلي">داخلي</option>
-                                            <option value="خارجي">خارجي</option>
-                                        </select>
-                                    </div>
-                                    <div class="flex justify-between items-center gap-2">
-                                        <label>قاعة الرياضة:</label>
-                                        <input type="number" id="structGym" min="0" max="20" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- تبويب العتاد -->
-                    <div id="structPanel_equip" class="hidden">
-                        <div class="bg-white p-4 border border-slate-200">
-                            <h4 class="font-bold text-sm text-slate-700 mb-3">العتاد التربوي والإداري</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                                <div class="flex justify-between items-center gap-2 border border-slate-200 p-3">
-                                    <label>طاولات التلاميذ:</label>
-                                    <input type="number" id="structDesks" min="0" class="w-24 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                </div>
-                                <div class="flex justify-between items-center gap-2 border border-slate-200 p-3">
-                                    <label>كراسي التلاميذ:</label>
-                                    <input type="number" id="structChairs" min="0" class="w-24 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                </div>
-                                <div class="flex justify-between items-center gap-2 border border-slate-200 p-3">
-                                    <label>سبورات:</label>
-                                    <input type="number" id="structBlackboards" min="0" class="w-24 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                </div>
-                                <div class="flex justify-between items-center gap-2 border border-slate-200 p-3">
-                                    <label>مكاتب إدارية:</label>
-                                    <input type="number" id="structAdminDesks" min="0" class="w-24 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                </div>
-                                <div class="flex justify-between items-center gap-2 border border-slate-200 p-3">
-                                    <label>خزائن:</label>
-                                    <input type="number" id="structCabinets" min="0" class="w-24 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                </div>
-                                <div class="md:col-span-2">
-                                    <label class="block font-bold mb-1">ملاحظات العتاد</label>
-                                    <textarea id="structEquipNotes" rows="3" class="w-full p-2 border border-slate-300 bg-white" style="border-radius:0;" placeholder="ملاحظات حول حالة العتاد..."></textarea>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- تبويب الإعلام الآلي -->
-                    <div id="structPanel_it" class="hidden">
-                        <div class="bg-white p-4 border border-slate-200">
-                            <h4 class="font-bold text-sm text-slate-700 mb-3">تجهيزات الإعلام الآلي</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                                <div class="flex justify-between items-center gap-2 border border-slate-200 p-3">
-                                    <label>حواسيب قاعة الإعلام:</label>
-                                    <input type="number" id="structPCs" min="0" class="w-24 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                </div>
-                                <div class="flex justify-between items-center gap-2 border border-slate-200 p-3">
-                                    <label>طابعات:</label>
-                                    <input type="number" id="structPrinters" min="0" class="w-24 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                </div>
-                                <div class="flex justify-between items-center gap-2 border border-slate-200 p-3">
-                                    <label>أجهزة عرض (DataShow):</label>
-                                    <input type="number" id="structProjectors" min="0" class="w-24 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
-                                </div>
-                                <div class="flex justify-between items-center gap-2 border border-slate-200 p-3">
-                                    <label>اتصال بالإنترنت:</label>
-                                    <select id="structInternet" class="w-36 p-2 border border-slate-300 bg-white" style="border-radius:0;">
-                                        <option value="متوفر">متوفر</option>
-                                        <option value="غير متوفر">غير متوفر</option>
-                                        <option value="محدود">محدود</option>
-                                    </select>
-                                </div>
-                                <div class="md:col-span-2">
-                                    <label class="block font-bold mb-1">ملاحظات الإعلام الآلي</label>
-                                    <textarea id="structITNotes" rows="3" class="w-full p-2 border border-slate-300 bg-white" style="border-radius:0;" placeholder="ملاحظات حول التجهيزات..."></textarea>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex justify-end gap-3 mt-6 pt-3 border-t">
-                        <button onclick="saveStructures()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-floppy-disk"></i> حجز وحفظ
-                        </button>
-                        <button onclick="navigateTo('home')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-house"></i> الصفحة الرئيسية
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-<!-- 2. Home Page View -->
+            <!-- 2. Home Page View -->
             <div id="view-home" class="view-page">
                 <!-- Faded Red Window - أزرار الخريطة التربوية + الوثائق الرسمية -->
                 <div class="bg-red-50 p-4 mb-6 flex flex-wrap items-center justify-start gap-2">
@@ -1198,7 +988,7 @@
                         <h2 class="text-lg md:text-xl font-bold text-edu-blue flex items-center gap-2">
                             <i class="fa-solid fa-graduation-cap"></i> فضاء التمدرس
                         </h2>
-                        <p class="text-xs text-slate-600 mt-2 border-t border-slate-200 pt-2">الأيقونات المفعّلة فقط: الدخول المدرسي · إسناد المواد · التمدرس بالأرقام · إشعارات أولياء التلاميذ</p>
+                        <p class="text-xs text-slate-600 mt-2 border-t border-slate-200 pt-2">الأيقونات المفعّلة: الدخول المدرسي · إسناد المواد · التمدرس بالأرقام · المواظبة · الامتحانات · تسيير النقاط</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
@@ -1252,21 +1042,6 @@
                         </div>
 
                         
-                        <!-- إشعارات أولياء التلاميذ -->
-                        <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md relative">
-                            <div class="flex justify-between items-start">
-                                <h3 class="font-bold text-slate-800 text-base">إشعارات أولياء التلاميذ</h3>
-                                <div class="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center text-xl shadow relative">
-                                    <i class="fa-solid fa-bell"></i>
-                                    <span id="schoolingNotifCount" class="hidden absolute -top-1 -left-1 bg-red-600 text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 flex items-center justify-center" style="border-radius:9999px;">0</span>
-                                </div>
-                            </div>
-                            <div class="mt-auto">
-                                <button onclick="triggerAction('parent-notifs')" class="square-btn w-auto px-6 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white font-bold text-xs shadow transition flex items-center gap-1">
-                                    <i class="fa-solid fa-right-to-bracket"></i> الدخول
-                                </button>
-                            </div>
-                        </div>
 
                         <!-- المواظبة المدرسية -->
                         <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md relative">
@@ -2736,11 +2511,43 @@
             <!-- 11. فضاء أولياء التلاميذ -->
             <div id="view-parents" class="view-page hidden">
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
+                    <div class="bg-teal-50 border border-teal-200 p-3 mb-6 flex flex-wrap justify-between items-center gap-2">
+                        <h2 class="text-lg font-bold text-teal-900 flex items-center gap-2">
+                            <i class="fa-solid fa-users-rectangle text-teal-600"></i> فضاء أولياء التلاميذ
+                        </h2>
+                        <button onclick="navigateTo('home')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-xs font-bold">
+                            <i class="fa-solid fa-house"></i> الرئيسية
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-2">
+                        <div class="square-card bg-white p-5 flex flex-col justify-between h-44 shadow-sm border border-slate-200 cursor-pointer" onclick="navigateTo('parents-accounts')">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-slate-800 text-base">تفعيل حسابات الأولياء</h3>
+                                <div class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-user-check"></i></div>
+                            </div>
+                            <div class="mt-auto"><button onclick="event.stopPropagation(); navigateTo('parents-accounts')" class="square-btn px-6 py-1.5 bg-edu-blue text-white font-bold text-xs flex items-center gap-1"><i class="fa-solid fa-right-to-bracket"></i> الدخول</button></div>
+                        </div>
+                        <div class="square-card bg-white p-5 flex flex-col justify-between h-44 shadow-sm border border-slate-200 cursor-pointer" onclick="navigateTo('parent-notifs')">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-slate-800 text-base">إشعارات أولياء التلاميذ</h3>
+                                <div class="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center text-xl shadow relative"><i class="fa-solid fa-bell"></i>
+                                <span id="schoolingNotifCount" class="hidden absolute -top-1 -left-1 bg-red-600 text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 flex items-center justify-center" style="border-radius:9999px;">0</span></div>
+                            </div>
+                            <div class="mt-auto"><button onclick="event.stopPropagation(); navigateTo('parent-notifs')" class="square-btn px-6 py-1.5 bg-edu-blue text-white font-bold text-xs flex items-center gap-1"><i class="fa-solid fa-right-to-bracket"></i> الدخول</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-parents-accounts" class="view-page hidden">
+                <div class="bg-white border border-slate-300 p-4 md:p-6">
                     <div class="bg-teal-50 border border-teal-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="text-lg font-bold text-teal-900 flex items-center gap-2">
-                            <i class="fa-solid fa-users-rectangle text-teal-600"></i> فضاء أولياء التلاميذ - تفعيل وتعطيل الحسابات
+                            <i class="fa-solid fa-user-check text-teal-600"></i> تفعيل حسابات أولياء التلاميذ
                         </h2>
-                        <span class="text-xs bg-teal-200 text-teal-800 px-3 py-1 font-bold">إدارة المنصة</span>
+                        <button onclick="navigateTo('parents')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-xs font-bold">
+                            <i class="fa-solid fa-arrow-right"></i> العودة
+                        </button>
                     </div>
                     <p class="text-xs text-slate-600 mb-4 border-b border-slate-200 pb-2">تفعيل أو تعطيل حسابات أولياء التلاميذ — يظهر كل التلاميذ المسجلين مع إمكانية البحث والتصفح.</p>
 
@@ -3289,7 +3096,168 @@
     </div>
 
     <!-- Structures Modal -->
-    <!-- structures modal removed — replaced by view-structures page -->
+
+            <div id="view-structures" class="view-page hidden">
+                <div class="bg-white border border-slate-300 p-4 md:p-6">
+                    <div class="bg-orange-50 border border-orange-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
+                        <h2 class="text-lg font-bold text-orange-900 flex items-center gap-2">
+                            <i class="fa-solid fa-building-circle-check"></i> تسيير الهياكل والمرافق المؤسساتية
+                        </h2>
+                        <button onclick="navigateTo('home')" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-xs font-bold">
+                            <i class="fa-solid fa-house"></i> الرئيسية
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
+                        <button type="button" id="structTab_facilities" onclick="switchStructTab('facilities')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold">الهياكل والمرافق</button>
+                        <button type="button" id="structTab_equipment" onclick="switchStructTab('equipment')" class="square-btn px-5 py-2.5 text-xs font-bold">العتاد</button>
+                        <button type="button" id="structTab_it" onclick="switchStructTab('it')" class="square-btn px-5 py-2.5 text-xs font-bold">الإعلام الآلي</button>
+                        <button type="button" id="structTab_transport" onclick="switchStructTab('transport')" class="square-btn px-5 py-2.5 text-xs font-bold">النقل</button>
+                        <button type="button" id="structTab_library" onclick="switchStructTab('library')" class="square-btn px-5 py-2.5 text-xs font-bold">المكتبة</button>
+                        <button type="button" id="structTab_logistics" onclick="switchStructTab('logistics')" class="square-btn px-5 py-2.5 text-xs font-bold">اللوجيستيات</button>
+                    </div>
+                    <div id="structPanel_facilities">
+                        <p class="text-xs text-slate-600 mb-4">حجز وتحديث أعداد الهياكل والمرافق — القيم محفوظة تلقائياً.</p>
+                        <div id="structFacilitiesHost"></div>
+                    </div>
+                    <div id="structPanel_equipment" class="hidden">
+                        <p class="text-xs text-slate-600 mb-3">جرد العتاد المدرسي (طاولات، كراسي، سبورات...)</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="border border-slate-200 p-4 space-y-2 text-xs">
+                                <div class="flex justify-between items-center gap-2"><label>طاولات التلاميذ:</label><input type="number" id="eqTables" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                                <div class="flex justify-between items-center gap-2"><label>كراسي التلاميذ:</label><input type="number" id="eqChairs" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                                <div class="flex justify-between items-center gap-2"><label>سبورات:</label><input type="number" id="eqBoards" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                                <div class="flex justify-between items-center gap-2"><label>خزائن:</label><input type="number" id="eqCabinets" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                            </div>
+                            <div class="border border-slate-200 p-4 space-y-2 text-xs">
+                                <div class="flex justify-between items-center gap-2"><label>طاولات الأساتذة:</label><input type="number" id="eqTeacherTables" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                                <div class="flex justify-between items-center gap-2"><label>كراسي الأساتذة:</label><input type="number" id="eqTeacherChairs" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                                <div class="flex justify-between items-center gap-2"><label>أجهزة عرض (DataShow):</label><input type="number" id="eqProjectors" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                                <div class="flex justify-between items-center gap-2"><label>ملاحظات:</label><input type="text" id="eqNotes" class="flex-1 p-2 border border-slate-300" style="border-radius:0;"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4"><button onclick="saveStructuresInventory()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-floppy-disk"></i> حفظ العتاد</button></div>
+                    </div>
+                    <div id="structPanel_it" class="hidden">
+                        <p class="text-xs text-slate-600 mb-3">جرد تجهيزات الإعلام الآلي</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="border border-slate-200 p-4 space-y-2">
+                                <div class="flex justify-between items-center gap-2"><label>حواسيب ثابتة:</label><input type="number" id="itDesktops" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                                <div class="flex justify-between items-center gap-2"><label>حواسيب محمولة:</label><input type="number" id="itLaptops" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                                <div class="flex justify-between items-center gap-2"><label>طابعات:</label><input type="number" id="itPrinters" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                            </div>
+                            <div class="border border-slate-200 p-4 space-y-2">
+                                <div class="flex justify-between items-center gap-2"><label>شاشات:</label><input type="number" id="itMonitors" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                                <div class="flex justify-between items-center gap-2"><label>شبكة الإنترنت:</label><select id="itInternet" class="w-28 p-2 border border-slate-300" style="border-radius:0;"><option>متوفرة</option><option>غير متوفرة</option></select></div>
+                                <div class="flex justify-between items-center gap-2"><label>ملاحظات:</label><input type="text" id="itNotes" class="flex-1 p-2 border border-slate-300" style="border-radius:0;"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4"><button onclick="saveStructuresInventory()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-floppy-disk"></i> حفظ الإعلام الآلي</button></div>
+                    </div>
+                    <div id="structPanel_transport" class="hidden">
+                        <p class="text-xs text-slate-600 mb-3">النقل المدرسي</p>
+                        <div class="border border-slate-200 p-4 space-y-2 text-xs max-w-lg">
+                            <div class="flex justify-between items-center gap-2"><label>عدد الحافلات:</label><input type="number" id="trBuses" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                            <div class="flex justify-between items-center gap-2"><label>عدد المقاعد:</label><input type="number" id="trSeats" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                            <div class="flex justify-between items-center gap-2"><label>حالة النقل:</label><select id="trStatus" class="w-28 p-2 border border-slate-300" style="border-radius:0;"><option>نشط</option><option>متوقف</option><option>غير متوفر</option></select></div>
+                        </div>
+                        <div class="mt-4"><button onclick="saveStructuresInventory()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-floppy-disk"></i> حفظ النقل</button></div>
+                    </div>
+                    <div id="structPanel_library" class="hidden">
+                        <p class="text-xs text-slate-600 mb-3">جرد المكتبة</p>
+                        <div class="border border-slate-200 p-4 space-y-2 text-xs max-w-lg">
+                            <div class="flex justify-between items-center gap-2"><label>عدد العناوين:</label><input type="number" id="libTitles" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                            <div class="flex justify-between items-center gap-2"><label>عدد النسخ:</label><input type="number" id="libCopies" min="0" class="w-24 text-center p-2 border border-slate-300" style="border-radius:0;"></div>
+                            <div class="flex justify-between items-center gap-2"><label>قاعة المطالعة:</label><select id="libReading" class="w-28 p-2 border border-slate-300" style="border-radius:0;"><option>متوفرة</option><option>غير متوفرة</option></select></div>
+                        </div>
+                        <div class="mt-4"><button onclick="saveStructuresInventory()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-floppy-disk"></i> حفظ المكتبة</button></div>
+                    </div>
+                    <div id="structPanel_logistics" class="hidden">
+                        <p class="text-xs text-slate-600 mb-3">اللوجيستيات والمخزون العام</p>
+                        <div class="border border-slate-200 p-4 space-y-2 text-xs max-w-lg">
+                            <div class="flex justify-between items-center gap-2"><label>مستودع العتاد:</label><select id="logWarehouse" class="w-28 p-2 border border-slate-300" style="border-radius:0;"><option>متوفر</option><option>غير متوفر</option></select></div>
+                            <div class="flex justify-between items-center gap-2"><label>مواد التنظيف (مخزون):</label><input type="text" id="logCleaning" class="flex-1 p-2 border border-slate-300" style="border-radius:0;"></div>
+                            <div class="flex justify-between items-center gap-2"><label>ملاحظات عامة:</label><input type="text" id="logNotes" class="flex-1 p-2 border border-slate-300" style="border-radius:0;"></div>
+                        </div>
+                        <div class="mt-4"><button onclick="saveStructuresInventory()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-floppy-disk"></i> حفظ اللوجيستيات</button></div>
+                    </div>
+                </div>
+            </div>
+
+    <div id="structuresModalOverlay" class="fixed inset-0 z-50 hidden modal-clean-overlay flex items-center justify-center p-2 sm:p-4 no-print">
+        <div class="modal-clean-box modal-expanded p-6 overflow-y-auto">
+            <div class="bg-slate-100 p-3 mb-4 flex justify-between items-center">
+                <h3 class="text-lg font-extrabold text-orange-800 flex items-center gap-2">
+                    <i class="fa-solid fa-building-circle-check"></i> تسيير الهياكل والمرافق المؤسساتية
+                </h3>
+                <button onclick="closeStructuresModal()" class="text-slate-500 hover:text-red-600 text-xl font-bold px-2">&times;</button>
+            </div>
+            <p class="text-xs text-slate-600 mb-4">حجز وتحديث أعداد الهياكل والمرافق — القيم محفوظة تلقائياً في قاعدة بيانات المنصة.</p>
+            <div class="bg-white p-4 border border-slate-200 mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 border border-slate-200 bg-slate-50">
+                    <h4 class="font-bold text-sm text-slate-700 mb-3">القاعات التدريسية والمخابر</h4>
+                    <div class="space-y-3 text-xs">
+                        <div class="flex justify-between items-center gap-2">
+                            <label>عدد الحجرات / الأقسام:</label>
+                            <input type="number" id="structRooms" min="0" max="100" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <label>المخابر المجهزة:</label>
+                            <input type="number" id="structLabs" min="0" max="50" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <label>ورشات التكنولوجيا:</label>
+                            <input type="number" id="structWorkshops" min="0" max="20" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <label>قاعات الإعلام الآلي:</label>
+                            <input type="number" id="structIT" min="0" max="20" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 border border-slate-200 bg-slate-50">
+                    <h4 class="font-bold text-sm text-slate-700 mb-3">المرافق الملحقة والرياضية</h4>
+                    <div class="space-y-3 text-xs">
+                        <div class="flex justify-between items-center gap-2">
+                            <label>المكتبة التوثيقية:</label>
+                            <select id="structLibrary" class="w-28 p-2 border border-slate-300 bg-white" style="border-radius:0;">
+                                <option value="متوفرة">متوفرة</option>
+                                <option value="غير متوفرة">غير متوفرة</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <label>الملعب الرياضي:</label>
+                            <select id="structStadium" class="w-28 p-2 border border-slate-300 bg-white" style="border-radius:0;">
+                                <option value="عملي">عملي</option>
+                                <option value="غير عملي">غير عملي</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <label>النظام / المطعم:</label>
+                            <select id="structBoard" class="w-28 p-2 border border-slate-300 bg-white" style="border-radius:0;">
+                                <option value="نصف داخلي">نصف داخلي</option>
+                                <option value="داخلي">داخلي</option>
+                                <option value="خارجي">خارجي</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <label>قاعات الرياضة المغطاة:</label>
+                            <input type="number" id="structGym" min="0" max="10" class="w-20 text-center p-2 border border-slate-300 bg-white font-mono font-bold" style="border-radius:0;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 pt-3 border-t">
+                <button onclick="saveStructures()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i> حجز وحفظ
+                </button>
+                <button onclick="closeStructuresModal()" class="square-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-xmark"></i> إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
 
     <!-- NIN Modal -->
     <div id="ninModalOverlay" class="fixed inset-0 z-50 hidden modal-clean-overlay flex items-center justify-center p-4 no-print">
@@ -4320,7 +4288,8 @@
             else if (viewId === 'entry') { filteredStudents = [...studentsData]; studentsCurrentPage = 1; renderStudentsTable(); if (typeof switchEntryTab === 'function') switchEntryTab(window.__entryTab || 'list'); }
             else if (viewId === 'october-status') { octoberCurrentPage = 1; renderOctoberStatusTable(); }
             else if (viewId === 'assign-subjects') renderAssignSubjectsTable();
-            else if (viewId === 'parents') { renderParentsTable(); if (typeof refreshParentsResultsBanner === 'function') refreshParentsResultsBanner(); }
+            else if (viewId === 'parents') { /* hub only */ }
+            else if (viewId === 'parents-accounts') { renderParentsTable(); if (typeof refreshParentsResultsBanner === 'function') refreshParentsResultsBanner(); }
             else if (viewId === 'absences') renderAbsencesSelect();
             else if (viewId === 'strikes') renderStrikesTable();
             else if (viewId === 'installation') renderInstallationTable();
@@ -4333,7 +4302,7 @@
             else if (viewId === 'entry-monitor' && typeof renderEntryMonitor === 'function') renderEntryMonitor();
             else if (viewId === 'transfers' && typeof renderTransfersList === 'function') renderTransfersList();
             else if (viewId === 'parent-notifs' && typeof pnRender === 'function') pnRender();
-            else if (viewId === 'structures') { try { fillStructuresForm(); } catch (e) {} }
+            else if (viewId === 'structures') { try { switchStructTab('facilities'); if (typeof loadStructuresData === 'function') loadStructuresData(); var inv = JSON.parse(localStorage.getItem('edu_structures_inv_v1')||'{}'); Object.keys(inv).forEach(function(k){ var el=document.getElementById(k); if(el) el.value=inv[k]; }); } catch(e) {} }
             try { refreshAllGroupFilters(); } catch (e) {}
             try { if (window.__pnBadge) window.__pnBadge(); } catch (e) {}
         }
@@ -5498,60 +5467,6 @@
             });
             instFilterAndRender();
         };
-
-        window.printCollectiveTable = function (kind) {
-            const list = typeof instFilteredList === 'function' ? instFilteredList() : (usersData || []).slice();
-            if (!list.length) { showToast('لا توجد بيانات للطباعة'); return; }
-            const isIn = kind === 'in';
-            const title = isIn ? 'جدول الدخول الجماعي' : 'جدول الخروج الجماعي';
-            const dateEl = document.getElementById(isIn ? 'collectiveInDate' : 'collectiveOutDate');
-            const dateLabel = isIn ? 'تاريخ الدخول' : 'تاريخ الخروج';
-            let dateVal = (dateEl && dateEl.value) ? dateEl.value : '';
-            if (!dateVal) {
-                const d = new Date();
-                dateVal = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-            }
-            // format ar
-            let dateDisp = dateVal;
-            try {
-                const p = dateVal.split('-');
-                if (p.length === 3) dateDisp = p[2] + '/' + p[1] + '/' + p[0];
-            } catch (e) {}
-            let rows = '';
-            list.forEach(function (u, i) {
-                rows += '<tr>' +
-                    '<td style="border:1px solid #000;padding:6px;text-align:center">' + (i+1) + '</td>' +
-                    '<td style="border:1px solid #000;padding:6px;font-family:monospace">' + (u.id || '') + '</td>' +
-                    '<td style="border:1px solid #000;padding:6px">' + (u.surname || '') + '</td>' +
-                    '<td style="border:1px solid #000;padding:6px">' + (u.name || '') + '</td>' +
-                    '<td style="border:1px solid #000;padding:6px">' + (u.birthDate || '') + '</td>' +
-                    '<td style="border:1px solid #000;padding:6px;height:28px"></td>' +
-                    '<td style="border:1px solid #000;padding:6px;height:28px"></td>' +
-                    '</tr>';
-            });
-            const body = '<div style="text-align:center;margin-bottom:10px">' +
-                '<div style="font-weight:700">الجمهورية الجزائرية الديمقراطية الشعبية</div>' +
-                '<div>وزارة التربية الوطنية — مديرية التربية للجزائر غرب</div>' +
-                '<div>متوسطة الشهيد خالد مكاوي (سطاوالي)</div>' +
-                '<h2 style="margin:12px 0 6px">' + title + '</h2>' +
-                '<div style="font-weight:700;margin-bottom:10px">' + dateLabel + ': ' + dateDisp + '</div></div>' +
-                '<table style="width:100%;border-collapse:collapse;font-size:12px">' +
-                '<thead><tr>' +
-                ['ر.ت','رقم التعريف','اللقب','الاسم','تاريخ الميلاد','الإمضاء','الملاحظة'].map(function(h){return '<th style="border:1px solid #000;padding:6px;background:#f1f5f9">'+h+'</th>';}).join('') +
-                '</tr></thead><tbody>' + rows + '</tbody></table>' +
-                '<p style="margin-top:10px;text-align:right">العدد: ' + list.length + '</p>' +
-                '<div style="margin-top:30px;display:flex;justify-content:space-between"><span></span><span>مدير المؤسسة</span></div>';
-            if (typeof window.printOfficialDoc === 'function') {
-                window.printOfficialDoc(title, body, dateLabel + ': ' + dateDisp);
-            } else {
-                const w = window.open('', '_blank');
-                if (!w) { showToast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
-                w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + title + '</title></head><body style="font-family:Cairo,sans-serif;direction:rtl">' + body + '</body></html>');
-                w.document.close();
-                setTimeout(function(){ w.print(); }, 400);
-            }
-        };
-
         function instFilteredList() {
             let list = (usersData || []).slice();
             // تصفية اختيارية حسب نوع التبويب (يمكن توسيعها لاحقاً بحقول نوع التنصيب)
@@ -5589,7 +5504,6 @@
             if (!total) {
                 tbody.innerHTML = '<tr><td colspan="6" class="text-center p-6 text-slate-500">لا توجد بيانات موظفين مطابقة. استورد ملف Excel أولاً.</td></tr>';
             } else {
-                const isCollTab = (instCurrentTab === 'collectiveIn' || instCurrentTab === 'collectiveOut');
                 tbody.innerHTML = pageList.map(u =>
                     '<tr class="border-b hover:bg-slate-50">' +
                     '<td class="p-3 border font-mono font-bold text-edu-blue">' + (u.id || '') + '</td>' +
@@ -5598,9 +5512,8 @@
                     '<td class="p-3 border">' + (u.role || '') + '</td>' +
                     '<td class="p-3 border">' + (u.subject || '') + '</td>' +
                     '<td class="p-3 border text-center">' +
-                    (isCollTab ? '<span class="text-[11px] text-slate-400">—</span>' :
                     '<button onclick="printInstallationMinutes(\'' + String(u.id || '').replace(/'/g, "\\'") + '\')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1 mx-auto">' +
-                    '<i class="fa-solid fa-print"></i> طباعة محضر</button>') + '</td></tr>'
+                    '<i class="fa-solid fa-print"></i> طباعة محضر</button></td></tr>'
                 ).join('');
             }
             const info = document.getElementById('instPageInfo');
@@ -6596,69 +6509,37 @@
             showToast("تم حفظ جميع بيانات الدخول المدرسي بنجاح");
         }
 
-        function fillStructuresForm() {
-            const d = structuresData || {};
-            const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-            set('structRooms', d.rooms || 0);
-            set('structLabs', d.labs || 0);
-            set('structWorkshops', d.workshops || 0);
-            set('structIT', d.itRooms || 0);
-            set('structLibrary', d.library || 'متوفرة');
-            set('structStadium', d.stadium || 'عملي');
-            set('structBoard', d.board || 'نصف داخلي');
-            set('structGym', d.gym || 0);
-            set('structDesks', d.desks || 0);
-            set('structChairs', d.chairs || 0);
-            set('structBlackboards', d.blackboards || 0);
-            set('structAdminDesks', d.adminDesks || 0);
-            set('structCabinets', d.cabinets || 0);
-            set('structEquipNotes', d.equipNotes || '');
-            set('structPCs', d.pcs || 0);
-            set('structPrinters', d.printers || 0);
-            set('structProjectors', d.projectors || 0);
-            set('structInternet', d.internet || 'متوفر');
-            set('structITNotes', d.itNotes || '');
-        }
-        function openStructuresModal() {
-            fillStructuresForm();
-            navigateTo('structures');
+        function loadStructuresData() {
+            try {
+                var d = structuresData || {};
+                var set = function(id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+                set('structRooms', d.rooms || 0);
+                set('structLabs', d.labs || 0);
+                set('structWorkshops', d.workshops || 0);
+                set('structIT', d.itRooms || 0);
+                set('structLibrary', d.library || 'متوفرة');
+                set('structStadium', d.stadium || 'عملي');
+                set('structBoard', d.board || 'نصف داخلي');
+                set('structGym', d.gym || 0);
+            } catch(e) {}
         }
         function closeStructuresModal() {
-            navigateTo('home');
+            var m = document.getElementById('structuresModalOverlay');
+            if (m) m.classList.add('hidden');
         }
-        window.switchStructTab = function (tab) {
-            ['rooms', 'equip', 'it'].forEach(function (t) {
-                const p = document.getElementById('structPanel_' + t);
-                const b = document.getElementById('structTab' + (t === 'rooms' ? 'Rooms' : t === 'equip' ? 'Equip' : 'IT'));
-                if (p) p.classList.toggle('hidden', t !== tab);
-                if (b) b.classList.toggle('active-tab', t === tab);
-            });
-        };
         function saveStructures() {
-            const val = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
-            const num = (id) => parseInt(val(id), 10) || 0;
             structuresData = {
-                rooms: num('structRooms'),
-                labs: num('structLabs'),
-                workshops: num('structWorkshops'),
-                itRooms: num('structIT'),
-                library: val('structLibrary') || 'متوفرة',
-                stadium: val('structStadium') || 'عملي',
-                board: val('structBoard') || 'نصف داخلي',
-                gym: num('structGym'),
-                desks: num('structDesks'),
-                chairs: num('structChairs'),
-                blackboards: num('structBlackboards'),
-                adminDesks: num('structAdminDesks'),
-                cabinets: num('structCabinets'),
-                equipNotes: val('structEquipNotes'),
-                pcs: num('structPCs'),
-                printers: num('structPrinters'),
-                projectors: num('structProjectors'),
-                internet: val('structInternet') || 'متوفر',
-                itNotes: val('structITNotes')
+                rooms: parseInt((document.getElementById('structRooms')||{}).value, 10) || 0,
+                labs: parseInt((document.getElementById('structLabs')||{}).value, 10) || 0,
+                workshops: parseInt((document.getElementById('structWorkshops')||{}).value, 10) || 0,
+                itRooms: parseInt((document.getElementById('structIT')||{}).value, 10) || 0,
+                library: (document.getElementById('structLibrary')||{}).value || 'متوفرة',
+                stadium: (document.getElementById('structStadium')||{}).value || 'عملي',
+                board: (document.getElementById('structBoard')||{}).value || 'نصف داخلي',
+                gym: parseInt((document.getElementById('structGym')||{}).value, 10) || 0
             };
             saveToDB();
+            closeStructuresModal();
             showToast('تم حجز وحفظ بيانات الهياكل والمرافق بنجاح');
         }
 
@@ -7278,27 +7159,38 @@
             w.document.close();
         }
 
-        function showToast(text) {
-            // SweetAlert2 إشعارات مميزة + toast احتياطي
+        function showToast(text, type) {
+            // type: 'success' | 'error' — افتراضي نجاح أخضر غامق / خطأ أحمر غامق، مدة 2 ثانية، إطار محصور بالنص
+            text = String(text == null ? '' : text);
+            const isErr = type === 'error' || type === 'err' || /خطأ|غير صحيح|تعذّر|فشل|ناقص|ممنوع|غير مسموح|يرجى|لا يوجد|لا توجد/.test(text);
+            const bg = isErr ? '#7f1d1d' : '#065f46';
             if (typeof Swal !== 'undefined') {
                 Swal.fire({
                     toast: true,
                     position: 'bottom-start',
-                    icon: 'success',
+                    icon: isErr ? 'error' : 'success',
                     title: text,
                     showConfirmButton: false,
-                    timer: 2800,
-                    timerProgressBar: true,
-                    background: '#059669',
+                    timer: 2000,
+                    timerProgressBar: false,
+                    background: bg,
                     color: '#fff',
-                    iconColor: '#fff'
+                    iconColor: '#fff',
+                    customClass: { popup: 'edu-toast-tight' },
+                    width: 'auto',
+                    padding: '0.45em 0.9em'
                 });
             } else {
                 const toast = document.getElementById('toastMessage');
                 if (toast) {
                     document.getElementById('toastText').textContent = text;
+                    toast.style.background = bg;
+                    toast.style.color = '#fff';
+                    toast.style.width = 'fit-content';
+                    toast.style.maxWidth = '90vw';
+                    toast.style.border = 'none';
                     toast.classList.remove('hidden');
-                    setTimeout(() => toast.classList.add('hidden'), 3000);
+                    setTimeout(() => toast.classList.add('hidden'), 2000);
                 }
             }
         }
@@ -7345,6 +7237,63 @@
         function setStoredPassword(p) {
             try { localStorage.setItem('edu_admin_pass', p); } catch(e) {}
         }
+
+        
+        window.switchStructTab = function(tab) {
+            ['facilities','equipment','it','transport','library','logistics'].forEach(function(t) {
+                var p = document.getElementById('structPanel_' + t);
+                var b = document.getElementById('structTab_' + t);
+                if (p) p.classList.toggle('hidden', t !== tab);
+                if (b) b.classList.toggle('active-tab', t === tab);
+            });
+            if (tab === 'facilities') {
+                try {
+                    var host = document.getElementById('structFacilitiesHost');
+                    var modalBox = document.querySelector('#structuresModalOverlay .modal-clean-box');
+                    if (host && modalBox && !host.dataset.moved) {
+                        // clone form fields area into page
+                        var formPart = modalBox.querySelector('.bg-white.p-4.border');
+                        if (formPart) {
+                            host.innerHTML = formPart.outerHTML;
+                            host.dataset.moved = '1';
+                        }
+                    }
+                    if (typeof loadStructuresData === 'function') loadStructuresData();
+                } catch(e) {}
+            }
+        };
+        window.saveStructuresInventory = function() {
+            try {
+                var inv = {
+                    eqTables: (document.getElementById('eqTables')||{}).value,
+                    eqChairs: (document.getElementById('eqChairs')||{}).value,
+                    eqBoards: (document.getElementById('eqBoards')||{}).value,
+                    eqCabinets: (document.getElementById('eqCabinets')||{}).value,
+                    eqTeacherTables: (document.getElementById('eqTeacherTables')||{}).value,
+                    eqTeacherChairs: (document.getElementById('eqTeacherChairs')||{}).value,
+                    eqProjectors: (document.getElementById('eqProjectors')||{}).value,
+                    eqNotes: (document.getElementById('eqNotes')||{}).value,
+                    itDesktops: (document.getElementById('itDesktops')||{}).value,
+                    itLaptops: (document.getElementById('itLaptops')||{}).value,
+                    itPrinters: (document.getElementById('itPrinters')||{}).value,
+                    itMonitors: (document.getElementById('itMonitors')||{}).value,
+                    itInternet: (document.getElementById('itInternet')||{}).value,
+                    itNotes: (document.getElementById('itNotes')||{}).value,
+                    trBuses: (document.getElementById('trBuses')||{}).value,
+                    trSeats: (document.getElementById('trSeats')||{}).value,
+                    trStatus: (document.getElementById('trStatus')||{}).value,
+                    libTitles: (document.getElementById('libTitles')||{}).value,
+                    libCopies: (document.getElementById('libCopies')||{}).value,
+                    libReading: (document.getElementById('libReading')||{}).value,
+                    logWarehouse: (document.getElementById('logWarehouse')||{}).value,
+                    logCleaning: (document.getElementById('logCleaning')||{}).value,
+                    logNotes: (document.getElementById('logNotes')||{}).value
+                };
+                localStorage.setItem('edu_structures_inv_v1', JSON.stringify(inv));
+                if (typeof saveStructuresData === 'function') saveStructuresData();
+                showToast('تم حفظ بيانات الجرد');
+            } catch(e) { showToast('تعذّر الحفظ', 'error'); }
+        };
 
         function attemptLogin() {
             const dir = document.getElementById('loginDirectorate').value;
