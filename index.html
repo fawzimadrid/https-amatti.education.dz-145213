@@ -2197,7 +2197,8 @@
                         <div class="flex flex-wrap gap-2 mb-4">
                             <input type="file" id="gbFile" accept=".xlsx,.xls,.csv" class="hidden" onchange="gbImport(event)">
                             <button onclick="document.getElementById('gbFile').click()" class="square-btn bg-emerald-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-import"></i> استيراد نقاط التلاميذ</button>
-                            <button onclick="gbExport()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+                            <button type="button" onclick="gbConfirm('grades','تأكيد حجز النقاط')" class="square-btn bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-circle-check"></i> تأكيد حجز النقاط</button>
+<button onclick="gbExport()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
                             <button onclick="gbPrint()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة وثيقة المراقبة</button>
                             <button onclick="gbDownloadMonitor()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-download"></i> تحميل وثيقة المراقبة</button>
                             <button onclick="gbExemptAll()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-ban"></i> إعفاء الكل</button>
@@ -2210,7 +2211,8 @@
                     <div id="gbP2" class="hidden" style="max-width:100%;overflow:hidden;">
                         <div class="bg-white border border-slate-300 p-3" style="max-width:100%;overflow:hidden;box-sizing:border-box;">
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <button onclick="gbCoefs()" class="square-btn bg-orange-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-scale-balanced"></i> معاملات المواد</button>
+                                <button type="button" onclick="gbConfirm('council','تأكيد قرارات مجالس الأقسام')" class="square-btn bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-circle-check"></i> تأكيد قرارات مجالس الأقسام</button>
+<button onclick="gbCoefs()" class="square-btn bg-orange-600 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-scale-balanced"></i> معاملات المواد</button>
                                 <button onclick="gbAutoCouncilDecisions()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-wand-magic-sparkles"></i> حجز قرار المجلس آلياً</button>
                                 <button onclick="gbAutoCouncilNotes()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-comment-dots"></i> حجز الملاحظات آلياً</button>
                                 <button onclick="exportCouncilResultsExcel()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير النتائج العامة</button>
@@ -2236,7 +2238,8 @@
                                 <p class="text-xs text-slate-600 mt-1">المعدل السنوي لا يُحتسب تلقائياً — اضغط «احتساب المعدل السنوي» عند الحاجة فقط.</p>
                             </div>
                             <div class="flex flex-wrap gap-2">
-                                <button onclick="gbComputeAnnualAverages()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
+                                <button type="button" onclick="gbConfirm('final','تأكيد القرار النهائي')" class="square-btn bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-circle-check"></i> تأكيد القرار النهائي</button>
+<button onclick="gbComputeAnnualAverages()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                                     <i class="fa-solid fa-calculator"></i> احتساب المعدل السنوي
                                 </button>
                                 <button onclick="gbAutoFinalDecisions()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
@@ -2377,7 +2380,7 @@
 
             <!-- نتائج شهادة التعليم المتوسط — عدّ تنازلي -->
             <div id="view-bem-results" class="view-page hidden">
-                <div class="p-4 md:p-8" style="background:linear-gradient(160deg,#0f766e 0%,#0e7490 45%,#0369a1 100%);min-height:70vh;">
+                <div class="p-4 md:p-8" style="background:linear-gradient(160deg,#0f766e 0%,#0e7490 45%,#0369a1 100%);min-height:82vh;zoom:1.2;">
                     <div class="flex flex-wrap justify-between items-center gap-3 mb-8">
                         <h2 class="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
                             <i class="fa-solid fa-award"></i> نتائج شهادة التعليم المتوسط
@@ -2457,6 +2460,7 @@
 <div class="bg-slate-100 border border-slate-300 p-6 text-center">
 <p class="text-sm font-bold text-slate-700 mb-2">هذه الوحدة غير مفعّلة حالياً</p>
 <p class="text-xs text-slate-500">قوائم الاستدراك وحجز نقاط الاستدراك غير متاحة في هذه المرحلة.</p>
+<button type="button" disabled class="square-btn bg-slate-400 text-white px-4 py-2 text-xs font-bold mt-2" style="cursor:not-allowed">تأكيد حجز النقاط</button>
 </div>
 <div class="hidden"><button id="rmT1" onclick="rmTab(1)"></button><button id="rmT2" onclick="rmTab(2)"></button><input type="checkbox" id="rmDemo"><div id="rmBody"></div></div>
 </div></div>
@@ -3110,7 +3114,7 @@
     </main>
 
     <!-- Loading Overlay -->
-    <div id="loadingOverlay" class="fixed inset-0 z-[99999] hidden flex flex-col items-center justify-center text-white no-print" style="background:rgba(15,23,42,0.72);display:none;">
+    <div id="loadingOverlay" class="fixed inset-0 z-[99999] hidden flex flex-col items-center justify-center text-white no-print" style="background:rgba(0,0,0,0.6);display:none;">
         <div class="loading-box flex flex-col items-center gap-3 p-6">
             <i class="fa-solid fa-spinner fa-spin text-5xl text-white"></i>
             <span class="text-lg font-extrabold tracking-wide">الرجاء الانتظار</span>
@@ -4294,23 +4298,23 @@
         // ========== NAVIGATION ==========
         var __loadingTimer = null;
         function showPlatformLoading(thenFn) {
-            const o = document.getElementById('loadingOverlay');
-            if (o) {
-                clearTimeout(__loadingTimer);
-                o.classList.remove('hidden'); o.style.display = 'flex';
-                __loadingTimer = setTimeout(hidePlatformLoading, 800);
-            }
-            if (typeof thenFn === 'function') thenFn();
+            const overlay = document.getElementById('loadingOverlay');
+            if (!overlay) { if (typeof thenFn === 'function') thenFn(); return; }
+            if (__loadingTimer) { clearTimeout(__loadingTimer); __loadingTimer = null; }
+            overlay.classList.remove('hidden');
+            overlay.style.display = 'flex';
+            __loadingTimer = setTimeout(function () {
+                overlay.classList.add('hidden');
+                overlay.style.display = 'none';
+                __loadingTimer = null;
+                if (typeof thenFn === 'function') thenFn();
+            }, 800);
         }
         function hidePlatformLoading() {
-            const o = document.getElementById('loadingOverlay');
-            clearTimeout(__loadingTimer);
-            if (o) { o.classList.add('hidden'); o.style.display = 'none'; }
+            const overlay = document.getElementById('loadingOverlay');
+            if (__loadingTimer) { clearTimeout(__loadingTimer); __loadingTimer = null; }
+            if (overlay) { overlay.classList.add('hidden'); overlay.style.display = 'none'; }
         }
-        document.addEventListener('click', function (e) {
-            const b = e.target.closest('[onclick]');
-            if (b && /^\s*(navigateTo|triggerAction|open\w+|switch\w*Tab|\w*Tab\()/.test(b.getAttribute('onclick'))) showPlatformLoading();
-        }, true);
 
         function triggerAction(targetView, infoTitleText = '') {
             if (targetView === 'exam-guard' || targetView === 'attendance') { navigateTo('attendance'); return; }
@@ -4325,7 +4329,10 @@
         }
 
         function navigateTo(viewId, skipLoading) {
-            if (!skipLoading) showPlatformLoading();
+            if (!skipLoading) {
+                showPlatformLoading(function () { navigateTo(viewId, true); });
+                return;
+            }
             document.querySelectorAll('.view-page').forEach(el => el.classList.add('hidden'));
             const target = document.getElementById('view-' + viewId);
             if (target) target.classList.remove('hidden');
@@ -4357,6 +4364,12 @@
         }
 
         // ========== USERS TABLE ==========
+        function splitSubjects(v) {
+            const t = String(v || '').replace(/[إأآ]/g, 'ا');
+            const f = [[/عربي/, 'اللغة العربية'], [/اسلامي/, 'التربية الإسلامية'], [/مدني/, 'التربية المدنية'], [/تاريخ|جغرافي/, 'التاريخ والجغرافيا']]
+                .filter(x => x[0].test(t)).map(x => x[1]);
+            return f.length > 1 ? f : [v || ''];
+        }
         function renderUsersTable() {
             const tbody = document.getElementById('usersTableBody');
             tbody.innerHTML = '';
@@ -4371,7 +4384,7 @@
             if (pageUsers.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="11" class="text-center p-6 text-slate-500">لا توجد بيانات. يرجى استيراد ملف Excel للموظفين.</td></tr>`;
             } else {
-                pageUsers.forEach(u => {
+                pageUsers.flatMap(u => splitSubjects(u.subject).map((sub, n) => ({ ...u, subject: sub, _extra: n > 0 }))).forEach(u => {
                     const tr = document.createElement('tr');
                     tr.className = "border-b hover:bg-slate-50 transition";
                     tr.innerHTML = `
@@ -4386,7 +4399,7 @@
                         <td class="p-2 border border-slate-200">${u.subject || ''}</td>
                         <td class="p-2 border border-slate-200 font-mono">${u.ccp || ''}</td>
                         <td class="p-2 border border-slate-200 text-center">
-                            <button onclick="deleteUser('${u.id}')" class="square-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 text-xs" title="حذف">
+                            <button ${u._extra ? 'hidden' : ''} onclick="deleteUser('${u.id}')" class="square-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 text-xs" title="حذف">
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </td>`;
@@ -4707,6 +4720,9 @@
     } catch(e) {}
     setTimeout(function(){ window.print(); }, 400);
   <\/script>
+
+
+
 </body></html>`;
             const w = window.open('', '_blank');
             if (!w) { showToast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
@@ -5931,12 +5947,14 @@
                 '<p class="text-[11px] text-slate-500 mt-6 pt-3 border-t border-slate-200 text-center">هذه النافذة للعرض والمراقبة فقط — لا يمكن تعديل البيانات من هنا</p>' +
                 '</div>';
             if (typeof openWin === 'function') {
-                openWin('stuInfoWin', 'معلومات التلميذ — للتحقق والمراقبة', html, { w: 1100 });
+                const win = openWin('stuInfoWin', 'معلومات التلميذ — للتحقق والمراقبة', html, { w: 1900 });
+                const box = win && win.firstElementChild;
+                if (box) { box.style.width = box.style.maxWidth = '99vw'; box.style.height = box.style.maxHeight = '98vh'; box.style.fontSize = '18px'; win.style.padding = '0'; }
             } else if (typeof Swal !== 'undefined') {
                 Swal.fire({
                     title: 'معلومات التلميذ — نافذة موسّعة',
                     html: '<div style="direction:rtl;text-align:right">' + html + '</div>',
-                    width: '100vw', grow: 'fullscreen',
+                    width: '92vw',
                     confirmButtonText: 'إغلاق',
                     confirmButtonColor: '#0066b2',
                     allowOutsideClick: false
@@ -7939,6 +7957,8 @@
     };
     t.forEach(u => {
       const sub = (typeof normSubj === 'function' ? normSubj(u.subject || '') : (u.subject || '')) || (u.subject || '');
+      const parts = splitSubjects(u.subject);
+      if (parts.length > 1) { parts.forEach(x => pushOpt(u, x)); return; }
       pushOpt(u, sub || (u.subject || 'أستاذ'));
       if (sub === 'التربية الإسلامية') pushOpt(u, 'اللغة العربية');
       if (sub === 'اللغة العربية') pushOpt(u, 'التربية الإسلامية');
@@ -8017,7 +8037,7 @@
     o.querySelector('[data-x]').onclick = () => closeWin(id);
     document.body.appendChild(o); return o;
   }
-  window.closeWin = closeWin;
+  window.closeWin = closeWin; window.openWin = openWin;
   function __lockSwal() {
     if (typeof Swal !== 'undefined' && !Swal.__locked) {
       const _f = Swal.fire.bind(Swal);
@@ -9385,11 +9405,11 @@
     }
     // دوائر نسبية
     const pies = $('gsPieCharts');
+    var assignPct = OFFICIAL_SUBJS.length && LV.length ? Math.min(100, assigned / (OFFICIAL_SUBJS.length * Math.max(1, LV.reduce((a,l)=>a+(typeof getGroupCount==='function'?getGroupCount(l):4),0))) * 100) : 0;
     if (pies) {
       var fPct = tot ? (females * 100 / tot) : 0;
       var mPct = tot ? (males * 100 / tot) : 0;
       var bemPct = fourth.length ? (bemReg * 100 / fourth.length) : 0;
-      var assignPct = OFFICIAL_SUBJS.length && LV.length ? Math.min(100, assigned / (OFFICIAL_SUBJS.length * Math.max(1, LV.reduce((a,l)=>a+(typeof getGroupCount==='function'?getGroupCount(l):4),0))) * 100) : 0;
       // تقدير إنجاز حجز النقاط
       var gradeKeys = 0, gradeFilled = 0;
       try {
@@ -9443,8 +9463,9 @@
 
   /* ربط التنقل */
   const __nav = window.navigateTo;
-  window.navigateTo = function (v) {
-    __nav(v);
+  window.navigateTo = function (v, skip) {
+    __nav(v, skip);
+    if (!skip) return;
     if (v === 'grade-booking') { if (typeof gbInit === 'function') gbInit(); }
     if (v === 'general-stats') renderGeneralStats();
     if (v === 'attendance' && typeof renderAttendanceView === 'function') renderAttendanceView();
@@ -9454,8 +9475,9 @@
 
   /* ---------- 5) ربط التنقل ---------- */
   const _nav = window.navigateTo;
-  window.navigateTo = function (v) {
-    _nav(v);
+  window.navigateTo = function (v, skip) {
+    _nav(v, skip);
+    if (!skip) return;
     if (v === 'grade-booking') gbInit();
     if (v === 'parents' && typeof refreshParentsResultsBanner === 'function') refreshParentsResultsBanner();
   };
@@ -11245,22 +11267,23 @@
 (function(){
 const K='edu_transfers_v1', get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}, put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){showToast('تعذّر الحفظ')}};
 const day=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
-/* طلبات تحويل وهمية (تُضاف مرة واحدة) */
+/* تحويلات محاكاة */
 if(!get('edu_trf_seeded',0)){
  const names='بن علي|أيوب|ذ,قاسمي|مريم|أ,حداد|ياسين|ذ,بوزيد|آية|أ,مزياني|رياض|ذ,شريف|لينا|أ,بلقاسم|أنس|ذ,زروقي|هبة|أ,عمراني|إسلام|ذ,دحماني|سارة|أ,خليفي|زكرياء|ذ,منصوري|ملاك|أ,سعيدي|عبد الرحمن|ذ,طالبي|رحمة|أ,بوعلام|وسيم|ذ,فرحات|إيناس|أ,نايت سعيد|يوغرطة|ذ,لعمري|خديجة|أ,مرابط|أمين|ذ,صحراوي|دعاء|أ,قدور|إلياس|ذ,تواتي|نور الهدى|أ,حمدي|سيف الدين|ذ,بن يوسف|شهد|أ'.split(',');
  const lv=['أولى','ثانية','ثالثة','رابعة'], why=['تغيير مقر الإقامة','تنقل الولي لأسباب مهنية','قرب المؤسسة من السكن','أسباب صحية مثبتة'], from=['متوسطة ابن خلدون - الشراقة','متوسطة الأمير عبد القادر - زرالدة','متوسطة ابن باديس - البليدة','متوسطة العقيد لطفي - وهران','متوسطة مالك بن نبي - سطيف'];
- put(K,get(K,[]).concat(names.map((x,i)=>{const [surname,name,g]=x.split('|'),l=i%4;return{id:'TRF-D'+(100+i),studentId:String(2026000+i),surname,name,gender:g==='ذ'?'ذكر':'أنثى',level:lv[l],group:String(1+i%3),birthDate:(2014-l)+'-0'+(1+i%9)+'-1'+(i%9),fromSchool:from[i%5],fromDir:'',requestDate:day(i%6),status:'قيد الانتظار',decidedAt:'',
+ put(K,get(K,[]).concat(names.map((x,i)=>{const [surname,name,g]=x.split('|'),l=i%4;return{id:'TRF-D'+(100+i),studentId:''+(2026000+i),surname,name,gender:g==='ذ'?'ذكر':'أنثى',level:lv[l],group:String(1+i%3),birthDate:(2014-l)+'-0'+(1+i%9)+'-1'+(i%9),fromSchool:from[i%5],fromDir:'',requestDate:day(i%6),status:'قيد الانتظار',decidedAt:'',
  notes:'السبب: '+why[i%4]+' | الملف: '+(i%5===3?'ناقص (الشهادة المدرسية)':'طلب خطي من الولي، شهادة مدرسية، إثبات السبب')}})));
  put('edu_trf_seeded',1);
 }
-/* طلبات جديدة كل يوم */
-(function(){const t=day(0);let d=get('edu_trf_day',null);const L=get(K,[]);
- if(!d){put('edu_trf_day',t);return}
- if(d===t)return;
- const S=['بن يوسف','مرابط','سليماني','بوشارب','قدور','عثماني','حمداني','لعريبي'],N=[['آدم','ذكر'],['ريتاج','أنثى'],['يونس','ذكر'],['ماريا','أنثى'],['أمين','ذكر'],['جنى','أنثى']],r=n=>Math.floor(Math.random()*n);
- for(let i=0,c=1+r(3);i<c;i++){const [name,gender]=N[r(N.length)],l=r(4);L.push({id:'TRF-'+Date.now()+i,studentId:String(2030000+r(900000)),surname:S[r(S.length)],name,gender,level:['أولى','ثانية','ثالثة','رابعة'][l],group:String(1+r(3)),birthDate:(2014-l)+'-0'+(1+r(9))+'-1'+r(9),fromSchool:['متوسطة ابن خلدون - الشراقة','متوسطة ابن باديس - البليدة'][r(2)],fromDir:'',requestDate:t,status:'قيد الانتظار',decidedAt:'',notes:'السبب: تغيير مقر الإقامة'})}
- put(K,L);put('edu_trf_day',t)})();
-function badge(){const n=get(K,[]).filter(t=>t.status==='قيد الانتظار').length,b=document.getElementById('trfBadge');if(b){b.textContent=n;b.classList.toggle('hidden',!n)}}
+function daily(){
+ const d=day(0); if(get('edu_trf_day','')===d)return;
+ const L=get(K,[]), S=['بن عيسى','لعريبي','مسعودي','بوعلام','سعيدي','طالبي','رحماني','قادري','صحراوي','يحياوي'], M=['أنيس','وسيم','آدم','إياد'], F=['رنيم','ملاك','تسنيم','جنى'];
+ const n=2+Math.floor(Math.random()*2), pick=a=>a[Math.floor(Math.random()*a.length)];
+ for(let i=0;i<n;i++){const g=Math.random()<.5;L.push({id:'TRF-'+d.replace(/-/g,'')+'-'+(i+1),studentId:'',surname:pick(S),name:pick(g?M:F),gender:g?'ذكر':'أنثى'});
+  const base=L.find(t=>String(t.id).startsWith('TRF-D'));const x=L[L.length-1];if(base)for(const k in base)if(!(k in x))x[k]=base[k];x.status='قيد الانتظار';x.requestDate=d;x.decidedAt='';if('date' in x)x.date=d;if('createdAt' in x)x.createdAt=d;}
+ put(K,L);put('edu_trf_day',d);
+}
+function badge(){daily();const n=get(K,[]).filter(t=>t.status==='قيد الانتظار').length,b=document.getElementById('trfBadge');if(b){b.textContent=n;b.classList.toggle('hidden',!n)}}
 setInterval(badge,1000);badge();
 
 /* الاستدراك */
@@ -11293,28 +11316,39 @@ window.rmSave=function(i,j,el){
 };
 })();
 </script>
-<style>
-.swal2-confirm{background:#0066b2!important}.swal2-styled:focus,.swal2-styled:focus-visible{box-shadow:0 0 0 3px rgba(0,102,178,.4)!important}
-input,select,textarea{accent-color:#0066b2}
-#stuInfoWin,#needsWin{padding:0!important}
-#stuInfoWin>*,#needsWin>*{width:100vw!important;max-width:100vw!important;height:100vh!important;max-height:100vh!important;margin:0!important;left:0!important;top:0!important;overflow:auto;transform:none!important}
-#stuInfoWin span+*{font-size:18px}
-</style>
-<div id="needsBox" style="display:none;position:fixed;inset:0;z-index:9000;background:#fff;overflow:auto;padding:24px" dir="rtl">
- <div style="max-width:720px;margin:auto">
-  <h3 class="text-lg font-extrabold text-edu-blue mb-4">حجز احتياجات المؤسسة</h3>
-  <div id="needsRows"></div>
-  <button onclick="saveNeeds()" class="square-btn bg-edu-blue text-white px-6 py-2 text-xs font-bold">حفظ الحجز</button>
-  <button onclick="document.getElementById('needsBox').style.display='none'" class="square-btn bg-slate-200 px-6 py-2 text-xs font-bold">إغلاق</button>
- </div>
-</div>
 <script>
-(function(){
- const R=['أستاذ اللغة العربية','أستاذ الرياضيات','أستاذ اللغة الفرنسية','أستاذ اللغة الإنجليزية','أستاذ العلوم الطبيعية','أستاذ العلوم الفيزيائية','أستاذ التاريخ والجغرافيا','أستاذ التربية الإسلامية','أستاذ التربية البدنية','أستاذ الإعلام الآلي','أستاذ الأمازيغية','أستاذ التربية الفنية','أستاذ التربية الموسيقية','مستشار التربية','مشرف التربية','مستشار التوجيه','مقتصد','عون إداري','عون مخبر','عامل مهني'];
- const K='edu_needs_v1',load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
- window.openNeeds=function(){const d=load();document.getElementById('needsRows').innerHTML=R.map((r,i)=>'<label class="flex justify-between items-center border-b py-2 text-sm font-bold">'+r+'<input type="number" min="0" data-i="'+i+'" value="'+(d[r]||0)+'" class="border p-1 w-24"></label>').join('')+'<div class="mb-3"></div>';document.getElementById('needsBox').style.display='block'};
- window.saveNeeds=function(){const d={};document.querySelectorAll('#needsRows input').forEach(x=>d[R[x.dataset.i]]=Math.max(0,parseInt(x.value)||0));try{localStorage.setItem(K,JSON.stringify(d));showToast('تم حفظ حجز الاحتياجات')}catch(e){showToast('تعذّر الحفظ')}};
-})();
+/* انتظار عند التنقل بين التبويبات */
+document.addEventListener('click', function (e) {
+  const b = e.target.closest('[onclick]');
+  if (b && /(Tab|Mode)\s*\(/.test(b.getAttribute('onclick'))) showPlatformLoading();
+}, true);
+window.gbConfirm = function (k, label) {
+  if (document.activeElement) document.activeElement.blur();
+  try { localStorage.setItem('edu_confirm_' + k + '_' + getActiveYear(), new Date().toISOString()); gbRefresh(); } catch (e) { console.warn(e); }
+  showToast('تم ' + label);
+};
+window.openNeeds = function () {
+  const KEY = 'edu_needs_' + getActiveYear(), get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const roles = ['أستاذ', 'مشرف تربية', 'مستشار التربية', 'مستشار التوجيه', 'مقتصد', 'عامل إداري', 'عامل مهني', 'أخرى'];
+  const cls = 'border border-slate-300 bg-white p-2 text-xs';
+  const w = openWin('needsWin', 'حجز احتياجات المؤسسة', '<div class="flex flex-wrap gap-2 mb-3"><select id="ndRole" class="' + cls + '">' + roles.map(r => '<option>' + r + '</option>').join('') +
+    '</select><input id="ndSpec" class="' + cls + '" placeholder="المادة أو التخصص"><input id="ndNum" type="number" min="1" value="1" class="' + cls + '" style="width:90px"><button id="ndAdd" class="square-btn bg-teal-600 text-white px-4 py-2 text-xs font-bold">تأكيد الحجز</button></div><table class="w-full text-xs text-right border-collapse"><thead class="bg-slate-100"><tr><th class="border p-2">المنصب</th><th class="border p-2">التخصص</th><th class="border p-2">العدد</th><th class="border p-2">حذف</th></tr></thead><tbody id="ndBody"></tbody></table>', { w: 900 });
+  const draw = () => {
+    const body = w.querySelector('#ndBody'); body.textContent = '';
+    get().forEach((x, i) => {
+      const tr = body.insertRow();
+      [x.role, x.spec, x.num].forEach(v => { const c = tr.insertCell(); c.className = 'border p-2'; c.textContent = v; });
+      const c = tr.insertCell(), d = document.createElement('button'); c.className = 'border p-2'; d.textContent = 'حذف'; d.className = 'text-red-700 font-bold';
+      d.onclick = () => { const L = get(); L.splice(i, 1); localStorage.setItem(KEY, JSON.stringify(L)); draw(); }; c.appendChild(d);
+    });
+  };
+  w.querySelector('#ndAdd').onclick = () => {
+    const num = +w.querySelector('#ndNum').value; if (!(num > 0)) return;
+    localStorage.setItem(KEY, JSON.stringify(get().concat({ role: w.querySelector('#ndRole').value, spec: w.querySelector('#ndSpec').value, num })));
+    draw(); showToast('تم حجز الاحتياج');
+  };
+  draw();
+};
 </script>
 </body>
 </html>
