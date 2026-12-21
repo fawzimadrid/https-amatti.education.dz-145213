@@ -1133,15 +1133,17 @@
                             </div>
                         </div>
 
-                        <!-- متابعة التحويلات (الوافدين) -->
+                        <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md">
+<div class="flex justify-between items-start"><h3 class="font-bold text-slate-800 text-base">تسيير الاستدراك</h3>
+<div class="w-12 h-12 rounded-full bg-orange-600 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-rotate"></i></div></div>
+<div class="mt-auto"><button onclick="navigateTo('remedial');rmTab(1)" class="square-btn px-6 py-1.5 bg-edu-blue text-white font-bold text-xs">الدخول</button></div></div>
+<!-- متابعة التحويلات (الوافدين) -->
                         <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md relative">
-                            <div class="absolute -top-2 left-3 z-10">
-                                <span class="bg-red-600 text-white text-[10px] font-extrabold px-2.5 py-1 shadow-sm" style="border-radius:0;">جديد</span>
-                            </div>
+                            
                             <div class="flex justify-between items-start pt-1">
                                 <h3 class="font-bold text-slate-800 text-base">متابعة التحويلات</h3>
-                                <div class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl shadow">
-                                    <i class="fa-solid fa-right-left"></i>
+                                <div class="relative w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl shadow">
+                                    <i class="fa-solid fa-right-left"></i><span id="trfBadge" class="absolute -top-2 -left-2 min-w-[22px] h-[22px] px-1 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center border-2 border-white hidden"></span>
                                 </div>
                             </div>
                             <div class="mt-auto">
@@ -1379,6 +1381,8 @@
                         <button type="button" id="entryTabBtn_files" onclick="switchEntryTab('files')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-folder-open ml-1"></i> ملفات التلاميذ</button>
                         <button type="button" id="entryTabBtn_exc" onclick="switchEntryTab('exc')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-gavel ml-1"></i> المجلس الاستثنائي</button>
                         <button type="button" id="entryTabBtn_struck" onclick="switchEntryTab('struck')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-user-slash ml-1"></i> المشطوبين</button>
+<button type="button" onclick="navigateTo('october-status')" class="square-btn px-5 py-2.5 text-xs font-bold bg-orange-600 text-white"><i class="fa-solid fa-calendar-check"></i> حالة أول أكتوبر</button>
+<button type="button" onclick="openStruckStudentsModal()" class="square-btn px-5 py-2.5 text-xs font-bold bg-emerald-600 text-white"><i class="fa-solid fa-user-plus"></i> إعادة إدماج المشطوبين</button>
                     </div>
 
                     <div id="entryPanel_list">
@@ -2433,7 +2437,14 @@
             </div>
 
             <!-- متابعة التحويلات (الوافدين) -->
-            <div id="view-transfers" class="view-page hidden">
+            <div id="view-remedial" class="view-page hidden"><div class="bg-white border border-slate-300 p-4">
+<div class="flex justify-between items-center mb-3"><h2 class="text-lg font-bold text-edu-blue">تسيير الاستدراك (المعدل السنوي من 9 إلى 9.99)</h2>
+<button onclick="navigateTo('schooling')" class="square-btn bg-orange-500 text-white px-5 py-2 text-xs font-bold">العودة</button></div>
+<div class="flex flex-wrap gap-2 mb-3"><button id="rmT1" onclick="rmTab(1)" class="square-btn px-4 py-2 text-xs font-bold border">قوائم الاستدراك والمواد</button>
+<button id="rmT2" onclick="rmTab(2)" class="square-btn px-4 py-2 text-xs font-bold border">حجز نقاط الاستدراك</button>
+<label class="text-xs font-bold self-center"><input type="checkbox" id="rmDemo" onchange="rmRender()"> عرض أمثلة وهمية للتجربة</label></div>
+<div class="overflow-x-auto" id="rmBody"></div></div></div>
+<div id="view-transfers" class="view-page hidden">
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
                     <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="text-lg font-bold text-edu-blue flex items-center gap-2">
@@ -8529,6 +8540,11 @@
   window.FINAL_DECISION_ENABLED = true;
   window._annualComputed = false;
   window._annualCache = {};
+  window.__rm = {
+  annual: id => annAvg(id), coef: s => coef(s),
+  subjects: id => OFFICIAL_SUBJS.map(s => { const v = TERMS.map(t => avg(gradesData[gk(t, s, id)])).filter(x => x !== ''); return { s, m: v.length ? v.reduce((a, b) => a + b, 0) / v.length : '' }; }).filter(x => x.m !== ''),
+  decide: (id, d) => { finalData[id] = d; window.saveToDB(); try { localStorage.setItem(LS.f, JSON.stringify(finalData)); } catch (e) {} }
+};
   window.gbComputeAnnualAverages = function () {
     const L = typeof gbList === 'function' ? gbList() : [];
     if (!L.length) { toast('لا يوجد تلاميذ في هذا الفوج'); return; }
@@ -10336,7 +10352,7 @@
     if (dEl && !dEl.value) dEl.value = todayISO();
     const date = (dEl && dEl.value) || todayISO();
     const all = trfLoad();
-    const list = all.filter(t => String(t.requestDate || '').slice(0, 10) === date)
+    const list = all.filter(t => String(t.requestDate || '').slice(0, 10) === date || t.status === 'قيد الانتظار')
       .sort((a, b) => String(b.id).localeCompare(String(a.id)));
     const pending = list.filter(t => t.status === 'قيد الانتظار').length;
     const accepted = list.filter(t => t.status === 'مقبول').length;
@@ -10344,7 +10360,7 @@
     const stats = $('trfStats');
     if (stats) {
       const chip = (title, val, color) => '<div class="bg-white border border-slate-200 p-3 text-center"><div class="text-xl font-extrabold" style="color:' + color + '">' + val + '</div><div class="text-xs text-slate-500 mt-1">' + title + '</div></div>';
-      stats.innerHTML = chip('إجمالي اليوم', list.length, '#0066b2') + chip('قيد الانتظار', pending, '#b45309') + chip('مقبول', accepted, '#047857') + chip('مرفوض', rejected, '#b91c1c');
+      stats.innerHTML = chip('إجمالي المعروض', list.length, '#0066b2') + chip('قيد الانتظار', pending, '#b45309') + chip('مقبول', accepted, '#047857') + chip('مرفوض', rejected, '#b91c1c');
     }
     const tb = $('transfersTableBody');
     if (!tb) return;
@@ -11181,6 +11197,54 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+</script>
+<script>
+(function(){
+const K='edu_transfers_v1', get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}, put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){showToast('تعذّر الحفظ')}};
+const day=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+/* طلبات تحويل وهمية (تُضاف مرة واحدة) */
+if(!get('edu_trf_seeded',0)){
+ const names='بن علي|أيوب|ذ,قاسمي|مريم|أ,حداد|ياسين|ذ,بوزيد|آية|أ,مزياني|رياض|ذ,شريف|لينا|أ,بلقاسم|أنس|ذ,زروقي|هبة|أ,عمراني|إسلام|ذ,دحماني|سارة|أ,خليفي|زكرياء|ذ,منصوري|ملاك|أ,سعيدي|عبد الرحمن|ذ,طالبي|رحمة|أ,بوعلام|وسيم|ذ,فرحات|إيناس|أ,نايت سعيد|يوغرطة|ذ,لعمري|خديجة|أ,مرابط|أمين|ذ,صحراوي|دعاء|أ,قدور|إلياس|ذ,تواتي|نور الهدى|أ,حمدي|سيف الدين|ذ,بن يوسف|شهد|أ'.split(',');
+ const lv=['أولى','ثانية','ثالثة','رابعة'], why=['تغيير مقر الإقامة','تنقل الولي لأسباب مهنية','قرب المؤسسة من السكن','أسباب صحية مثبتة'], from=['متوسطة ابن خلدون - الشراقة','متوسطة الأمير عبد القادر - زرالدة','متوسطة ابن باديس - البليدة','متوسطة العقيد لطفي - وهران','متوسطة مالك بن نبي - سطيف'];
+ put(K,get(K,[]).concat(names.map((x,i)=>{const [surname,name,g]=x.split('|'),l=i%4;return{id:'TRF-D'+(100+i),studentId:'FAKE'+(2026000+i),surname,name,gender:g==='ذ'?'ذكر':'أنثى',level:lv[l],group:String(1+i%3),birthDate:(2014-l)+'-0'+(1+i%9)+'-1'+(i%9),fromSchool:from[i%5],fromDir:'',requestDate:day(i%6),status:'قيد الانتظار',decidedAt:'',
+ notes:'السبب: '+why[i%4]+' | الملف: '+(i%5===3?'ناقص (الشهادة المدرسية)':'طلب خطي من الولي، شهادة مدرسية، إثبات السبب')}})));
+ put('edu_trf_seeded',1);
+}
+function badge(){const n=get(K,[]).filter(t=>t.status==='قيد الانتظار').length,b=document.getElementById('trfBadge');if(b){b.textContent=n;b.classList.toggle('hidden',!n)}}
+setInterval(badge,1000);badge();
+
+/* الاستدراك */
+let tab=1;
+const RK=()=>'edu_remedial_v1_'+getActiveYear(), f=v=>(Math.floor(v*100+1e-6)/100).toFixed(2), h=v=>String(v||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const DEMO=[['D1','مثال: عمر بن صالح','رابعة 1',9.42,[['الرياضيات',6.5],['اللغة الفرنسية',7],['علوم فيزيائية وتكنولوجيا',8]]],['D2','مثال: سلمى قادري','ثالثة 2',9.10,[['اللغة العربية',8],['اللغة الإنجليزية',7.5]]],['D3','مثال: نسيم عيساوي','ثانية 3',9.78,[['الرياضيات',8.5],['التاريخ والجغرافيا',9]]]];
+function list(){
+ const real=(studentsData||[]).map(s=>{const a=__rm.annual(s.id);if(a===''||a<9||a>=10)return null;const all=__rm.subjects(s.id);return{id:s.id,n:(s.surname||'')+' '+(s.name||''),c:s.level+' '+s.group,a,all,weak:all.filter(x=>x.m<10)}}).filter(Boolean);
+ if(!document.getElementById('rmDemo').checked)return real;
+ return DEMO.map(d=>({id:d[0],n:d[1],c:d[2],a:d[3],demo:1,weak:d[4].map(x=>({s:x[0],m:x[1]}))}));
+}
+/* المعدل الجديد: تُعتمد أحسن علامة (السنوية أو الاستدراك) حسب المعامل */
+function calc(x,m){
+ const total=x.demo?26:x.all.reduce((t,y)=>t+__rm.coef(y.s),0);
+ return x.a+x.weak.reduce((t,y)=>t+(m[y.s]!=null?Math.max(0,m[y.s]-y.m)*__rm.coef(y.s):0),0)/total;
+}
+const done=(x,m)=>x.weak.every(y=>m[y.s]!=null);
+const result=(x,m)=>!done(x,m)?'<span class="text-slate-500">في انتظار النقاط</span>':calc(x,m)>=10?'<b class="text-emerald-700">'+f(calc(x,m))+' — ينتقل</b>':'<b class="text-red-700">'+f(calc(x,m))+' — يعيد السنة</b>';
+window.rmTab=t=>{tab=t;rmRender()};
+window.rmRender=function(){
+ [1,2].forEach(t=>{const b=document.getElementById('rmT'+t);b.classList.toggle('bg-edu-blue',t===tab);b.classList.toggle('text-white',t===tab)});
+ const L=list(),all=get(RK(),{}),td=c=>'<td class="p-2 border">'+c+'</td>';
+ const box=document.getElementById('rmBody');
+ if(!L.length){box.innerHTML='<p class="p-4 text-center text-xs">لا يوجد تلاميذ بمعدل سنوي بين 9 و9.99. احجز نقاط الفصول أولاً أو فعّل الأمثلة الوهمية.</p>';return}
+ box.innerHTML='<table class="w-full text-xs border-collapse"><thead class="bg-slate-100"><tr>'+['التلميذ','القسم','المعدل السنوي',tab===1?'مواد الاستدراك (معدلها السنوي)':'نقاط الاستدراك /20','بعد الاستدراك'].map(t=>'<th class="p-2 border">'+t+'</th>').join('')+'</tr></thead><tbody>'+
+ L.map((x,i)=>{const m=all[x.id]||{};return'<tr>'+td(h(x.n))+td(h(x.c))+td(f(x.a))+td(x.weak.map((y,j)=>tab===1?'<div>'+y.s+' ('+f(y.m)+')</div>':'<label class="flex justify-between gap-2 mb-1">'+y.s+'<input type="number" min="0" max="20" step="0.25" value="'+(m[y.s]??'')+'" onchange="rmSave('+i+','+j+',this)" class="border w-20 p-1"></label>').join(''))+'<td class="p-2 border" id="rmR'+i+'">'+result(x,m)+'</td></tr>'}).join('')+'</tbody></table>';
+};
+window.rmSave=function(i,j,el){
+ const x=list()[i],all=get(RK(),{}),m=all[x.id]||(all[x.id]={}),s=x.weak[j].s,v=el.value===''?null:Math.min(20,Math.max(0,+el.value));
+ if(v===null)delete m[s];else{m[s]=v;el.value=v}
+ put(RK(),all);document.getElementById('rmR'+i).innerHTML=result(x,m);
+ if(!x.demo)__rm.decide(x.id,done(x,m)?(calc(x,m)>=10?'ينتقل إلى السنة الموالية':'يعيد السنة'):'');
+};
+})();
 </script>
 </body>
 </html>
