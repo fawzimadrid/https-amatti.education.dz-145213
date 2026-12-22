@@ -2190,6 +2190,7 @@ function qrDataUrl(text) {
                         <button type="button" id="gbT4" onclick="gbTab(4)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-print text-emerald-600"></i> طباعة كشوف النقاط</button>
                         <button type="button" id="gbT5" onclick="gbTab(5)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-chart-line text-emerald-600"></i> متابعة نسبة حجز النقاط</button>
                         <button type="button" id="gbT6" onclick="gbTab(6)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-chalkboard-user text-emerald-600"></i> نسبة الحجز حسب الأستاذ</button>
+                        <button type="button" id="gbT7" onclick="gbTab(7)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-list-check text-emerald-600"></i> النقاط غير المحجوزة</button>
                     </div>
                     <div class="bg-red-50 p-3 mb-3 text-xs font-bold text-red-800" style="border:none;border-radius:0;">
                         تنبيه: يجب حجز جميع المواد، بما فيها المعفية. عند كل تعديل لا تنسَ تأكيد الحجز لإعادة حساب معدلات المادة.
@@ -2201,6 +2202,12 @@ function qrDataUrl(text) {
                         <div><label class="block text-xs font-bold mb-1">الفوج التربوي</label><select id="gbGroup" onchange="gbRefresh()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                         <div id="gbWrapSubject"><label class="block text-xs font-bold mb-1">المادة</label><select id="gbSubject" onchange="gbRefresh()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div>
                     </div>
+
+                    <div id="gbP7" class="hidden">
+<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-3"><div><label class="block text-xs font-bold mb-1" for="gbmYear">السنة الدراسية</label><select id="gbmYear" onchange="switchSchoolYear(this.value);gbRenderMissing()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div><div><label class="block text-xs font-bold mb-1" for="gbmTerm">الفصل</label><select id="gbmTerm" onchange="gbRenderMissing()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div><div><label class="block text-xs font-bold mb-1" for="gbmLevel">المستوى</label><select id="gbmLevel" onchange="gbRenderMissing()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div><div><label class="block text-xs font-bold mb-1" for="gbmGroup">الفوج التربوي</label><select id="gbmGroup" onchange="gbRenderMissing()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div><div><label class="block text-xs font-bold mb-1" for="gbmSubject">المادة</label><select id="gbmSubject" onchange="gbRenderMissing()" class="w-full text-xs p-2 border border-slate-300 bg-white" style="border-radius:0"></select></div></div>
+<button type="button" onclick="gbPrintMissing()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold mb-3"><i class="fa-solid fa-print"></i> طباعة</button>
+<div id="gbmBody" class="overflow-x-auto"></div>
+</div>
 
                     <div id="gbP1">
                         <div class="flex flex-wrap gap-2 mb-4">
@@ -8180,11 +8187,11 @@ function qrDataUrl(text) {
   window.gbTab = function (n) {
     const apply = function () {
       gbT = n;
-      [1, 2, 3, 4, 5, 6].forEach(i => {
+      [1, 2, 3, 4, 5, 6, 7].forEach(i => {
         const p = $('gbP' + i); if (p) p.classList.toggle('hidden', i !== n);
         const t = $('gbT' + i); if (t) t.classList.toggle('active-tab', i === n);
       });
-      const hideFilters = (n === 4 || n === 5 || n === 6);
+      const hideFilters = (n === 4 || n === 5 || n === 6 || n === 7);
       if ($('gbFilters')) $('gbFilters').classList.toggle('hidden', hideFilters);
       if ($('gbWrapTerm')) $('gbWrapTerm').classList.toggle('hidden', n === 3 || hideFilters);
       if ($('gbWrapSubject')) $('gbWrapSubject').classList.toggle('hidden', n !== 1);
@@ -8199,6 +8206,7 @@ function qrDataUrl(text) {
     else if (gbT === 4) gbT4Init();
     else if (gbT === 5) gbRenderProgress();
     else if (gbT === 6) gbRenderTeacherProgress();
+    else if (gbT === 7) gbRenderMissing();
   };
   window.gbRenderProgress = function () {
     const cards = $('gbProgressCards'); const tb = $('gbProgressBody');
@@ -8360,7 +8368,50 @@ function qrDataUrl(text) {
       toast('تم تصدير نسبة الحجز (' + rows.length + ' صف)');
     } else toast('تعذّر التصدير');
   };
-  window.gbInit = function () {
+  // ===== تبويب النقاط غير المحجوزة =====
+function gbmFill(id, values, all) {
+    const el = $(id), cur = el.value;
+    el.innerHTML = (all ? '<option value="">' + all + '</option>' : '') + values.map(v => '<option value="' + h(v) + '">' + h(v) + '</option>').join('');
+    if ([...el.options].some(o => o.value === cur)) el.value = cur;
+}
+function gbmTables() {
+    const t = $('gbmTerm').value, lv = $('gbmLevel').value, gr = $('gbmGroup').value, sub = $('gbmSubject').value;
+    const empty = v => v === '' || v == null;
+    let out = '';
+    LV.filter(l => !lv || l === lv).forEach(l => {
+        for (let g = 1; g <= getGroupCount(l); g++) {
+            if (gr && String(g) !== gr) continue;
+            let rows = '', n = 0;
+            gbListFor(l, g).forEach(st => {
+                const miss = (sub ? [sub] : CURRICULUM_SUBJECTS).filter(s => {
+                    if (isExempted(st.id, s, t)) return false;
+                    const e = gradesData[gk(t, s, st.id)] || {};
+                    return empty(e.c) || empty(e.h) || empty(e.e);
+                });
+                if (miss.length) rows += '<tr><td class="border p-2 text-center align-top">' + (++n) + '</td><td class="border p-2 align-top">' + h((st.surname || '') + ' ' + (st.name || '')) + '</td><td class="border p-2 leading-6">' + miss.map(h).join('<br>') + '</td></tr>';
+            });
+            if (rows) out += '<h3 class="font-bold text-sm mt-4 mb-1">المستوى: ' + h(l) + '، الفوج التربوي: ' + g + '</h3><table class="w-full text-xs text-right border-collapse"><thead><tr><th class="border p-2" style="width:8%">ر</th><th class="border p-2" style="width:42%">اللقب والاسم</th><th class="border p-2">المواد غير المحجوزة</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        }
+    });
+    return out;
+}
+window.gbRenderMissing = function () {
+    $('gbmYear').innerHTML = $('gbYear').innerHTML;
+    $('gbmYear').value = currentGbYear;
+    gbmFill('gbmTerm', getOpenTerms());
+    gbmFill('gbmLevel', LV, 'كل المستويات');
+    const lv = $('gbmLevel').value;
+    const count = Math.max(...(lv ? [lv] : LV).map(l => getGroupCount(l)));
+    gbmFill('gbmGroup', Array.from({ length: count }, (_, i) => String(i + 1)), 'كل الأفواج');
+    gbmFill('gbmSubject', CURRICULUM_SUBJECTS, 'كل المواد');
+    $('gbmBody').innerHTML = gbmTables() || '<p class="p-6 text-center text-slate-500">لا توجد نقاط ناقصة حسب هذا الاختيار.</p>';
+};
+window.gbPrintMissing = function () {
+    const html = gbmTables();
+    if (!html) { toast('لا توجد نقاط ناقصة للطباعة'); return; }
+    printOfficialDoc('قائمة التلاميذ الذين لم تحجز نقاطهم', html, 'السنة الدراسية: ' + currentGbYear + '، ' + $('gbmTerm').value);
+};
+window.gbInit = function () {
     if (!$('gbTerm').options.length) $('gbTerm').innerHTML = TERMS.map(t => '<option>' + t + '</option>').join('');
     if (!$('gbLevel').options.length) $('gbLevel').innerHTML = LV.map(l => '<option>' + l + '</option>').join('');
     if (!$('gbSubject').options.length) $('gbSubject').innerHTML = CURRICULUM_SUBJECTS.map(s => '<option>' + s + '</option>').join('');
