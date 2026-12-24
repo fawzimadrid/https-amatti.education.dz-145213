@@ -427,15 +427,19 @@ window.phdr = function (title, meta, o) {
   var dir = o.dir || 'مديرية التربية للجزائر غرب';
   var sch = o.sch || 'متوسطة الشهيد خالد مكاوي (سطاوالي)';
   var year = o.year || (typeof window.getActiveYear === 'function' ? window.getActiveYear() : '2026-2027');
-  var items = (meta || []).filter(Boolean).map(function (m) { return '<span style="font-weight:700;white-space:nowrap">' + m + '</span>'; }).join('');
+  meta = (meta || []).filter(Boolean);
+  if (meta.join(' ').indexOf('السنة الدراسية') === -1) meta.unshift('السنة الدراسية: ' + year);
+  var isYear = function (m) { return m.indexOf('السنة الدراسية') !== -1; };
+  var line = function (list) { return list.length ? '<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;margin-top:6px;font-weight:700">' + list.map(function (m) { return '<span style="white-space:nowrap">' + m + '</span>'; }).join('') + '</div>' : ''; };
+  var isList = /^\s*(ال)?قائمة/.test(title || '');
+  var big = title ? '<div style="font-weight:800;font-size:1.3em">' + title + '</div>' : '';
   return '<div dir="rtl" style="width:100%;margin:0 0 10px;color:#000;line-height:1.55;text-align:center;break-inside:avoid;page-break-inside:avoid;text-decoration:none">' +
     '<div style="font-weight:800;font-size:1.25em">الجمهورية الجزائرية الديمقراطية الشعبية</div>' +
     '<div style="font-weight:700;font-size:1.1em">وزارة التربية الوطنية</div>' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:6px;font-weight:700">' +
-      '<div style="text-align:right">' + dir + '<br>' + sch + '</div>' +
-      '<div style="text-align:left">' + (o.side || 'السنة الدراسية: ' + year) + '</div></div>' +
-    (title ? '<div style="display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 28px;margin-top:8px;padding:6px 12px;background:#e9ecef;-webkit-print-color-adjust:exact;print-color-adjust:exact">' +
-      '<span style="font-weight:800;font-size:1.35em">' + title + '</span>' + items + '</div>' : '') +
+      '<div style="text-align:right">' + dir + '<br>' + sch + (isList ? big : '') + '</div>' +
+      (o.side ? '<div style="text-align:left">' + o.side + '</div>' : '') + '</div>' +
+    (isList ? '' : big) + line(meta.filter(isYear)) + line(meta.filter(function (m) { return !isYear(m); })) +
     '</div>';
 };
 </script>
@@ -7813,7 +7817,9 @@ window.phdr = function (title, meta, o) {
 
   /* ---------- 2) تصدير Excel منظّم: ترويسة المؤسسة + إطارات ---------- */
   function schoolSheet(titleLines, head, rows, widths) {
-    const n = head.length, lines = [S.rep, S.min, S.dir + ' — ' + S.name].concat(titleLines, ['']);
+    const n = head.length, parts = titleLines.slice(1).join(' | ').split(/\s*\|\s*|\s+—\s+/).filter(Boolean);
+    const yr = parts.find(p => p.includes('السنة الدراسية')) || 'السنة الدراسية: ' + getActiveYear();
+    const lines = [S.rep, S.min, S.dir, S.name, titleLines[0], yr, parts.filter(p => p !== yr).join(' | '), ''];
     const aoa = lines.map(t => [t]); const start = aoa.length;
     aoa.push(head); rows.forEach(r => aoa.push(r));
     const ws = XLSX.utils.aoa_to_sheet(aoa);
@@ -7822,7 +7828,7 @@ window.phdr = function (title, meta, o) {
     const B = { style: 'thin', color: { rgb: '000000' } }, bd = { top: B, bottom: B, left: B, right: B };
     for (let r = 0; r < aoa.length; r++) for (let c = 0; c < n; c++) {
       const a = XLSX.utils.encode_cell({ r, c }); if (!ws[a]) ws[a] = { t: 's', v: '' };
-      if (r < start) ws[a].s = { font: { bold: true, sz: 12 }, alignment: { horizontal: 'center' } };
+      if (r < start) ws[a].s = { font: { bold: true, sz: 12 }, alignment: { horizontal: r >= 2 && r <= 4 ? 'right' : 'center', vertical: 'center', readingOrder: 2 } };
       else ws[a].s = r === start ? { border: bd, font: { bold: true }, fill: { fgColor: { rgb: 'E2E8F0' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } } : { border: bd, alignment: { horizontal: 'center', vertical: 'center' } };
     }
     return ws;
@@ -7858,6 +7864,17 @@ window.phdr = function (title, meta, o) {
     return !!u.subject && nz(u.subject) !== nz('إدارة');
   };
   window.isTeacherUser = isTeacher;
+  window.fullSubjects = v => {
+    const out = [];
+    const add = x => { if (x && !out.includes(x)) out.push(x); };
+    String(v || '').split(/\s*[،\/]\s*/).forEach(p => {
+      const s = p.replace(/[إأآ]/g, 'ا');
+      if (/عربي|اسلام/.test(s)) { add('اللغة العربية'); add('التربية الإسلامية'); }
+      else if (/تاريخ|جغراف|مدني/.test(s)) { add('التاريخ والجغرافيا'); add('التربية المدنية'); }
+      else add(p.trim());
+    });
+    return out.join(' / ');
+  };
   const pairSubject = u => {
     const t = String(u.subject || '').replace(/[إأآ]/g, 'ا');
     if (!isTeacher(u)) return u.subject;
@@ -7911,7 +7928,7 @@ window.phdr = function (title, meta, o) {
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, schoolSheet(['قائمة موظفي المؤسسة', 'السنة الدراسية: ' + S.year],
       ['ر.ت', 'رقم التعريف', 'اللقب', 'الاسم', 'تاريخ الميلاد', 'مكان الميلاد', 'العنوان', 'رقم الهاتف', 'الصفة', 'المادة', 'رقم الحساب البريدي'],
-      usersData.map((u, i) => [i + 1, u.id, u.surname, u.name, u.birthDate, u.birthPlace, u.address, u.phone, u.role, u.subject, u.ccp]), [6, 16, 16, 16, 14, 16, 22, 14, 18, 22, 20]), 'الموظفون');
+      usersData.map((u, i) => [i + 1, u.id, u.surname, u.name, u.birthDate, u.birthPlace, u.address, u.phone, u.role, isTeacher(u) ? window.fullSubjects(u.subject) : u.subject, u.ccp]), [6, 16, 16, 16, 14, 16, 22, 14, 18, 22, 20]), 'الموظفون');
     saveBook(wb, 'بيانات_الموظفين.xlsx'); toast('تم تصدير بيانات الموظفين');
   };
   function wipeUsers(pred, label) {
@@ -8475,15 +8492,38 @@ window.gbInit = function () {
   const GB_HEAD = ['رقم التعريف', 'اللقب', 'الاسم', 'تاريخ الميلاد', 'التقييم المستمر /20', 'معدل الفروض /20', 'الاختبار /20', 'المعدل', 'التقديرات'];
   const GB_W = [16, 16, 16, 14, 14, 14, 12, 10, 18];
   function gbSheet(titleLines, rows) {
-    const ws = schoolSheet(titleLines, GB_HEAD, rows, GB_W), start = 3 + titleLines.length + 1;
+    const ws = schoolSheet(titleLines, GB_HEAD, rows, GB_W), start = 8;
     rows.forEach((_, i) => [4, 5, 6, 7].forEach(c => { const a = ws[XLSX.utils.encode_cell({ r: start + 1 + i, c })]; if (a && typeof a.v === 'number') a.z = '0.00'; }));
+    /* خانات النقاط والتقديرات فقط قابلة للتعديل (تميَّز بلون أصفر فاتح) */
+    rows.forEach((_, i) => [4, 5, 6, 8].forEach(c => { const a = ws[XLSX.utils.encode_cell({ r: start + 1 + i, c })]; a.s = Object.assign({}, a.s, { fill: { patternType: 'solid', fgColor: { rgb: 'FFFDE7' } } }); }));
+    ws['!protect'] = { password: '2026' };
     return ws;
+  }
+  function saveProtectedBook(wb, name) {
+    wb.Workbook = { Views: [{ RTL: true }] };
+    const zip = XLSX.CFB.read(new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' })), { type: 'array' });
+    const f = XLSX.CFB.find(zip, '/xl/styles.xml');
+    let x = new TextDecoder().decode(new Uint8Array(f.content));
+    const fills = x.match(/<fills[^>]*>([\s\S]*?)<\/fills>/)[1].match(/<fill>[\s\S]*?<\/fill>|<fill\/>/g);
+    const id = fills.findIndex(s => s.includes('FFFDE7'));
+    x = x.replace(/<cellXfs[\s\S]*?<\/cellXfs>/, block => block.replace(/<xf [^>]*?(\/>|>[\s\S]*?<\/xf>)/g, xf => {
+      if (id < 0 || !xf.includes('fillId="' + id + '"')) return xf;
+      const open = xf.match(/^<xf [^>]*?(?=\/?>)/)[0];
+      const inner = xf.endsWith('</xf>') ? xf.slice(xf.indexOf('>') + 1, -5) : '';
+      return open + ' applyProtection="1">' + inner + '<protection locked="0"/></xf>';
+    }));
+    f.content = new TextEncoder().encode(x); f.size = f.content.length;
+    const out = XLSX.CFB.write(zip, { fileType: 'zip', type: 'array' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([new Uint8Array(out)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    link.download = name; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
   }
   window.gbExport = function () {
     const t = $('gbTerm').value, s = $('gbSubject').value, L = gbList(); if (!L.length) { toast('لا توجد بيانات'); return; }
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, gbSheet(['حجز نقاط التلاميذ', 'الفوج التربوي: ' + gl($('gbLevel').value, $('gbGroup').value) + ' | الفصل: ' + t + ' | المادة: ' + s + ' | السنة الدراسية: ' + S.year], gbSheetRows(t, s, L)), 'النقاط');
-    saveBook(wb, 'نقاط_' + $('gbLevel').value + '_' + $('gbGroup').value + '_' + s + '.xlsx');
+    saveProtectedBook(wb, 'نقاط_' + $('gbLevel').value + '_' + $('gbGroup').value + '_' + s + '.xlsx');
   };
   const fd = v => v === '' || v == null ? '' : f2(v);
   window.gbExemptAll = function () {
@@ -8966,7 +9006,7 @@ window.gbInit = function () {
       let sn = (a.level + ' ' + a.group + ' - ' + a.subject).replace(/[:\\\/?*\[\]]/g, '').slice(0, 31), k = 2; while (used.has(sn)) sn = sn.slice(0, 28) + ' ' + k++; used.add(sn);
       XLSX.utils.book_append_sheet(wb, gbSheet(['حجز نقاط التلاميذ — الأستاذ(ة): ' + name, 'الفوج التربوي: ' + gl(a.level, a.group) + ' | الفصل: ' + term + ' | المادة: ' + a.subject + ' | السنة الدراسية: ' + (a.year || S.year)], gbSheetRows(term, a.subject, L)), sn);
     });
-    saveBook(wb, 'حجز_النقاط_' + name.replace(/[\\\/:*?"<>|]/g, '') + '.xlsx');
+    saveProtectedBook(wb, 'حجز_النقاط_' + name.replace(/[\\\/:*?"<>|]/g, '') + '.xlsx');
   }
 
 
@@ -9766,7 +9806,9 @@ window.gbInit = function () {
 
   /* Excel */
   function mkSheet(titleLines, head, rows, widths) {
-    const n = head.length, lines = [SCH.rep, SCH.min, SCH.dir + ' — ' + SCH.name].concat(titleLines, ['']);
+    const n = head.length, parts = titleLines.slice(1).join(' | ').split(/\s*\|\s*|\s+—\s+/).filter(Boolean);
+    const yr = parts.find(p => p.includes('السنة الدراسية')) || 'السنة الدراسية: ' + getActiveYear();
+    const lines = [SCH.rep, SCH.min, SCH.dir, SCH.name, titleLines[0], yr, parts.filter(p => p !== yr).join(' | '), ''];
     const aoa = lines.map(t => [t]); const start = aoa.length;
     aoa.push(head); rows.forEach(r => aoa.push(r));
     const ws = XLSX.utils.aoa_to_sheet(aoa);
@@ -9775,7 +9817,7 @@ window.gbInit = function () {
     const B = { style: 'thin', color: { rgb: '000000' } }, bd = { top: B, bottom: B, left: B, right: B };
     for (let r = 0; r < aoa.length; r++) for (let c = 0; c < n; c++) {
       const a = XLSX.utils.encode_cell({ r, c }); if (!ws[a]) ws[a] = { t: 's', v: '' };
-      if (r < start) ws[a].s = { font: { bold: true, sz: 12 }, alignment: { horizontal: 'center' } };
+      if (r < start) ws[a].s = { font: { bold: true, sz: 12 }, alignment: { horizontal: r >= 2 && r <= 4 ? 'right' : 'center', vertical: 'center', readingOrder: 2 } };
       else ws[a].s = r === start
         ? { border: bd, font: { bold: true }, fill: { fgColor: { rgb: 'E2E8F0' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } }
         : { border: bd, alignment: { horizontal: 'center', vertical: 'center' } };
@@ -10628,9 +10670,7 @@ window.gbInit = function () {
 
   function xlsx(file, sheet, title, head, rows) {
     if (typeof XLSX === 'undefined') { toast('مكتبة Excel لم تُحمَّل بعد — أعد المحاولة بعد لحظات'); return; }
-    var aoa = [['مديرية التربية للجزائر غرب — متوسطة الشهيد خالد مكاوي (سطاوالي)'], [title + ' — السنة الدراسية ' + yr()], [''], head].concat(rows);
-    var ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws['!cols'] = head.map(function () { return { wch: 18 }; });
+    var ws = window.__eduX.mkSheet([title, 'السنة الدراسية: ' + yr()], head, rows, head.map(function () { return 18; }));
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, sheet);
     wb.Workbook = { Views: [{ RTL: true }] };
@@ -11240,7 +11280,7 @@ window.gbInit = function () {
     var rows = order.map(function (k, i) {
       var m = map[k];
       var u = users.filter(function (x) { return m.id && String(x.id) === String(m.id); })[0] || {};
-      return [i + 1, m.name, u.role || 'أستاذ', m.subjects.join(' ، '), m.classes.join(' ، '), m.classes.length, m.sub ? 'استخلاف / تكملة نصاب' : ''];
+      return [i + 1, m.name, u.role || 'أستاذ', window.fullSubjects(m.subjects.join(' ، ')), m.classes.join(' ، '), m.classes.length, m.sub ? 'استخلاف / تكملة نصاب' : ''];
     });
     var sub = 'السنة الدراسية: ' + esc(y) + (lv ? ' — المستوى: ' + esc(lv) : '') + (gp ? ' — الفوج: ' + esc(gp) : '');
     printDoc('القائمة الاسمية للأساتذة المسندين',
@@ -11259,7 +11299,7 @@ window.gbInit = function () {
     var list, title, withSubject = false;
     if (kind === 'teachers') { list = all.filter(isT); title = 'القائمة الاسمية للأساتذة'; withSubject = true; }
     else if (kind === 'admins') { list = all.filter(isA); title = 'القائمة الاسمية للإداريين'; }
-    else { list = all; title = 'القائمة الاسمية للموظفين'; withSubject = true; }
+    else { list = all; title = 'قائمة موظفي المؤسسة'; withSubject = true; }
     if (!list.length) { toast('لا توجد بيانات لطباعتها ضمن هذه الفئة — تحقق من ملف الموظفين'); return; }
     list.sort(function (a, b) { return String(a.surname || '').localeCompare(String(b.surname || ''), 'ar'); });
     var head = ['ر.ت', 'رقم التعريف', 'اللقب', 'الاسم', 'تاريخ الميلاد', 'مكان الميلاد', 'الصفة / الرتبة'];
@@ -11267,7 +11307,7 @@ window.gbInit = function () {
     head.push('رقم الهاتف', 'الإمضاء');
     var rows = list.map(function (u, i) {
       var r = [i + 1, u.id || '', u.surname || '', u.name || '', u.birthDate || '', u.birthPlace || '', u.role || ''];
-      if (withSubject) r.push(u.subject || '');
+      if (withSubject) r.push(isT(u) ? window.fullSubjects(u.subject) : (u.subject || ''));
       r.push(u.phone || '', '');
       return r;
     });
