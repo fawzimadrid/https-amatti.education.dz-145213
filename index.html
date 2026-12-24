@@ -412,6 +412,33 @@ function qrDataUrl(text) {
   } catch (e) { return ''; }
 }
 </script>
+<script>
+/* ===== رأس الطباعة الموحّد لكل المنصة (عدّل هنا فقط) ===== */
+window.eduHeader = function (title, details, opts) {
+  opts = opts || {};
+  var k = opts.compact ? 0.8 : 1;
+  var px = function (n) { return (n * k).toFixed(1) + 'px'; };
+  var year = opts.year || (typeof getActiveYear === 'function' ? getActiveYear() : '2026-2027');
+  year = String(year).trim().replace(/\s*[-\/]\s*/, ' / ');
+  var line = function (t, size, weight) {
+    return '<div style="margin:0;font-size:' + px(size) + ';font-weight:' + (weight || 700) + '">' + t + '</div>';
+  };
+  var school = line('مديرية التربية للجزائر غرب', 12) + line('متوسطة الشهيد خالد مكاوي (سطاوالي)', 12);
+  var yearLine = line('السنة الدراسية: ' + year, 12);
+  var info = (details || []).filter(Boolean).map(function (d) {
+    return '<span style="font-size:' + px(13.5) + ';font-weight:700">' + d + '</span>';
+  }).join('');
+  return '<div dir="rtl" style="font-family:Cairo,sans-serif;color:#000;line-height:1.6;margin:0 0 ' + px(10) + '">' +
+    '<div style="text-align:center">' + line('الجمهورية الجزائرية الديمقراطية الشعبية', 14, 800) + line('وزارة التربية الوطنية', 12.5) + '</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:' + px(6) + '">' +
+      '<div style="text-align:right">' + school + (opts.side ? yearLine : '') + '</div>' +
+      '<div style="text-align:' + (opts.side ? 'center' : 'left') + '">' + (opts.side || yearLine) + '</div>' +
+    '</div>' +
+    '<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:' + px(22) + ';margin-top:' + px(10) + ';text-align:center">' +
+      '<span style="font-size:' + px(18) + ';font-weight:800;text-decoration:none">' + title + '</span>' + info +
+    '</div></div>';
+};
+</script>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100 text-slate-800" oncontextmenu="return false;">
 
@@ -4704,15 +4731,8 @@ function qrDataUrl(text) {
     <svg id="certBar"></svg>
     <div class="nin">رقم التعريف الوطني: ${safeId}</div>
   </div>
-  <p class="rep">الجمهورية الجزائرية الديمقراطية الشعبية</p>
-  <p class="min">وزارة التربية الوطنية</p>
-  <div class="meta">
-    <span>مديرية التربية للجزائر غرب</span>
-    <span>متوسطة الشهيد خالد مكاوي (سطاوالي)</span>
-    <span>السنة الدراسية: ${year}</span>
-  </div>
-  <div class="title"><h1>شهادة مدرسية</h1></div>
-  <div class="body">
+  ${window.eduHeader('شهادة مدرسية', [], { year: year })}
+<div class="body">
     <p>يشهد مدير المؤسسة بأن التلميذ(ة):</p>
     <div class="row"><span class="lab">اللقب والاسم:</span> <b>${fullName.replace(/</g,'&lt;')}</b></div>
     <div class="row"><span class="lab">رقم التعريف الوطني:</span> <b style="font-family:Times New Roman,serif">${safeId}</b></div>
@@ -5616,17 +5636,8 @@ function qrDataUrl(text) {
             const content = document.getElementById('installationPrintContent');
             const today = new Date().toLocaleDateString('ar-DZ');
             content.innerHTML = `
-                <div class="text-center mb-6 kufi-font">
-                    <p class="text-sm font-bold">الجمهورية الجزائرية الديمقراطية الشعبية</p>
-                    <p class="text-xs">وزارة التربية الوطنية</p>
-                    <div style="text-align:right; margin: 8px 0; font-size: 12px;">
-                        <p style="margin:2px; font-weight:bold;">مديرية التربية للجزائر غرب</p>
-                        <p style="margin:2px; font-weight:bold;">متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                        <p style="margin:2px;">السنة الدراسية: ${yearSp()}</p>
-                    </div>
-                    <h2 class="text-xl font-extrabold mt-4 text-edu-blue border-b-2 border-edu-blue pb-2 inline-block">محضر تنصيب</h2>
-                </div>
-                <div class="text-sm leading-8 kufi-font mb-6">
+                ${window.eduHeader('محضر تنصيب', [], { year: yearSp() })}
+<div class="text-sm leading-8 kufi-font mb-6">
                     <p>نحن الممضي أسفله مدير متوسطة الشهيد خالد مكاوي - سطاوالي،</p>
                     <p>نشهد بأن السيد(ة): <strong>${u.surname || ''} ${u.name || ''}</strong></p>
                     <p>رقم التعريف الوظيفي: <strong class="font-mono">${u.id || ''}</strong></p>
@@ -5736,20 +5747,8 @@ function qrDataUrl(text) {
                 });
                 bodyHtml += `
                     <div style="page-break-after:always; margin-bottom:24px;">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
-                            <div style="text-align:right; font-size:12px; line-height:1.6;">
-                                <p style="margin:2px; font-weight:bold;">مديرية التربية للجزائر غرب</p>
-                                <p style="margin:2px; font-weight:bold;">متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                                <p style="margin:2px;">السنة الدراسية: ${yearLabel}</p>
-                            </div>
-                            <div style="text-align:center;">
-                                <p style="font-weight:bold;margin:2px">الجمهورية الجزائرية الديمقراطية الشعبية</p>
-                                <p style="margin:2px">وزارة التربية الوطنية</p>
-                                <h3 style="margin-top:8px;border-bottom:2px solid #000;display:inline-block;padding-bottom:3px">القائمة الاسمية — ${lvl} متوسط ${grp}</h3>
-                            </div>
-                            <div style="width:120px;"></div>
-                        </div>
-                        <table style="width:100%;border-collapse:collapse;font-size:11px">
+                        ${window.eduHeader('القائمة الاسمية', ['الفوج التربوي: ' + lvl + ' متوسط ' + grp], { year: yearLabel })}
+<table style="width:100%;border-collapse:collapse;font-size:11px">
                             <thead>
                                 <tr style="background:#eee">
                                     <th style="border:1px solid #000;padding:5px">ر.ت</th>
@@ -6051,20 +6050,8 @@ function qrDataUrl(text) {
                     <td style="${td};text-align:center">${examRegStatus(s)}</td>
                     <td style="${td};width:90px"></td></tr>`).join('');
                 return `<div style="page-break-after:always;margin-bottom:24px">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
-                        <div style="text-align:right;font-size:12px;line-height:1.6">
-                            <p style="margin:2px;font-weight:bold">مديرية التربية للجزائر غرب</p>
-                            <p style="margin:2px;font-weight:bold">متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                            <p style="margin:2px">السنة الدراسية: ${ACTIVE_YEAR}</p>
-                        </div>
-                        <div style="text-align:center">
-                            <p style="font-weight:bold;margin:2px">الجمهورية الجزائرية الديمقراطية الشعبية</p>
-                            <p style="margin:2px">وزارة التربية الوطنية</p>
-                            <h3 style="margin-top:8px;border-bottom:2px solid #000;display:inline-block;padding-bottom:3px">القائمة الاسمية للمترشحين — شهادة التعليم المتوسط — الرابعة متوسط ${esc(k)}</h3>
-                        </div>
-                        <div style="width:120px"></div>
-                    </div>
-                    <table style="width:100%;border-collapse:collapse;font-size:11px">
+                    ${window.eduHeader('القائمة الاسمية للمترشحين', ['شهادة التعليم المتوسط', 'الفوج التربوي: الرابعة متوسط ' + esc(k)], { year: ACTIVE_YEAR })}
+<table style="width:100%;border-collapse:collapse;font-size:11px">
                         <thead><tr style="background:#eee">
                             <th style="${td}">ر.ت</th><th style="${td}">رقم التعريف</th><th style="${td}">اللقب</th><th style="${td}">الاسم</th>
                             <th style="${td}">الجنس</th><th style="${td}">تاريخ الميلاد</th><th style="${td}">مكان الميلاد</th>
@@ -7029,16 +7016,8 @@ function qrDataUrl(text) {
             });
             const titleExtra = (showTeacher && filterTeacher) ? (' - الأستاذ: ' + filterTeacher) : (showTeacher ? ' (عرض الإدارة)' : ' - جدول التلميذ');
             const html = `<div style="font-family:'Cairo',sans-serif;direction:rtl;padding:20px;font-size:12px">
-                <div style="display:flex;justify-content:space-between;margin-bottom:12px">
-                    <div style="text-align:right;line-height:1.5">
-                        <p style="font-weight:bold;margin:2px">مديرية التربية للجزائر غرب</p>
-                        <p style="font-weight:bold;margin:2px">متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                        <p style="margin:2px">السنة الدراسية: ${yearSp()}</p>
-                    </div>
-                    <div style="text-align:center"><p style="font-weight:bold">الجمهورية الجزائرية الديمقراطية الشعبية</p><p>وزارة التربية الوطنية</p></div>
-                </div>
-                <h3 style="text-align:center;border-bottom:2px solid #000;display:inline-block;padding-bottom:4px">الجدول الزمني - ${level} متوسط ${group}${titleExtra}</h3>
-                <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:11px">
+                ${window.eduHeader('الجدول الزمني', ['الفوج التربوي: ' + level + ' متوسط ' + group, titleExtra.replace(/^\s*-\s*/, '')], { year: yearSp() })}
+<table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:11px">
                     <thead><tr style="background:#eee">
                         <th style="border:1px solid #000;padding:5px">التوقيت</th>
                         <th style="border:1px solid #000;padding:5px">الأحد</th>
@@ -7142,10 +7121,8 @@ function qrDataUrl(text) {
                 <td style="border:1px solid #000;padding:4px">${r.note||''}</td>
             </tr>`).join('');
             const html = `<div style="font-family:Cairo,sans-serif;direction:rtl;padding:16px;font-size:12px">
-                <p style="text-align:center;font-weight:bold">الجمهورية الجزائرية الديمقراطية الشعبية — وزارة التربية الوطنية</p>
-                <p style="text-align:center">مديرية التربية للجزائر غرب — متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                <h3 style="text-align:center;border-bottom:2px solid #000;display:inline-block">جدول الحراسة للاختبار — ${ACTIVE_YEAR.replace('-', '/')}</h3>
-                <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:11px">
+                ${window.eduHeader('جدول الحراسة للاختبار', [], { year: ACTIVE_YEAR })}
+<table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:11px">
                     <thead><tr style="background:#eee">
                         <th style="border:1px solid #000;padding:5px">ر</th>
                         <th style="border:1px solid #000;padding:5px">اللقب</th>
@@ -7187,14 +7164,8 @@ function qrDataUrl(text) {
                         <svg id="struckBarcode"></svg>
                         <div style="font-family:Times New Roman,serif;font-weight:700;font-size:13px;letter-spacing:1px;margin-top:2px">${student.id || ''}</div>
                     </div>
-                    <div style="text-align:center;margin-bottom:10px;border-bottom:1px solid #334155;padding-bottom:8px">
-                        <p style="margin:1px;font-weight:bold;font-size:14px">الجمهورية الجزائرية الديمقراطية الشعبية</p>
-                        <p style="margin:1px;font-size:12px">وزارة التربية الوطنية</p>
-                        <p style="margin:1px;font-size:12px">مديرية التربية للجزائر غرب</p>
-                        <p style="margin:1px;font-weight:bold;font-size:13px">متوسطة الشهيد خالد مكاوي - سطاوالي</p>
-                    </div>
-                    <h2 style="text-align:center;margin:12px 0 8px;font-size:16px;font-weight:800">${title}</h2>
-                    <p style="margin:4px 0">السنة الدراسية: <b>${yearLabel}</b> &nbsp;&nbsp;|&nbsp;&nbsp; التاريخ: <b>${today}</b></p>
+                    ${window.eduHeader(title, ['الفوج التربوي: ' + (typeof formatGroupLabel === 'function' ? formatGroupLabel(student.level, student.group) : (student.level || '') + ' ' + (student.group || ''))], { year: yearLabel })}
+<p style="margin:4px 0">التاريخ: <b>${today}</b></p>
                     <p style="margin:10px 0 6px">نحن الممضي أسفله مدير المؤسسة، نُعلم ولي أمر التلميذ(ة):</p>
                     <table style="width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12.5px">
                         <tr><td style="border:1px solid #64748b;padding:5px 8px;width:28%">اللقب والاسم</td><td style="border:1px solid #64748b;padding:5px 8px;font-weight:700">${student.surname || ''} ${student.name || ''}</td></tr>
@@ -7831,15 +7802,15 @@ function qrDataUrl(text) {
     return w;
   };
   window.printOfficialDoc = function (title, bodyHtml, sub) {
+    const ym = String(sub || '').match(/السنة الدراسية:\s*(\d{4}\s*[-\/]\s*\d{4})/);
+    const subYear = ym ? ym[1] : S.year;
+    const subText = String(sub || '').replace(/السنة الدراسية:\s*\d{4}\s*[-\/]\s*\d{4}\s*[—،]?\s*/, '').trim();
     const html = '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + h(title) + '</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
       '<style>@page{size:A4;margin:10mm}body{font-family:Cairo,sans-serif;direction:rtl;font-size:12px;color:#000}' +
       '.c{text-align:center;font-weight:700;margin:2px 0}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #000;padding:4px 6px;text-align:center}th{background:#e5e7eb}' +
       '.sg{display:flex;justify-content:space-between;margin-top:30px;font-weight:700}</style></head><body>' +
-      '<p class="c">' + S.rep + '</p><p class="c">' + S.min + '</p>' +
-      '<div style="display:flex;justify-content:space-between;margin-top:6px;font-weight:700"><span>' + S.dir + '</span><span>' + S.name + '</span><span>السنة الدراسية: ' + S.year + '</span></div>' +
-      '<h2 class="c" style="margin:14px 0 4px;border-bottom:2px solid #000;display:inline-block;padding:0 14px;position:relative;right:50%;transform:translateX(50%)">' + h(title) + '</h2>' +
-      (sub ? '<p class="c">' + sub + '</p>' : '') + bodyHtml + '</body></html>';
+      window.eduHeader(h(title), [subText], { year: subYear }) + bodyHtml + '</body></html>';
     const w = window.open('', '_blank');
     if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
     w.document.write(html); w.document.close();
@@ -8315,10 +8286,7 @@ function qrDataUrl(text) {
     const html = '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>نسبة الحجز حسب الأستاذ</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
       '<style>body{font-family:Cairo,sans-serif;direction:rtl;padding:16px;color:#0f172a}h1{font-size:18px;text-align:center}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}th,td{border:1px solid #334155;padding:6px 8px;text-align:center}th{background:#e2e8f0}.num{font-family:"Times New Roman",Times,serif;font-weight:700}.meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin:8px 0}</style></head><body>' +
-      '<p style="text-align:center;font-weight:700;margin:0">الجمهورية الجزائرية الديمقراطية الشعبية</p>' +
-      '<p style="text-align:center;font-weight:700;margin:0">وزارة التربية الوطنية</p>' +
-      '<div class="meta"><span>' + h(dir) + '</span><span>' + h(school) + '</span><span>السنة الدراسية: ' + h(year) + '</span></div>' +
-      '<h1>تقرير نسبة حجز النقاط حسب الأستاذ</h1>' +
+      window.eduHeader('تقرير نسبة حجز النقاط حسب الأستاذ', [], { year: year }) +
       '<table><thead><tr><th>ر</th><th>الأستاذ(ة)</th><th>المواد</th><th>الأفواج</th><th>خانات مطلوبة</th><th>خانات مملوءة</th><th>نسبة الإنجاز</th></tr></thead><tbody>' + trs + '</tbody></table>' +
       '<p style="margin-top:16px;font-size:11px;color:#475569;text-align:center">تم التوليد من الأرضية الرقمية للمؤسسة</p></body></html>';
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -8567,8 +8535,6 @@ window.gbInit = function () {
       gbSheetRows(t, s, L).map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map((c, j) => '<td>' + h(j >= 4 && j <= 7 ? fd(c) : c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
       '<div class="sg"><span>الأستاذ(ة) المسند إليه الفوج: ' + h(teacher) + '</span><span>مدير المؤسسة</span></div>' +
       barOnly;
-    // سطر واحد ثابت على الجانب: وثيقة المراقبة + الفوج + الفصل + المادة + السنة
-    const monLine = 'وثيقة المراقبة الفوج التربوي: ' + gl(level, group) + ' — ' + t + ' — المادة: ' + s + '، السنة الدراسية ' + S.year;
     const htmlDoc = '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>وثيقة المراقبة</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
       '<style>@page{size:A4;margin:5mm}body{font-family:Cairo,sans-serif;direction:rtl;font-size:10px;color:#000;margin:0;line-height:1.2}' +
@@ -8578,11 +8544,7 @@ window.gbInit = function () {
       '.mon-line{text-align:right;font-weight:800;font-size:11px;margin:3px 0 2px;white-space:nowrap}' +
       '.num{font-family:"Times New Roman",Times,serif;font-weight:700}' +
       '@media print{body{font-size:9.5px}th,td{padding:1px 2px;font-size:9px}}</style></head><body>' +
-      '<p class="c" style="font-size:11px">' + S.rep + '</p>' +
-      '<p class="c" style="font-size:11px">' + S.min + '</p>' +
-      '<p class="hdr-side">' + S.dir + '</p>' +
-      '<p class="hdr-side">' + S.name + '</p>' +
-      '<p class="mon-line">' + h(monLine) + '</p>' +
+      window.eduHeader('وثيقة المراقبة', ['الفوج التربوي: ' + h(gl(level, group)), h(t), 'المادة: ' + h(s)], { compact: true, year: S.year }) +
       body + '</body></html>';
     const w = window.open('', '_blank');
     if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
@@ -8617,7 +8579,6 @@ window.gbInit = function () {
       gbSheetRows(t, s, L).map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map((c, j) => '<td>' + h(j >= 4 && j <= 7 ? fd(c) : c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
       '<div class="sg"><span>الأستاذ(ة) المسند إليه الفوج: ' + h(teacher) + '</span><span>مدير المؤسسة</span></div>' +
       barOnly;
-    const monLine = 'وثيقة المراقبة الفوج التربوي: ' + gl(level, group) + ' — ' + t + ' — المادة: ' + s + '، السنة الدراسية ' + S.year;
     const htmlDoc = '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>وثيقة المراقبة</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
       '<style>@page{size:A4;margin:5mm}body{font-family:Cairo,sans-serif;direction:rtl;font-size:10px;color:#000;margin:0;line-height:1.2}' +
@@ -8627,11 +8588,7 @@ window.gbInit = function () {
       '.mon-line{text-align:right;font-weight:800;font-size:11px;margin:3px 0 2px;white-space:nowrap}' +
       '.num{font-family:"Times New Roman",Times,serif;font-weight:700}' +
       '@media print{body{font-size:9.5px}th,td{padding:1px 2px;font-size:9px}}</style></head><body>' +
-      '<p class="c" style="font-size:11px">' + S.rep + '</p>' +
-      '<p class="c" style="font-size:11px">' + S.min + '</p>' +
-      '<p class="hdr-side">' + S.dir + '</p>' +
-      '<p class="hdr-side">' + S.name + '</p>' +
-      '<p class="mon-line">' + h(monLine) + '</p>' +
+      window.eduHeader('وثيقة المراقبة', ['الفوج التربوي: ' + h(gl(level, group)), h(t), 'المادة: ' + h(s)], { compact: true, year: S.year }) +
       body + '</body></html>';
     const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a');
@@ -8766,7 +8723,7 @@ window.gbInit = function () {
     if (typeof printOfficialDoc === 'function') {
       printOfficialDoc('القرار النهائي لمجلس القسم',
         '<table><thead><tr><th>ر</th><th>رقم التعريف</th><th>اللقب</th><th>الاسم</th><th>ف1</th><th>ف2</th><th>ف3</th><th>المعدل السنوي</th><th>القرار</th><th>ملاحظات</th></tr></thead><tbody>' + rows + '</tbody></table>',
-        'المستوى: ' + level + ' — الفوج: ' + group + (window._annualComputed ? '' : ' — (المعدل السنوي غير محتسب)'));
+        'الفوج التربوي: ' + gl(level, group) + (window._annualComputed ? '' : ' — (المعدل السنوي غير محتسب)'));
     } else toast('تعذّرت الطباعة');
   };
   window.exportFinalDecisionsExcel = function () {
@@ -8921,16 +8878,12 @@ window.gbInit = function () {
     // عنوان في سطر واحد: كشف نقاط الثلاثي الأول/الثاني/الثالث
     const titleLine = 'كشف نقاط ' + tri;
     return '<div style="padding:3px 5px;margin-bottom:1px">' +
-      '<p class="c" style="margin:0;font-size:10px">' + S.rep + '</p>' +
-      '<p class="c" style="margin:0;font-size:10px">' + S.min + '</p>' +
-      '<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:2px;font-size:9.5px">' +
-      '<span style="text-align:center">' + S.dir + '<br>' + h(schoolName()) + '</span><span>السنة الدراسية: ' + h(ctx.year) + '</span></div>' +
-      '<div style="text-align:center;margin:6px 0 4px"><h2 style="display:inline-block;border:2px solid #000;padding:3px 28px;margin:0;font-size:14px;font-weight:800">' + h(titleLine) + '</h2></div>' +
-      '<table class="info-tbl" style="width:100%;border-collapse:collapse;margin-bottom:3px"><tr>' +
+      window.eduHeader(h(titleLine), ['الفوج التربوي: ' + h(gl(level, group))], { compact: true, year: ctx.year }) +
+        '<table class="info-tbl" style="width:100%;border-collapse:collapse;margin-bottom:3px"><tr>' +
       '<td>رقم التعريف: <b class="num">' + h(st.id) + '</b></td>' +
       '<td>اللقب والاسم: <b>' + h((st.surname || '') + ' ' + (st.name || '')) + '</b></td>' +
       '<td>تاريخ الميلاد: <b class="num">' + h(st.birthDate || '') + '</b></td>' +
-      '<td>الفوج التربوي: <b>' + h(gl(level, group)) + '</b></td></tr>' +
+      '</tr>' +
       '<tr><td>الجنس: <b>' + h(st.gender || '') + '</b></td>' +
       '<td>مكان الميلاد: <b>' + h(st.birthPlace || '') + '</b></td>' +
       '<td>الصفة: <b>' + h(st.status || 'خارجي') + '</b></td>' +
@@ -9033,7 +8986,7 @@ window.gbInit = function () {
       '.rg-ttl{text-align:center;margin:24px 0 4px}' +
       '.rg-ttl h1{display:inline-block;font-size:21px;margin:0;padding:6px 30px;border:2px solid #000;font-weight:800}' +
       '.rg-ttl p{margin:9px 0 0;font-size:13px;font-weight:600}' +
-      '.rg-sec{margin-top:20px;font-size:14px;font-weight:800;border-bottom:1.5px solid #000;padding-bottom:3px}' +
+      '.rg-sec{margin-top:20px;font-size:14px;font-weight:800;background:#eee;padding:3px 8px}' +
       '.rg-row{display:flex;gap:28px}' +
       '.rg-f{flex:1;display:flex;align-items:baseline;gap:8px;margin-top:14px;font-size:14px}' +
       '.rg-f b{white-space:nowrap;font-weight:700}' +
@@ -9045,9 +8998,7 @@ window.gbInit = function () {
       '.rg-foot{position:absolute;bottom:0;right:0;left:0;text-align:center;font-size:10.5px;color:#444}' +
       '</style>';
     return css + '<div class="rg">' +
-      '<div class="rg-top"><div class="rg-info"><div>' + S.rep + '</div><div>' + S.min + '</div><div>' + S.dir + '</div><div>' + S.name + '</div></div>' +
-      '<div class="rg-bc">' + barcodeSVG(id, { width: 1.7, height: 48, displayValue: false }) + '<div class="rg-code">' + h(id) + '</div></div></div>' +
-      '<div class="rg-ttl"><h1>استمارة التسجيل في شهادة التعليم المتوسط</h1><p>دورة ' + h(sess) + ' — السنة الدراسية : ' + h(String(year).replace('-', ' / ')) + '</p></div>' +
+      window.eduHeader('استمارة التسجيل في شهادة التعليم المتوسط', ['دورة ' + h(sess)], { year: year, side: '<div class="rg-bc">' + barcodeSVG(id, { width: 1.7, height: 48, displayValue: false }) + '<div class="rg-code">' + h(id) + '</div></div>' }) +
       '<div class="rg-sec">أولاً : معلومات المترشح</div>' +
       R(L('اللقب', s.surname), L('الاسم', s.name)) +
       R(L('الجنس', s.gender), L('رقم التعريف', id)) +
@@ -9783,7 +9734,7 @@ window.gbInit = function () {
     '.ttl{text-align:center;margin:24px 0 4px}' +
     '.ttl h1{display:inline-block;font-size:22px;margin:0;padding:6px 38px;border:2px solid #000;font-weight:800}' +
     '.ttl p{margin:9px 0 0;font-size:13px;font-weight:600}' +
-    '.sec{margin-top:20px;font-size:14px;font-weight:800;border-bottom:1.5px solid #000;padding-bottom:3px}' +
+    '.sec{margin-top:20px;font-size:14px;font-weight:800;background:#eee;padding:3px 8px}' +
     '.row{display:flex;gap:28px}' +
     '.f{flex:1;display:flex;align-items:baseline;gap:8px;margin-top:14px;font-size:14px}' +
     '.f b{white-space:nowrap;font-weight:700}' +
@@ -9796,8 +9747,7 @@ window.gbInit = function () {
   const fld = (label, val) => '<div class="f"><b>' + h(label) + ' :</b><i>' + h(val || '') + '</i></div>';
   const row = (...cells) => '<div class="row">' + cells.join('') + '</div>';
   function formTop(code, cap) {
-    return '<div class="top"><div class="info"><div>' + SCH.rep + '</div><div>' + SCH.min + '</div><div>' + SCH.dir + '</div><div>' + SCH.name + '</div></div>' +
-      '<div class="bc">' + barSvg(code) + '<div class="code">' + h(code) + '</div>' + (cap ? '<div class="cap">' + h(cap) + '</div>' : '') + '</div></div>';
+    return window.eduHeader('محضر تنصيب', [], { year: ACTIVE_YEAR, side: '<div class="bc">' + barSvg(code) + '<div class="code">' + h(code) + '</div>' + (cap ? '<div class="cap">' + h(cap) + '</div>' : '') + '</div>' });
   }
   function printForms(title, bodyHtml) {
     const w = window.open('', '_blank');
@@ -9837,7 +9787,7 @@ window.gbInit = function () {
     const d = fmtDate(dateIso || todayISO());
     const yr = ACTIVE_YEAR.replace('-', ' / ');
     return '<div class="pg">' + formTop(u.id, 'رقم التعريف') +
-      '<div class="ttl"><h1>محضر تنصيب</h1><p>السنة الدراسية : ' + yr + '</p></div>' +
+      
       '<div class="par">نحن، مدير ' + SCH.name + '،<br>نشهد بأنّ المعنيّ(ة) بالأمر، المبيّنة هويّته أدناه :</div>' +
       '<div class="sec">أولاً : هوية المعنيّ(ة)</div>' +
       row(fld('اللقب', u.surname), fld('الاسم', u.name)) +
@@ -10663,7 +10613,7 @@ window.gbInit = function () {
     if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
     w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + esc(title) + '</title>' +
       '<style>body{font-family:Cairo,sans-serif;direction:rtl}table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:4px;text-align:center}</style></head><body>' +
-      '<h2 style="text-align:center">' + esc(title) + '</h2>' + (sub ? '<p style="text-align:center">' + sub + '</p>' : '') + body + '</body></html>');
+      window.eduHeader(esc(title), [sub]) + body + '</body></html>');
     w.document.close();
     setTimeout(function () { w.print(); }, 400);
   }
