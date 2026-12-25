@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6029,6 +6028,7 @@ window.phdr = function (title, meta, o) {
         }
 
         function openExamRegModal(idx) {
+            showToast('التسجيلات غير متاحة حالياً'); return; // فترة التسجيل مغلقة: احذف هذا السطر عند فتحها
             const s = studentsData[idx];
             if (!s) return;
             document.getElementById('examRegIndex').value = idx;
@@ -6056,6 +6056,7 @@ window.phdr = function (title, meta, o) {
             showToast(`${(s.surname || '') + ' ' + (s.name || '')}: ${s.examReg}`);
         }
         function registerAllCandidates() {
+            showToast('التسجيلات غير متاحة حالياً'); return; // فترة التسجيل مغلقة: احذف هذا السطر عند فتحها
             const list = getFilteredCandidates().filter(s => examRegStatus(s) !== 'مسجل');
             if (!list.length) { showToast('لا يوجد مترشحون غير مسجلين ضمن القائمة الحالية'); return; }
             showConfirm('تسجيل الكل', `سيتم تسجيل ${list.length} مترشح ضمن القائمة المعروضة.`, () => {
@@ -8234,6 +8235,12 @@ window.phdr = function (title, meta, o) {
   window.gbTab = function (n) {
     const apply = function () {
       gbT = n;
+      // القرار النهائي: السنوات 1 و2 و3 فقط والقائمة فارغة عند الدخول — باقي التبويبات: كل المستويات
+      const lvSel = $('gbLevel'), prev = lvSel.value;
+      const lvList = n === 3 ? LV.slice(0, 3) : LV;
+      lvSel.innerHTML = '<option value="">— اختر —</option>' + lvList.map(l => '<option>' + l + '</option>').join('');
+      lvSel.value = (n !== 3 && lvList.includes(prev)) ? prev : '';
+      if (n === 3) $('gbGroup').value = '';
       [1, 2, 3, 4, 5, 6, 7].forEach(i => {
         const p = $('gbP' + i); if (p) p.classList.toggle('hidden', i !== n);
         const t = $('gbT' + i); if (t) t.classList.toggle('active-tab', i === n);
