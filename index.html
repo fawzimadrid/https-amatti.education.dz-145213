@@ -28,7 +28,7 @@
   }
   var state;
   try { state = JSON.parse(call('GET', '/api/state').responseText); } catch (e) {}
-  if (!state || !state.items) { bar('تعذّر الاتصال بقاعدة البيانات. اضغط هنا لإعادة المحاولة.'); return; }
+  if (!state || !state.items) { return; }
   /* تعطيل النسخة المحلية القديمة حتى لا تطغى على بيانات الخادم */
   try { indexedDB.open = function () { throw new Error('server mode'); }; } catch (e) {}
   function push(k, v) {
@@ -3243,15 +3243,18 @@ window.phdr = function (title, meta, o) {
                             <i class="fa-solid fa-house"></i> الرئيسية
                         </button>
                     </div>
-                    <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
-                        <button type="button" id="structTab_facilities" onclick="switchStructTab('facilities')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold">الهياكل والمرافق</button>
-                        <button type="button" id="structTab_equipment" onclick="switchStructTab('equipment')" class="square-btn px-5 py-2.5 text-xs font-bold">العتاد</button>
-                        <button type="button" id="structTab_it" onclick="switchStructTab('it')" class="square-btn px-5 py-2.5 text-xs font-bold">الإعلام الآلي</button>
-                        <button type="button" id="structTab_transport" onclick="switchStructTab('transport')" class="square-btn px-5 py-2.5 text-xs font-bold">النقل</button>
-                        <button type="button" id="structTab_library" onclick="switchStructTab('library')" class="square-btn px-5 py-2.5 text-xs font-bold">المكتبة</button>
-                        <button type="button" id="structTab_logistics" onclick="switchStructTab('logistics')" class="square-btn px-5 py-2.5 text-xs font-bold">اللوجيستيات</button>
-                    </div>
-                    <div id="structPanel_facilities">
+                    <style>.st-card.active-tab{outline:3px solid #ea580c;outline-offset:-3px}</style>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+<button type="button" id="structTab_facilities" onclick="switchStructTab('facilities')" class="st-card active-tab square-card bg-white border border-slate-200 p-4 flex flex-col items-center gap-2 font-bold text-sm text-slate-800"><span class="w-12 h-12 rounded-full bg-orange-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-building"></i></span>الهياكل والمرافق</button>
+<button type="button" id="structTab_equipment" onclick="switchStructTab('equipment')" class="st-card square-card bg-white border border-slate-200 p-4 flex flex-col items-center gap-2 font-bold text-sm text-slate-800"><span class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-chair"></i></span>العتاد المدرسي</button>
+<button type="button" id="structTab_it" onclick="switchStructTab('it')" class="st-card square-card bg-white border border-slate-200 p-4 flex flex-col items-center gap-2 font-bold text-sm text-slate-800"><span class="w-12 h-12 rounded-full bg-sky-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-computer"></i></span>الإعلام الآلي</button>
+<button type="button" id="structTab_transport" onclick="switchStructTab('transport')" class="st-card square-card bg-white border border-slate-200 p-4 flex flex-col items-center gap-2 font-bold text-sm text-slate-800"><span class="w-12 h-12 rounded-full bg-amber-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-bus"></i></span>النقل المدرسي</button>
+<button type="button" id="structTab_library" onclick="switchStructTab('library')" class="st-card square-card bg-white border border-slate-200 p-4 flex flex-col items-center gap-2 font-bold text-sm text-slate-800"><span class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-book"></i></span>المكتبة</button>
+<button type="button" id="structTab_logistics" onclick="switchStructTab('logistics')" class="st-card square-card bg-white border border-slate-200 p-4 flex flex-col items-center gap-2 font-bold text-sm text-slate-800"><span class="w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-boxes-stacked"></i></span>اللوجيستيات</button>
+<button type="button" id="structTab_grants" onclick="switchStructTab('grants')" class="st-card square-card bg-white border border-slate-200 p-4 flex flex-col items-center gap-2 font-bold text-sm text-slate-800"><span class="w-12 h-12 rounded-full bg-green-700 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-hand-holding-dollar"></i></span>حجز المنح</button>
+<button type="button" id="structTab_housing" onclick="switchStructTab('housing')" class="st-card square-card bg-white border border-slate-200 p-4 flex flex-col items-center gap-2 font-bold text-sm text-slate-800"><span class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center text-xl shadow"><i class="fa-solid fa-house-user"></i></span>السكنات الوظيفية</button>
+</div>
+<div id="structPanel_facilities">
                         <p class="text-xs text-slate-600 mb-4">حجز وتحديث أعداد الهياكل والمرافق — القيم محفوظة تلقائياً.</p>
                         <div id="structFacilitiesHost"></div>
                     </div>
@@ -3307,7 +3310,9 @@ window.phdr = function (title, meta, o) {
                         </div>
                         <div class="mt-4"><button onclick="saveStructuresInventory()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 text-xs font-bold"><i class="fa-solid fa-floppy-disk"></i> حفظ المكتبة</button></div>
                     </div>
-                    <div id="structPanel_logistics" class="hidden">
+                    <div id="structPanel_grants" class="hidden"></div>
+<div id="structPanel_housing" class="hidden"></div>
+<div id="structPanel_logistics" class="hidden">
                         <p class="text-xs text-slate-600 mb-3">اللوجيستيات والمخزون العام</p>
                         <div class="border border-slate-200 p-4 space-y-2 text-xs max-w-lg">
                             <div class="flex justify-between items-center gap-2"><label>مستودع العتاد:</label><select id="logWarehouse" class="w-28 p-2 border border-slate-300" style="border-radius:0;"><option>متوفر</option><option>غير متوفر</option></select></div>
@@ -7349,7 +7354,7 @@ window.phdr = function (title, meta, o) {
 
         
         window.switchStructTab = function(tab) {
-            ['facilities','equipment','it','transport','library','logistics'].forEach(function(t) {
+            ['facilities','equipment','it','transport','library','logistics','grants','housing'].forEach(function(t) {
                 var p = document.getElementById('structPanel_' + t);
                 var b = document.getElementById('structTab_' + t);
                 if (p) p.classList.toggle('hidden', t !== tab);
@@ -11483,6 +11488,69 @@ async function openSchoolId(){
  const b=await ask((st.surname||'')+' '+(st.name||''),'رقم التعريف الجديد');if(!b.value)return;
  const nw=b.value.trim();if(!/^[0-9]{6,20}$/.test(nw)||studentsData.some(x=>String(x.id)===nw))return showToast('الرقم غير صالح أو مستعمل');
  __renameStudent(old,nw);showToast('تم تحيين رقم التعريف المدرسي')}
+</script>
+<script>
+(function(){
+var E=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var $=function(i){return document.getElementById(i);};
+var B='square-btn px-4 py-2 text-xs font-bold text-white ';
+/* المنح والسكنات */
+function book(id,key,title,cols){
+  var p=$('structPanel_'+id); if(!p) return;
+  var rows=[]; try{rows=JSON.parse(localStorage.getItem(key))||[];}catch(e){}
+  p.innerHTML='<div class="overflow-x-auto"><table class="w-full text-xs text-right"><thead class="bg-slate-100"><tr>'+cols.map(function(c){return '<th class="p-2 border">'+c[0]+'</th>';}).join('')+'<th class="p-2 border">حذف</th></tr></thead><tbody></tbody></table></div><div class="flex flex-wrap gap-2 mt-3"><button class="'+B+'bg-edu-blue">إضافة سطر</button><button class="'+B+'bg-emerald-600">حفظ الحجز</button><button class="'+B+'bg-slate-700">طباعة</button></div>';
+  var tb=p.querySelector('tbody'), btn=p.querySelectorAll('button');
+  function add(r){var tr=document.createElement('tr');tr.innerHTML=cols.map(function(c,i){return '<td class="border p-1"><input class="w-full p-1" type="'+(c[1]||'text')+'" value="'+E((r||[])[i])+'"></td>';}).join('')+'<td class="border text-center"><button type="button" class="text-red-600">&times;</button></td>';tr.querySelector('button').onclick=function(){tr.remove();};tb.appendChild(tr);}
+  function read(){return [].map.call(tb.rows,function(tr){return [].map.call(tr.querySelectorAll('input'),function(i){return i.value;});}).filter(function(r){return r.join('').trim();});}
+  (rows.length?rows:[[]]).forEach(add);
+  btn=[].slice.call(p.querySelectorAll('button')).slice(-3);
+  btn[0].onclick=function(){add();};
+  btn[1].onclick=function(){try{localStorage.setItem(key,JSON.stringify(read()));showToast('تم حفظ الحجز');}catch(e){showToast('تعذّر الحفظ');}};
+  btn[2].onclick=function(){printOfficialDoc(title,'<table><tr>'+cols.map(function(c){return '<th>'+c[0]+'</th>';}).join('')+'</tr>'+read().map(function(r){return '<tr>'+r.map(function(v){return '<td>'+E(v)+'</td>';}).join('')+'</tr>';}).join('')+'</table><div class="sg"><span></span><span>مدير المؤسسة</span></div>');};
+}
+book('grants','edu_grants_v1','قائمة المنح المحجوزة',[['اللقب'],['الاسم'],['القسم'],['نوع المنحة'],['المبلغ (دج)','number'],['الملاحظات']]);
+book('housing','edu_housing_v1','قائمة السكنات الوظيفية',[['رقم السكن'],['نوع السكن'],['المستفيد'],['الوظيفة'],['تاريخ الإسناد','date'],['الملاحظات']]);
+/* الدخول والخروج الجماعي */
+var table=$('installationTableBody'); if(!table) return;
+var head=table.parentNode.tHead, oldHead=head.innerHTML, oldRender=window.renderInstallationTable, off={};
+var printBtn=document.querySelector('[onclick="printAllInstallationMinutes()"]'), oldPrint=printBtn.innerHTML;
+var label=$('instDate').parentNode.querySelector('label'), oldLabel=label.textContent;
+var dl=document.createElement('button'); dl.type='button'; dl.className=B+'bg-emerald-600 hidden'; dl.innerHTML='<i class="fa-solid fa-download"></i> تحميل المحضر'; printBtn.after(dl);
+var group=function(){return /^collective/.test(instCurrentTab);};
+var word=function(){return instCurrentTab==='collectiveIn'?'الدخول':'الخروج';};
+var pager=[$('instPageInfo').parentNode];
+window.renderInstallationTable=function(){
+  var g=group();
+  label.textContent=g?'تاريخ '+word():oldLabel;
+  printBtn.innerHTML=g?'<i class="fa-solid fa-print"></i> طباعة المحضر':oldPrint;
+  dl.classList.toggle('hidden',!g); pager[0].classList.toggle('hidden',g);
+  if(!g){head.innerHTML=oldHead; return oldRender();}
+  head.innerHTML='<tr>'+['ضمن المحضر','رقم التعريف','اللقب','الاسم','تاريخ الميلاد','الإمضاء','الملاحظات'].map(function(c){return '<th class="p-3 border">'+c+'</th>';}).join('')+'</tr>';
+  table.innerHTML='';
+  instFilteredList().forEach(function(u){
+    var o=off[instCurrentTab+u.id]||(off[instCurrentTab+u.id]={skip:false,note:''});
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="p-2 border text-center"><input type="checkbox"'+(o.skip?'':' checked')+'></td>'+[u.id,u.surname,u.name,u.birthDate].map(function(v){return '<td class="p-2 border">'+E(v)+'</td>';}).join('')+'<td class="p-2 border"></td><td class="p-1 border"><input type="text" class="w-full p-1" value="'+E(o.note)+'"></td>';
+    var i=tr.querySelectorAll('input'); i[0].onchange=function(){o.skip=!i[0].checked;}; i[1].oninput=function(){o.note=i[1].value;};
+    table.appendChild(tr);
+  });
+  if(!table.rows.length) table.innerHTML='<tr><td colspan="7" class="text-center p-6">لا توجد بيانات موظفين</td></tr>';
+  var d=$('instDate'); if(!d.value) d.value=new Date().toLocaleDateString('en-CA');
+};
+function minutes(){
+  var list=instFilteredList().filter(function(u){return !(off[instCurrentTab+u.id]||{}).skip;});
+  if(!list.length){showToast('لا يوجد موظفون في المحضر');return null;}
+  var date=$('instDate').value.split('-').reverse().join('/');
+  return {title:'محضر '+word()+' الجماعي', body:'<p style="font-weight:700;font-size:14px">تاريخ '+word()+': '+E(date)+'</p><table><thead><tr><th>رقم التعريف</th><th>اللقب</th><th>الاسم</th><th>تاريخ الميلاد</th><th style="width:18%">الإمضاء</th><th style="width:18%">الملاحظات</th></tr></thead><tbody>'+list.map(function(u){return '<tr style="height:34px">'+[u.id,u.surname,u.name,u.birthDate].map(function(v){return '<td>'+E(v)+'</td>';}).join('')+'<td></td><td>'+E((off[instCurrentTab+u.id]||{}).note)+'</td></tr>';}).join('')+'</tbody></table><p style="text-align:left;font-weight:700;margin-top:30px">مدير المؤسسة</p>'};
+}
+var oldAll=window.printAllInstallationMinutes;
+window.printAllInstallationMinutes=function(){if(!group()) return oldAll.apply(this,arguments);var m=minutes(); if(m) printOfficialDoc(m.title,m.body);};
+dl.onclick=function(){
+  var m=minutes(); if(!m) return;
+  var html='<html dir="rtl"><head><meta charset="UTF-8"><style>body{font-family:Cairo,Arial;direction:rtl;font-size:12px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:4px;text-align:center}</style></head><body>'+phdr(m.title,[])+m.body+'</body></html>';
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'})); a.download=m.title+' '+$('instDate').value+'.doc'; document.body.appendChild(a); a.click(); a.remove();
+};
+})();
 </script>
 </body>
 </html>
