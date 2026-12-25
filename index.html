@@ -2,6 +2,65 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+/* مزامنة قاعدة البيانات مع الخادم */
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var P = Storage.prototype, get = P.getItem, set = P.setItem, del = P.removeItem;
+  var revs = {}, last = {}, seen = 0, stale = false;
+  var SKIP = /^edu_(current_view|logged_in|last_permanent_save)/;
+  function mine(k) { return /^edu_/.test(k) && !SKIP.test(k); }
+  function norm(v) { return v == null ? v : v.replace(/"savedAt":"[^"]*",?/g, ''); }
+  function call(method, url, body) {
+    var x = new XMLHttpRequest(); x.open(method, url, false);
+    if (body) { x.setRequestHeader('Content-Type', 'application/json'); x.setRequestHeader('X-Edu', '1'); }
+    x.send(body || null); return x;
+  }
+  function bar(text) {
+    function show() {
+      var b = document.getElementById('eduBar');
+      if (!b) { b = document.createElement('div'); b.id = 'eduBar'; b.dir = 'rtl';
+        b.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:2147483647;background:#b91c1c;color:#fff;padding:12px;text-align:center;cursor:pointer';
+        b.onclick = function () { location.reload(); }; document.body.appendChild(b); }
+      b.textContent = text;
+    }
+    document.body ? show() : addEventListener('DOMContentLoaded', show);
+  }
+  var state;
+  try { state = JSON.parse(call('GET', '/api/state').responseText); } catch (e) {}
+  if (!state || !state.items) { bar('تعذّر الاتصال بقاعدة البيانات. اضغط هنا لإعادة المحاولة.'); return; }
+  /* تعطيل النسخة المحلية القديمة حتى لا تطغى على بيانات الخادم */
+  try { indexedDB.open = function () { throw new Error('server mode'); }; } catch (e) {}
+  function push(k, v) {
+    if (stale || norm(v) === last[k]) return;
+    try {
+      var x = call('POST', '/api/set', JSON.stringify({ k: k, v: v, base: revs[k] || 0 }));
+      if (x.status === 409) { stale = true; bar('عدّل مستخدم آخر هذه البيانات، ولم يُحفظ تعديلك الأخير. اضغط للتحديث ثم أعده.'); return; }
+      if (x.status !== 200) throw 0;
+      seen = revs[k] = JSON.parse(x.responseText).rev; last[k] = norm(v);
+    } catch (e) { bar('لم يُحفظ آخر تعديل في الخادم! تأكد من تشغيله ثم اضغط للتحديث وأعد التعديل.'); }
+  }
+  if (state.items.length) {
+    Object.keys(localStorage).filter(mine).forEach(function (k) { del.call(localStorage, k); });
+    state.items.forEach(function (r) {
+      revs[r[0]] = r[2]; last[r[0]] = norm(r[1]);
+      if (r[1] != null) set.call(localStorage, r[0], r[1]);
+    });
+    seen = state.rev;
+  } else {
+    Object.keys(localStorage).filter(mine).forEach(function (k) { push(k, get.call(localStorage, k)); });
+  }
+  P.setItem = function (k, v) { set.call(this, k, v); if (this === localStorage && mine(k)) push(k, String(v)); };
+  P.removeItem = function (k) { del.call(this, k); if (this === localStorage && mine(k)) push(k, null); };
+  setInterval(function () {
+    if (stale) return;
+    fetch('/api/rev').then(function (r) { return r.json(); }).then(function (d) {
+      if (d.rev > seen) bar('توجد بيانات أحدث من جهاز آخر. اضغط هنا للتحديث.');
+    }).catch(function () {});
+  }, 7000);
+})();
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الأرضية الرقمية لوزارة التربية الوطنية : فضاء المؤسسة</title>
