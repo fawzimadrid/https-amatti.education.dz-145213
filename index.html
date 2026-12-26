@@ -1927,9 +1927,10 @@ window.phdr = function (title, meta, o) {
                             <label class="block text-xs font-bold text-slate-700 mb-1">السنة الدراسية</label>
                             <select id="assignSideYear" onchange="switchSchoolYear(this.value)" class="w-full text-xs p-2 border border-slate-300 bg-white mb-3 focus:outline-none focus:border-edu-blue" style="border-radius:0;"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select>
                             <label class="block text-xs font-bold text-slate-700 mb-1">الفترة</label>
-                            <select id="assignPeriod" onchange="renderAssignSubjectsTable()" class="w-full text-xs p-2 border border-slate-300 bg-white mb-3 focus:outline-none focus:border-edu-blue" style="border-radius:0;">
+                            <select id="assignPeriod" onchange="assignPeriodChange()" class="w-full text-xs p-2 border border-slate-300 bg-white mb-3 focus:outline-none focus:border-edu-blue" style="border-radius:0;">
                                 <option value="">-- اختر --</option>
                                 <option value="الفصل الأول|2026-2027" selected>الفصل الأول 2026-2027</option>
+                                <option value="الفصل الأول|2025-2026">الفصل الأول 2025-2026</option>
                             </select>
                             <label class="block text-xs font-bold text-slate-700 mb-1">الفوج التربوي</label>
                             <select id="assignSideGroup" onchange="renderAssignSubjectsTable()" class="w-full text-xs p-2 border border-slate-300 bg-white mb-4 focus:outline-none focus:border-edu-blue" style="border-radius:0;">
@@ -1952,6 +1953,7 @@ window.phdr = function (title, meta, o) {
                                 <option value="رابعة-3">رابعة متوسط 3</option>
                                 <option value="رابعة-4">رابعة متوسط 4</option>
                             </select>
+                            <button type="button" onclick="copyPreviousAssignments()" class="square-btn w-full bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 text-xs font-bold mb-3"><i class="fa-solid fa-copy"></i> استرجاع الإسناد من 2025-2026</button>
                             <button onclick="openAssignModal()" class="square-btn w-full bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center justify-center gap-1 mb-3">
                                 <i class="fa-solid fa-plus"></i> إسناد المواد
                             </button>
@@ -2327,6 +2329,8 @@ window.phdr = function (title, meta, o) {
                                 <button onclick="gbAutoCouncilNotes()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-comment-dots"></i> حجز الملاحظات آلياً</button>
                                 <button onclick="exportCouncilResultsExcel()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-file-excel"></i> تصدير النتائج العامة</button>
                                 <button onclick="gbPrintCouncil()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة قرارات المجلس</button>
+                                <button type="button" onclick="gbPrintAllMinutes()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-print"></i> طباعة محضر النتائج الكلي للتلاميذ</button>
+                                <button type="button" onclick="gbDownloadAllMinutes()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-download"></i> تحميل المحضر الكلي HTML</button>
                                 <button onclick="announceResultsToParents()" class="square-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2 shadow-sm" style="background:#b91c1c;">
                                     <i class="fa-solid fa-bullhorn"></i> إعلان النتائج في فضاء الأولياء
                                 </button>
@@ -4089,12 +4093,6 @@ window.phdr = function (title, meta, o) {
                 g4.innerHTML = terms.map(t => '<option value="' + t + '|' + ACTIVE_YEAR + '">' + t + ' ' + ACTIVE_YEAR + '</option>').join('');
                 if ([...g4.options].some(o => o.value === prev)) g4.value = prev;
             }
-            const ap = document.getElementById('assignPeriod');
-            if (ap) {
-                const prev = ap.value;
-                ap.innerHTML = '<option value="">-- اختر --</option>' + terms.map(t => '<option value="' + t + '|' + ACTIVE_YEAR + '">' + t + ' ' + ACTIVE_YEAR + '</option>').join('');
-                ap.value = [...ap.options].some(o => o.value === prev) && prev ? prev : ap.options[1].value;
-            }
             const ep = document.getElementById('exemptPeriod');
             if (ep) {
                 const prev = ep.selectedIndex > 0 ? ep.selectedIndex : 1;
@@ -4293,6 +4291,8 @@ window.phdr = function (title, meta, o) {
         }
         function syncYearUI() {
             populateYearSelects();
+            const ap = document.getElementById('assignPeriod');
+            if (ap) ap.value = 'الفصل الأول|' + ACTIVE_YEAR;
             document.querySelectorAll('.js-year').forEach(e => { e.textContent = ACTIVE_YEAR; });
             document.querySelectorAll('.js-year-slash').forEach(e => { e.textContent = ACTIVE_YEAR.replace('-', '/'); });
         }
@@ -5022,7 +5022,7 @@ window.phdr = function (title, meta, o) {
                 return;
             }
             if (document.getElementById('assignPeriod') && !periodFilter) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center p-6 text-slate-500">يرجى اختيار الفترة من القائمة (-- اختر --) ثم الفصل المطلوب.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center p-6 text-slate-500">يرجى اختيار الفترة من القائمة (-- اختر --) ثم الفصل الأول.</td></tr>';
                 return;
             }
 
@@ -8046,7 +8046,7 @@ window.phdr = function (title, meta, o) {
       return;
     }
     if ($('assignPeriod') && !period) {
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center p-6 text-slate-500">يرجى اختيار الفترة من القائمة (-- اختر --) ثم الفصل المطلوب.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center p-6 text-slate-500">يرجى اختيار الفترة من القائمة (-- اختر --) ثم الفصل الأول.</td></tr>';
       return;
     }
     let list = assignmentsData.slice();
@@ -9826,6 +9826,78 @@ window.gbInit = function () {
   };
 
   document.addEventListener('DOMContentLoaded', () => { try { const a = $('assignFLevel'); if (a && !a.options.length) a.innerHTML = '<option value="">-- كل المستويات --</option>' + LV.map(l => '<option value="' + l + '">' + l + '</option>').join(''); } catch (e) {} });
+
+  /* ---------- جسر: إتاحة بيانات مجلس القسم لأزرار الحجز الآلي والتصدير ---------- */
+  Object.assign(window, { OFFICIAL_SUBJS, gbList, termAvg, avg, gk, rankMap, autoSave, isExempted });
+  Object.defineProperty(window, 'gradesData', { configurable: true, get: () => gradesData });
+  Object.defineProperty(window, 'councilData', { configurable: true, get: () => councilData });
+
+  /* ---------- الإسناد: الفترة واسترجاع إسناد السنة السابقة ---------- */
+  window.assignPeriodChange = function () {
+    const v = $('assignPeriod').value, y = v.split('|')[1];
+    if (y && y !== getActiveYear()) switchSchoolYear(y);
+    window.renderAssignSubjectsTable();
+  };
+  window.copyPreviousAssignments = function () {
+    if (getActiveYear() !== '2026-2027') { toast('اختر السنة الدراسية 2026-2027 أولاً'); return; }
+    let old = [];
+    try { old = JSON.parse(_lsGet.call(localStorage, yKey(DB_KEY, '2025-2026')) || '{}').assignmentsData || []; } catch (e) {}
+    const key = a => a.level + '|' + a.group + '|' + normSubj(a.subject);
+    const have = new Set(assignmentsData.filter(a => a.teacher).map(key));
+    const add = old.filter(a => a && a.teacher && !have.has(key(a)));
+    if (!add.length) { toast('لا يوجد إسناد جديد في 2025-2026 لاسترجاعه'); return; }
+    showConfirm('استرجاع الإسناد', 'سيتم نسخ ' + add.length + ' إسناد من 2025-2026 إلى 2026-2027 دون تغيير الإسنادات الحالية. هل تريد المتابعة؟', () => {
+      add.forEach(a => assignmentsData.push(Object.assign({}, a, { year: '2026-2027' })));
+      window.saveToDB(); window.renderAssignSubjectsTable(); toast('تم استرجاع ' + add.length + ' إسناد');
+    });
+  };
+
+  /* ---------- محضر النتائج الكلي لكل الأفواج (نفس خط وحجم قرارات المجلس) ---------- */
+  function allMinutesHtml() {
+    const t = $('gbTerm').value || getOpenTerms()[0], subs = OFFICIAL_SUBJS;
+    const pages = [];
+    LV.forEach(l => {
+      const groups = [...new Set(studentsData.filter(s => normalizeLevel(s.level) === l).map(s => String(s.group)))].sort((a, b) => a - b);
+      groups.forEach(g => {
+        const L = gbListFor(l, g), rk = rankMap(L, id => termAvg(t, id));
+        const av = L.map(s => termAvg(t, s.id)).filter(v => v !== ''), pass = av.filter(v => v >= 10).length;
+        const rows = L.map((st, i) => {
+          const c = councilData[t + '|' + st.id] || {};
+          return '<tr><td>' + (i + 1) + '</td><td>' + h(st.id) + '</td><td>' + h(st.surname) + '</td><td>' + h(st.name) + '</td>' +
+            subs.map(s => '<td>' + (isExempted(st.id, s, t) ? 'معفى' : fd(avg(gradesData[gk(t, s, st.id)]))) + '</td>').join('') +
+            '<td><b>' + fd(termAvg(t, st.id)) + '</b></td><td>' + (rk[st.id] || '') + '</td><td>' + h(c.d || '') + '</td><td>' + h(c.o || '') + '</td></tr>';
+        }).join('');
+        pages.push('<section>' + phdr('محضر النتائج الكلي للتلاميذ', ['الفوج التربوي: ' + gl(l, g), t], { year: getActiveYear() }) +
+          '<table><thead><tr><th>ر</th><th>رقم التعريف</th><th>اللقب</th><th>الاسم</th>' +
+          subs.map(s => '<th class="v"><span>' + h(s) + '</span></th>').join('') +
+          '<th>معدل الفصل</th><th>الترتيب</th><th>القرار</th><th>الملاحظات</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<p class="c">عدد التلاميذ: ' + L.length + ' | المقيَّمون: ' + av.length + ' | معدل الفوج: ' + (av.length ? f2(av.reduce((a, b) => a + b, 0) / av.length) : '—') +
+          ' | الناجحون: ' + pass + ' | نسبة النجاح: ' + (av.length ? (pass * 100 / av.length).toFixed(1) + '%' : '—') + '</p>' +
+          '<div class="sg"><span>رئيس المجلس</span><span>أعضاء المجلس</span><span>مدير المؤسسة</span></div></section>');
+      });
+    });
+    if (!pages.length) return '';
+    return '<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="UTF-8"><title>محضر النتائج الكلي — ' + h(t) + '</title>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
+      '<style>@page{size:A4 landscape;margin:8mm}body{font-family:Cairo,sans-serif;direction:rtl;font-size:12px;color:#000}' +
+      'section{break-after:page}section:last-of-type{break-after:auto}.c{text-align:center;font-weight:700}' +
+      'table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #000;padding:3px 2px;text-align:center}th{background:#e5e7eb}tr{break-inside:avoid}' +
+      'th.v{height:130px;vertical-align:middle}th.v span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}' +
+      '.sg{display:flex;justify-content:space-between;margin-top:24px;font-weight:700}</style></head><body>' + pages.join('') + docBarBlock() + '</body></html>';
+  }
+  window.gbPrintAllMinutes = function () {
+    const html = allMinutesHtml(); if (!html) { toast('لا يوجد تلاميذ'); return; }
+    const w = window.open('', '_blank'); if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
+    w.document.write(html); w.document.close(); setTimeout(() => w.print(), 700);
+  };
+  window.gbDownloadAllMinutes = function () {
+    const html = allMinutesHtml(); if (!html) { toast('لا يوجد تلاميذ'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'text/html;charset=utf-8' }));
+    a.download = 'محضر_النتائج_الكلي_' + ($('gbTerm').value || getOpenTerms()[0]).replace(/\s/g, '_') + '_' + getActiveYear() + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('تم تحميل المحضر');
+  };
 })();
 
 </script>
