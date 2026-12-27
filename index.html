@@ -3760,6 +3760,9 @@ window.phdr = function (title, meta, o) {
                         <button onclick="printSchoolCertificate()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2.5 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-certificate"></i> طباعة الشهادة المدرسية <span class="js-year-slash">2026/2027</span>
                         </button>
+                        <button onclick="printSchoolCertificate('registration')" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-5 py-2.5 text-xs font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-file-signature"></i> طباعة شهادة تسجيل 2026/2027
+                        </button>
                         <button onclick="saveEditStudent()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> حفظ
                         </button>
@@ -4760,7 +4763,13 @@ window.phdr = function (title, meta, o) {
         }
 
         // ========== طباعة الشهادة المدرسية (موسّعة — باركود أعلى الجانب — بدون ختم/مربع) ==========
-        function printSchoolCertificate() {
+        function printSchoolCertificate(type) {
+            const isReg = type === 'registration';
+            const docTitle = isReg ? 'شهادة تسجيل' : 'شهادة مدرسية';
+            if (isReg && getActiveYear() !== '2026-2027') {
+                showToast('اختر السنة الدراسية 2026-2027 أولاً');
+                return;
+            }
             const idx = parseInt(document.getElementById('editStudentIndex').value, 10);
             if (isNaN(idx) || !studentsData[idx]) {
                 showToast('لا توجد بيانات تلميذ للطباعة');
@@ -4772,7 +4781,9 @@ window.phdr = function (title, meta, o) {
             const year = (typeof getActiveYear === 'function' ? getActiveYear() : '2026-2027');
             const fullName = ((s.surname || '') + ' ' + (s.name || '')).trim();
             const levelLabel = (typeof formatGroupLabel === 'function') ? formatGroupLabel(s.level, s.group) : ((s.level || '') + ' — فوج ' + (s.group || ''));
-            const htmlDoc = `<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>شهادة مدرسية</title>
+            const qrSrc = qrDataUrl([docTitle, 'NIN: ' + safeId, fullName, levelLabel, year].join(' | '));
+            const qrHtml = qrSrc ? '<img class="qr" alt="QR" src="' + qrSrc + '">' : '';
+            const htmlDoc = `<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>${docTitle}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"><\/script>
 <style>
@@ -4792,9 +4803,11 @@ window.phdr = function (title, meta, o) {
   .lab{font-weight:700;color:#334155}
   .footer{display:flex;justify-content:space-between;margin-top:40px;font-weight:700;font-size:12px}
   .date{margin-top:16px;font-size:12px;text-align:left}
+  .parent{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .qr{width:90px;height:90px;image-rendering:pixelated}
   @media print{body{padding:10mm 12mm}}
 </style></head><body>
-  ${phdr('شهادة مدرسية', ['السنة الدراسية: ' + year], { side: '<div class="bar-wrap"><svg id="certBar"></svg><div class="nin">' + safeId + '</div></div>' })}
+  ${phdr(docTitle, ['السنة الدراسية: ' + year], { year: year, side: '<div class="bar-wrap"><svg id="certBar"></svg><div class="nin">' + safeId + '</div></div>' })}
   <div class="body">
     <p>يشهد مدير المؤسسة بأن التلميذ(ة):</p>
     <div class="row"><span class="lab">اللقب والاسم:</span> <b>${fullName.replace(/</g,'&lt;')}</b></div>
@@ -4803,11 +4816,13 @@ window.phdr = function (title, meta, o) {
     <div class="row"><span class="lab">مكان الميلاد:</span> <b>${(s.birthPlace||'—').replace(/</g,'&lt;')}</b></div>
     <div class="row"><span class="lab">الفوج التربوي:</span> <b>${levelLabel.replace(/</g,'&lt;')}</b></div>
     <div class="row"><span class="lab">الصفة:</span> <b>${(s.status||'خارجي').replace(/</g,'&lt;')}</b></div>
-    <p style="margin-top:14px">مسجّل(ة) بهذه المؤسسة خلال السنة الدراسية <b>${year}</b> ويتابع دراسته بصفة نظامية.</p>
+    <p style="margin-top:14px">${isReg
+       ? 'قد تم تسجيله(ا) بهذه المؤسسة بعنوان السنة الدراسية <b>' + year + '</b>. سلّمت هذه الشهادة لاستعمالها في حدود ما يسمح به القانون.'
+       : 'مسجّل(ة) بهذه المؤسسة خلال السنة الدراسية <b>' + year + '</b> ويتابع دراسته بصفة نظامية.'}</p>
   </div>
   <div class="date">حرّرت بـ: سطوالي في: ${today}</div>
   <div class="footer">
-    <span>ولي التلميذ</span>
+    <div class="parent"><span>ولي التلميذ</span>${qrHtml}</div>
     <span>مدير المؤسسة</span>
   </div>
   <script>
