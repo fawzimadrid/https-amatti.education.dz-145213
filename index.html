@@ -1488,7 +1488,7 @@ window.phdr = function (title, meta, o) {
                     <!-- تبويبات الدخول المدرسي -->
                     <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
                         <button type="button" id="entryTabBtn_list" onclick="switchEntryTab('list')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-list ml-1"></i> قائمة التلاميذ</button>
-                        <button type="button" id="entryTabBtn_files" onclick="switchEntryTab('files')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-folder-open ml-1"></i> ملفات التلاميذ</button>
+                        <button type="button" id="entryTabBtn_files" onclick="switchEntryTab('files')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-folder-open ml-1"></i> ملفات التلاميذ<span style="background:#7f0000;color:#fff;padding:5px 14px;margin-right:8px;display:inline-block">عدد الذكور: <b id="sfMale">0</b></span><span style="background:#004d1a;color:#fff;padding:5px 14px;margin-right:8px;display:inline-block">عدد الإناث: <b id="sfFemale">0</b></span></button>
                         <button type="button" id="entryTabBtn_exc" onclick="switchEntryTab('exc')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-gavel ml-1"></i> المجلس الاستثنائي</button>
                         <button type="button" id="entryTabBtn_struck" onclick="switchEntryTab('struck')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-user-slash ml-1"></i> المشطوبين</button>
 <button type="button" onclick="navigateTo('october-status')" class="square-btn px-5 py-2.5 text-xs font-bold bg-orange-600 text-white"><i class="fa-solid fa-calendar-check"></i> حالة أول أكتوبر</button>
@@ -1615,7 +1615,8 @@ window.phdr = function (title, meta, o) {
                             <div id="sfStats" class="flex flex-wrap gap-2 text-xs"></div>
                             <div class="flex flex-wrap gap-2">
                                 <button onclick="sfPrintMissing()" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-print"></i> طباعة قائمة النقص</button>
-                                <button onclick="sfExport()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+                                <button onclick="sfLists()" class="square-btn bg-edu-blue text-white px-4 py-2 text-xs font-bold"><i class="fa-solid fa-list ml-1"></i> قوائم التلاميذ</button>
+<button onclick="sfExport()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> Excel</button>
                             </div>
                         </div>
                         <div class="bg-white border border-slate-200 p-2 overflow-x-auto">
@@ -4794,9 +4795,9 @@ window.phdr = function (title, meta, o) {
   .nin{font-family:"Times New Roman",Times,serif;font-size:14px;font-weight:700;letter-spacing:1px;margin-top:3px}
   .rep{text-align:center;font-weight:800;font-size:15px;margin:4px 0 0}
   .min{text-align:center;font-weight:700;font-size:13px;margin:2px 0 8px;color:#334155}
-  .meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;border-top:1px solid #94a3b8;border-bottom:1px solid #94a3b8;padding:6px 2px;margin-bottom:16px}
+  .meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;padding:6px 2px;margin-bottom:16px}
   .title{text-align:center;margin:10px 0 14px}
-  .title h1{font-size:20px;font-weight:800;color:#0f172a;margin:0;border-bottom:2px solid #0f172a;display:inline-block;padding:0 18px 4px}
+  .title h1{font-size:20px;font-weight:800;color:#0f172a;margin:0;display:inline-block}
   .body{font-size:14px;line-height:2;margin:8px 0}
   .body p{margin:8px 0}
   .row{margin:6px 0}
@@ -7239,7 +7240,7 @@ window.phdr = function (title, meta, o) {
                 ? 'يشهد مدير المؤسسة أن التلميذ(ة) المذكور(ة) أعلاه قد قدّم(ت) تبريراً مقبولاً للغياب المسجّل، ويُعتمد هذا الإعذار طبقاً للتنظيم الجاري به العمل.'
                 : 'أن ابنكم(ابنتكم) معرّض(ة) للشطب من قوائم المؤسسة بسبب الغياب غير المبرر، طبقاً للتنظيم الجاري به العمل. يُرجى الاتصال بالإدارة فور استلام هذا الإشعار.';
             const content = `
-                <div style="font-family:'Cairo',Times New Roman,serif;direction:rtl;padding:18px 22px;max-width:720px;margin:0 auto;font-size:13px;line-height:1.75;color:#111;border:2px solid #1e3a5f">
+                <div style="font-family:'Cairo',Times New Roman,serif;direction:rtl;padding:18px 22px;max-width:720px;margin:0 auto;font-size:13px;line-height:1.75;color:#111">
                     <div style="text-align:center;margin-bottom:8px">
                         <svg id="struckBarcode"></svg>
                         <div style="font-family:Times New Roman,serif;font-weight:700;font-size:13px;letter-spacing:1px;margin-top:2px">${student.id || ''}</div>
@@ -7247,12 +7248,10 @@ window.phdr = function (title, meta, o) {
                     ${phdr(title, [], { year: yearLabel })}
                     <p style="margin:4px 0">التاريخ: <b>${today}</b></p>
                     <p style="margin:10px 0 6px">نحن الممضي أسفله مدير المؤسسة، نُعلم ولي أمر التلميذ(ة):</p>
-                    <table style="width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12.5px">
-                        <tr><td style="border:1px solid #64748b;padding:5px 8px;width:28%">اللقب والاسم</td><td style="border:1px solid #64748b;padding:5px 8px;font-weight:700">${student.surname || ''} ${student.name || ''}</td></tr>
-                        <tr><td style="border:1px solid #64748b;padding:5px 8px">رقم التعريف</td><td style="border:1px solid #64748b;padding:5px 8px;font-family:Times New Roman,serif;font-weight:700">${student.id || ''}</td></tr>
-                        <tr><td style="border:1px solid #64748b;padding:5px 8px">المستوى / الفوج</td><td style="border:1px solid #64748b;padding:5px 8px">${student.level || ''} — ${student.group || ''}</td></tr>
-                        <tr><td style="border:1px solid #64748b;padding:5px 8px">تاريخ الميلاد</td><td style="border:1px solid #64748b;padding:5px 8px;font-family:Times New Roman,serif">${student.birthDate || ''}</td></tr>
-                    </table>
+                    <p style="margin:5px 0">اللقب والاسم: <b>${student.surname || ''} ${student.name || ''}</b></p>
+                <p style="margin:5px 0">رقم التعريف: <b>${student.id || ''}</b></p>
+                <p style="margin:5px 0">المستوى / الفوج: <b>${student.level || ''} — ${student.group || ''}</b></p>
+                <p style="margin:5px 0 12px">تاريخ الميلاد: <b>${student.birthDate || ''}</b></p>
                     <p style="margin:10px 0;text-align:justify">${bodyText}</p>
                     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px">
                         <div style="text-align:center">
@@ -9022,16 +9021,18 @@ window.gbInit = function () {
     const nin = st.id || st.nin || '';
     // عنوان في سطر واحد: كشف نقاط الثلاثي الأول/الثاني/الثالث
     const titleLine = 'كشف نقاط ' + tri;
+    const TD = (t, al, extra) => '<td' + (extra || '') + ' style="border:1px solid #000;padding:4px 10px;font-weight:700;font-size:11px;text-align:' + al + '">' + t + '</td>';
+    const school = h(schoolName().replace(/\s*\(سطاوالي\)/, ''));
     return '<div style="padding:3px 5px;margin-bottom:1px">' +
-      phdr(h(titleLine), ['الفوج التربوي: ' + h(gl(level, group))], { year: h(ctx.year), sch: h(schoolName()) }) +
-      '<table class="info-tbl" style="width:100%;border-collapse:collapse;margin-bottom:3px"><tr>' +
-      '<td>رقم التعريف: <b class="num">' + h(st.id) + '</b></td>' +
-      '<td colspan="2">اللقب والاسم: <b>' + h((st.surname || '') + ' ' + (st.name || '')) + '</b></td>' +
-      '<td>تاريخ الميلاد: <b class="num">' + h(st.birthDate || '') + '</b></td></tr>' +
-      '<tr><td>الجنس: <b>' + h(st.gender || '') + '</b></td>' +
-      '<td>مكان الميلاد: <b>' + h(st.birthPlace || '') + '</b></td>' +
-      '<td>الصفة: <b>' + h(st.status || 'خارجي') + '</b></td>' +
-      '<td>غيابات مسجّلة: <b class="num">' + absNote + '</b></td></tr></table>' +
+      '<div class="c" style="font-size:13px">الجمهورية الجزائرية الديمقراطية الشعبية</div>' +
+      '<div class="c" style="font-size:12px">وزارة التربية الوطنية</div>' +
+      '<table style="width:100%;border-collapse:collapse;table-layout:fixed;margin:5px 0">' +
+      '<tr>' + TD('مديرية التربية للجزائر غرب', 'right') + TD('السنة الدراسية: ' + h(ctx.year), 'left') + '</tr>' +
+      '<tr>' + TD(school, 'right') + TD('الفوج التربوي: ' + h(gl(level, group)), 'left') + '</tr>' +
+      '<tr>' + TD(h(titleLine), 'center', ' colspan="2"') + '</tr></table>' +
+      '<table class="info-tbl" style="width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:4px">' +
+      [[['رقم التعريف', st.id], ['اللقب', st.surname], ['الاسم', st.name]], [['تاريخ الميلاد', st.birthDate], ['مكان الميلاد', st.birthPlace], ['الجنس', st.gender]], [['الفوج التربوي', gl(level, group)], ['الصفة', st.status || 'خارجي'], ['الغيابات', absNote]]]
+        .map(r => '<tr>' + r.map(c => '<td style="border:1px solid #000;padding:3px 6px;text-align:right">' + c[0] + ': <b>' + h(c[1]) + '</b></td>').join('') + '</tr>').join('') + '</table>' +
       '<div class="tbl-wrap"><table><thead><tr>' + headCols + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<p style="font-size:7.5px;margin:3px 0 0;color:#334155">ملاحظة: معدل المادة = ((التقييم المستمر + معدل الفروض) / 2 + 2 × الاختبار) / 3 — المجموع = المعدل × المعامل.</p>' +
       '<div class="sg"><span>ولي التلميذ</span><span>الأستاذ الرئيسي / المستشار</span><span>مدير المؤسسة</span></div>' +
@@ -9128,13 +9129,13 @@ window.gbInit = function () {
       '.rg-bc{text-align:center}.rg-bc svg{max-width:230px;height:52px;display:block;margin:0 auto}' +
       '.rg-code{font-family:"Times New Roman",serif;font-weight:700;font-size:14px;letter-spacing:2px;margin-top:3px}' +
       '.rg-ttl{text-align:center;margin:24px 0 4px}' +
-      '.rg-ttl h1{display:inline-block;font-size:21px;margin:0;padding:6px 30px;border:2px solid #000;font-weight:800}' +
+      '.rg-ttl h1{font-size:21px;margin:0;font-weight:800}' +
       '.rg-ttl p{margin:9px 0 0;font-size:13px;font-weight:600}' +
-      '.rg-sec{margin-top:20px;font-size:14px;font-weight:800;background:#e9ecef;padding:4px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
-      '.rg-row{display:flex;gap:28px}' +
-      '.rg-f{flex:1;display:flex;align-items:baseline;gap:8px;margin-top:14px;font-size:14px}' +
+      '.rg-sec{margin-top:14px;font-size:14px;font-weight:800}' +
+      '.rg-row{display:block}' +
+      '.rg-f{display:flex;align-items:baseline;gap:8px;margin-top:7px;font-size:14px}' +
       '.rg-f b{white-space:nowrap;font-weight:700}' +
-      '.rg-f i{flex:1;font-style:normal;border-bottom:1.5px dotted #000;padding:0 8px;min-height:21px;font-weight:600;text-align:center}' +
+      '.rg-f i{font-style:normal;font-weight:600}' +
       '.rg-par{box-sizing:border-box;width:100%;white-space:normal;word-wrap:break-word;overflow-wrap:break-word;font-size:13.5px;line-height:2.1;margin-top:18px;text-align:right}' +
       '.rg-sig{display:flex;justify-content:space-between;margin-top:26px;font-size:14px;font-weight:700}' +
       '.rg-sig div{text-align:center;min-width:30%}.rg-sig .sp{height:78px}' +
@@ -9153,9 +9154,10 @@ window.gbInit = function () {
       R(L('المستوى', (normalizeLevel(s.level) || 'رابعة') + ' متوسط'), L('الفوج التربوي', s.group)) +
       R(L('الصفة', s.status || 'خارجي'), L('حالة التسجيل', s.examReg === 'مسجل' ? 'مسجل' : 'غير مسجل')) +
       '<div class="rg-par">أصرّح أنا الممضي أسفله، ولي أمر المترشح(ة) المذكور(ة) أعلاه،<br>بصحة المعلومات الواردة في هذه الاستمارة،<br>وأوافق على تسجيله(ا) في امتحان شهادة التعليم المتوسط للدورة المذكورة.</div>' +
-      '<div class="rg-place">حُرّر بـ : سطاوالي ، في : ..... / ..... / ..........</div>' +
+      '<div class="rg-place">حُرّر بـ : سطاوالي ، في : ' + new Date().toLocaleDateString('fr-FR') + '</div>' +
       '<div class="rg-sig"><div>ولي الأمر<br><small style="font-weight:400">(الاسم والإمضاء)</small><div class="sp"></div></div>' +
       '<div>مدير المؤسسة<br><small style="font-weight:400">(الختم والإمضاء)</small><div class="sp"></div></div></div>' +
+      '<img src="' + qrDataUrl(id + ' | ' + year) + '" style="position:absolute;right:0;bottom:18px;width:26mm">' +
       '<div class="rg-foot">استمارة تسجيل — شهادة التعليم المتوسط — ' + h(((s.surname || '') + ' ' + (s.name || '')).trim()) + ' — ' + h(String(year).replace('-', ' / ')) + '</div>' +
       '</div>';
   }
@@ -9948,13 +9950,13 @@ window.gbInit = function () {
     '.bc .code{font-family:"Times New Roman",serif;font-weight:700;font-size:14px;letter-spacing:2px;margin-top:3px}' +
     '.bc .cap{font-size:10px;color:#444;margin-top:1px}' +
     '.ttl{text-align:center;margin:24px 0 4px}' +
-    '.ttl h1{display:inline-block;font-size:22px;margin:0;padding:6px 38px;border:2px solid #000;font-weight:800}' +
+    '.ttl h1{font-size:22px;margin:0;font-weight:800}' +
     '.ttl p{margin:9px 0 0;font-size:13px;font-weight:600}' +
-    '.sec{margin-top:20px;font-size:14px;font-weight:800;background:#e9ecef;padding:4px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
-    '.row{display:flex;gap:28px}' +
-    '.f{flex:1;display:flex;align-items:baseline;gap:8px;margin-top:14px;font-size:14px}' +
+    '.sec{margin-top:14px;font-size:14px;font-weight:800}' +
+    '.row{display:block}' +
+    '.f{display:flex;align-items:baseline;gap:8px;margin-top:7px;font-size:14px}' +
     '.f b{white-space:nowrap;font-weight:700}' +
-    '.f i{flex:1;font-style:normal;border-bottom:1.5px dotted #000;padding:0 8px;min-height:21px;font-weight:600;text-align:center}' +
+    '.f i{font-style:normal;font-weight:600}' +
     '.par{box-sizing:border-box;width:100%;white-space:normal;word-wrap:break-word;overflow-wrap:break-word;font-size:14px;line-height:2.1;margin-top:18px;text-align:right}' +
     '.sig{display:flex;justify-content:space-between;margin-top:30px;font-size:14px;font-weight:700}' +
     '.sig div{text-align:center;min-width:36%}.sig .sp{height:78px}' +
@@ -9971,6 +9973,7 @@ window.gbInit = function () {
     w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + h(title) + '</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">' +
       '<style>' + FORM_CSS + '</style></head><body>' + bodyHtml + '</body></html>');
+    w.document.querySelectorAll('.pg').forEach(function (p) { var u = qrDataUrl(title + ' | ' + ((p.querySelector('.code') || {}).textContent || '')); if (u) { var m = w.document.createElement('img'); m.src = u; m.style.cssText = 'position:absolute;right:0;bottom:18px;width:26mm'; p.appendChild(m); } });
     w.document.close();
     setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 800);
   }
@@ -11118,10 +11121,7 @@ window.gbInit = function () {
   function sfRender() {
     var head = $('sfHead'), body = $('sfBody');
     if (!head || !body) return;
-    head.innerHTML = '<tr class="bg-slate-100 border-b-2 border-slate-300">' +
-      '<th class="p-2 border">رقم التعريف</th><th class="p-2 border">اللقب والاسم</th><th class="p-2 border">القسم</th>' +
-      SF_DOCS.map(function (d) { return '<th class="p-2 border text-center" title="' + esc(d.label) + '">' + esc(d.short) + '</th>'; }).join('') +
-      '<th class="p-2 border text-center">الاكتمال</th><th class="p-2 border text-center">عمليات</th></tr>';
+    head.innerHTML = '<tr class="bg-slate-100 border-b-2 border-slate-300">' + ['الصورة','رقم التعريف','اللقب','الاسم','الجنس','تاريخ الميلاد','المستوى','رقم الفوج','رقم التسجيل','عمليات'].map(function (x) { return '<th class="p-2 border text-center">' + x + '</th>'; }).join('') + '</tr>';
     sfCompute();
     var all = load(K_FILES, {});
     var total = sfFiltered.length, pages = Math.ceil(total / SF_SIZE) || 1;
@@ -11140,29 +11140,17 @@ window.gbInit = function () {
       '<span class="bg-emerald-600 text-white px-3 py-1 font-bold">ملفات كاملة: ' + full + '</span>' +
       '<span class="bg-orange-500 text-white px-3 py-1 font-bold">ملفات ناقصة: ' + (total - full) + '</span>';
     if (!total) {
-      body.innerHTML = '<tr><td colspan="' + (SF_DOCS.length + 5) + '" class="text-center p-6 text-slate-500">' +
+      body.innerHTML = '<tr><td colspan="10" class="text-center p-6 text-slate-500">' +
         (SD().length ? 'لا توجد نتائج مطابقة.' : 'لا يوجد تلاميذ. استورد قائمة التلاميذ أولاً.') + '</td></tr>';
     } else {
       var rows = '';
       for (var i = st; i < en; i++) {
-        var s = sfFiltered[i], r = all[sfKey(s)] || { docs: {} }, c = 0;
-        SF_DOCS.forEach(function (d) { if (r.docs && r.docs[d.k]) c++; });
-        var pct = Math.round(c * 100 / SF_DOCS.length);
-        var col = pct === 100 ? 'bg-emerald-600' : (pct >= 50 ? 'bg-orange-500' : 'bg-red-600');
-        rows += '<tr class="border-b hover:bg-slate-50">' +
-          '<td class="p-2 border font-mono font-bold text-edu-blue">' + esc(s.id || '') + '</td>' +
-          '<td class="p-2 border font-semibold">' + esc(fullName(s)) + '</td>' +
-          '<td class="p-2 border">' + esc(clsLabel(s.level, s.group)) + '</td>' +
-          SF_DOCS.map(function (d) {
-            return '<td class="p-2 border text-center"><input type="checkbox" ' + (r.docs && r.docs[d.k] ? 'checked' : '') +
-              ' onchange="sfToggle(' + i + ',\'' + d.k + '\',this.checked)" style="width:15px;height:15px;cursor:pointer"></td>';
-          }).join('') +
-          '<td class="p-2 border text-center"><span class="' + col + ' text-white font-bold px-2 py-0.5 text-[11px]">' + c + '/' + SF_DOCS.length + '</span></td>' +
-          '<td class="p-2 border text-center whitespace-nowrap">' +
-          '<button onclick="sfEdit(' + i + ')" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-2 py-1 text-xs ml-1" title="فتح الملف وإضافة ملاحظة"><i class="fa-solid fa-folder-open"></i></button>' +
-          '<button onclick="sfComplete(' + i + ')" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 text-xs ml-1" title="اعتبار الملف كاملاً"><i class="fa-solid fa-check-double"></i></button>' +
-          '<button onclick="sfPrint(' + i + ')" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 text-xs" title="طباعة بطاقة الملف"><i class="fa-solid fa-print"></i></button>' +
-          '</td></tr>';
+        var s = sfFiltered[i];
+        var img = /^data:image\//.test(s.photo || '') ? '<img src="' + esc(s.photo) + '" style="width:34px;height:42px;object-fit:cover;margin:auto">' : '<i class="fa-solid fa-user text-slate-400 text-lg"></i>';
+        rows += '<tr class="border-b hover:bg-slate-50"><td class="p-1 border text-center">' + img + '</td>' +
+          [s.id, s.surname, s.name, s.gender, s.birthDate, s.level, s.group, s.regNumber].map(function (v) { return '<td class="p-2 border text-center">' + esc(v || '') + '</td>'; }).join('') +
+          '<td class="p-2 border text-center whitespace-nowrap"><button onclick="sfStuEdit(' + i + ')" class="square-btn bg-edu-blue text-white px-2 py-1 text-xs ml-1" title="تعديل"><i class="fa-solid fa-pen"></i></button>' +
+          '<button onclick="sfPrinter(' + i + ')" class="square-btn bg-orange-600 text-white px-2 py-1 text-xs" title="طباعة"><i class="fa-solid fa-print"></i></button></td></tr>';
       }
       body.innerHTML = rows;
     }
@@ -11217,13 +11205,11 @@ window.gbInit = function () {
     if (!s) return;
     var rec = sfRec(sfKey(s));
     var par = PD().filter(function (p) { return String(p.id) === String(s.id); })[0] || {};
-    var info = '<table style="margin-top:12px"><tbody>' +
-      '<tr><th>رقم التعريف</th><td>' + esc(s.id || '') + '</td><th>اللقب والاسم</th><td>' + esc(fullName(s)) + '</td></tr>' +
-      '<tr><th>تاريخ الميلاد</th><td>' + esc(s.birthDate || '') + '</td><th>مكان الميلاد</th><td>' + esc(s.birthPlace || '') + '</td></tr>' +
-      '<tr><th>القسم</th><td>' + esc(clsLabel(s.level, s.group)) + '</td><th>هاتف الولي</th><td>' + esc(par.phone || s.phone || '') + '</td></tr>' +
-      '<tr><th>العنوان</th><td colspan="3">' + esc(s.address || '') + '</td></tr></tbody></table>';
-    var docs = tbl(['ر.ت', 'الوثيقة', 'الحالة'], SF_DOCS.map(function (d, i) { return [i + 1, d.label, rec.docs[d.k] ? '✔ مودعة' : '✘ ناقصة']; }));
-    printDoc('بطاقة ملف التلميذ', info + '<h3 style="text-align:right;margin:14px 0 0">وثائق الملف</h3>' + docs +
+    var ln = function (l, v) { return '<p style="text-align:right;margin:8px 0;font-size:14px"><b>' + l + ' :</b> ' + esc(v || '—') + '</p>'; };
+  var info = ln('رقم التعريف', s.id) + ln('اللقب والاسم', fullName(s)) + ln('تاريخ الميلاد', s.birthDate) + ln('مكان الميلاد', s.birthPlace) +
+    ln('القسم', clsLabel(s.level, s.group)) + ln('هاتف الولي', par.phone || s.phone) + ln('العنوان', s.address);
+  var docs = SF_DOCS.map(function (d) { return ln(d.label, rec.docs[d.k] ? 'مودعة' : 'ناقصة'); }).join('');
+  printDoc('بطاقة ملف التلميذ', info + '<h3 style="text-align:right;margin:14px 0 0">وثائق الملف</h3>' + docs +
       '<p style="text-align:right;margin-top:10px"><b>الاكتمال:</b> ' + sfCount(rec) + ' / ' + SF_DOCS.length + '</p>' +
       (rec.note ? '<p style="text-align:right"><b>ملاحظات:</b> ' + esc(rec.note) + '</p>' : '') + SIGN, '');
   };
@@ -11242,15 +11228,111 @@ window.gbInit = function () {
   window.sfExport = function () {
     sfCompute();
     if (!sfFiltered.length) { toast('لا توجد بيانات للتصدير'); return; }
-    var all = load(K_FILES, {});
-    var head = ['ر.ت', 'رقم التعريف', 'اللقب', 'الاسم', 'القسم'].concat(SF_DOCS.map(function (d) { return d.label; })).concat(['عدد الوثائق', 'ملاحظات']);
-    var rows = sfFiltered.map(function (s, i) {
-      var r = all[sfKey(s)] || { docs: {}, note: '' }, c = 0;
-      var cells = SF_DOCS.map(function (d) { var ok = !!(r.docs && r.docs[d.k]); if (ok) c++; return ok ? 'نعم' : 'لا'; });
-      return [i + 1, s.id || '', s.surname || '', s.name || '', clsLabel(s.level, s.group)].concat(cells).concat([c + '/' + SF_DOCS.length, r.note || '']);
-    });
-    xlsx('ملفات_التلاميذ_' + yr() + '.xlsx', 'ملفات التلاميذ', 'متابعة ملفات التلاميذ', head, rows);
+    xlsx('ملفات_التلاميذ_' + yr() + '.xlsx', 'ملفات التلاميذ', 'ملفات التلاميذ', ['ر.ت','رقم التعريف','اللقب','الاسم','الجنس','تاريخ الميلاد','المستوى','رقم الفوج','رقم التسجيل'],
+      sfFiltered.map(function (s, i) { return [i + 1, s.id || '', s.surname || '', s.name || '', s.gender || '', s.birthDate || '', s.level || '', s.group || '', s.regNumber || '']; }));
   };
+  window.sfLists = function () {
+    sfCompute();
+    if (!sfFiltered.length) { toast('لا توجد بيانات'); return; }
+    var g = {};
+    sfFiltered.forEach(function (s) { var k = clsLabel(s.level, s.group); (g[k] = g[k] || []).push(s); });
+    printDoc('قوائم التلاميذ', Object.keys(g).sort().map(function (k) {
+      return '<h3 style="text-align:right">' + esc(k) + ' — العدد: ' + g[k].length + '</h3>' + tbl(['ر.ت','رقم التعريف','اللقب','الاسم','الجنس','تاريخ الميلاد','رقم التسجيل'],
+        g[k].map(function (s, i) { return [i + 1, s.id || '', s.surname || '', s.name || '', s.gender || '', s.birthDate || '', s.regNumber || '']; }));
+    }).join(''), 'السنة الدراسية: ' + yr());
+  };
+  window.sfStuEdit = function (i) {
+    var s = sfFiltered[i]; if (!s || typeof Swal === 'undefined') return;
+    var F = [['id','رقم التعريف'],['surname','اللقب'],['name','الاسم'],['gender','الجنس'],['birthDate','تاريخ الميلاد'],['birthPlace','مكان الميلاد'],['address','العنوان'],['level','المستوى'],['group','رقم الفوج'],['regNumber','رقم التسجيل']];
+    Swal.fire({ title: 'تعديل بيانات التلميذ', width: 640, showCancelButton: true, confirmButtonText: 'حفظ', cancelButtonText: 'إلغاء',
+      html: '<div dir="rtl" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:right;font-size:12px">' +
+        F.map(function (f) { return '<label>' + f[1] + '<input id="se_' + f[0] + '" value="' + esc(s[f[0]] || '') + '" style="width:100%;border:1px solid #cbd5e1;padding:6px"></label>'; }).join('') +
+        '<label>الصورة<input id="se_photo" type="file" accept="image/*" style="width:100%"></label></div>',
+      preConfirm: function () {
+        var v = {}; F.forEach(function (f) { v[f[0]] = $('se_' + f[0]).value.trim(); });
+        var file = $('se_photo').files[0];
+        if (!file) return v;
+        return new Promise(function (ok) {
+          var im = new Image();
+          im.onload = function () { var c = document.createElement('canvas'); c.width = 105; c.height = 135; c.getContext('2d').drawImage(im, 0, 0, 105, 135); v.photo = c.toDataURL('image/jpeg', 0.75); URL.revokeObjectURL(im.src); ok(v); };
+          im.onerror = function () { ok(v); };
+          im.src = URL.createObjectURL(file);
+        });
+      }
+    }).then(function (r) {
+      if (!r.isConfirmed) return;
+      var oldKey = sfKey(s); Object.assign(s, r.value);
+      var files = load(K_FILES, {}); if (oldKey !== sfKey(s) && files[oldKey]) { files[sfKey(s)] = files[oldKey]; delete files[oldKey]; save(K_FILES, files); }
+      saveToDB(); sfRender(); toast('تم حفظ التعديلات');
+    });
+  };
+  var SF_PRINT = [['cert','شهادة مدرسية'],['file','ملف التلميذ'],['n1','الإشعار الأول بالغياب'],['n2','الإشعار الثاني بالغياب'],['n3','الإشعار الثالث بالغياب'],['excuse','الإعذار']];
+  window.sfPrinter = function (i) {
+    if (!sfFiltered[i] || typeof Swal === 'undefined') return;
+    Swal.fire({ title: 'طباعة وثائق التلميذ', showConfirmButton: false, showCloseButton: true,
+      html: '<div dir="rtl" style="text-align:right;font-size:14px"><label style="display:block;margin-bottom:8px">تاريخ بداية الغياب (للإشعارات والإعذار) <input type="date" id="sfAbs" value="' + today() + '"></label>' +
+        SF_PRINT.map(function (p) { return '<button onclick="sfForm(' + i + ',\'' + p[0] + '\')" style="display:flex;gap:10px;align-items:center;width:100%;padding:10px;border-bottom:1px solid #e2e8f0"><i class="fa-solid fa-print"></i><b>' + p[1] + '</b></button>'; }).join('') +
+        '<button onclick="Swal.close();sfEdit(' + i + ')" style="margin-top:10px;color:#0066b2">تحديث وثائق الملف</button></div>' });
+  };
+  window.sfForm = function (i, type) {
+    var s = sfFiltered[i]; if (!s) return;
+    var title = SF_PRINT.filter(function (p) { return p[0] === type; })[0][1];
+    var par = PD().filter(function (p) { return String(p.id) === String(s.id); })[0] || {};
+    var code = String(s.id || s.regNumber || '000000').replace(/[^\x20-\x7E]/g, '') || '000000', bar = '';
+    try { var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); JsBarcode(sv, code, { format: 'CODE128', width: 1.5, height: 46, displayValue: true, fontSize: 13, margin: 0 }); bar = sv.outerHTML; } catch (e) { bar = '<b>' + esc(code) + '</b>'; }
+    var qr = qrDataUrl([title, code, fullName(s), yr()].join(' | '));
+    var f = function (l, v) { return '<div class="f"><small>' + l + '</small><b>' + esc(v || '—') + '</b></div>'; };
+    var abs = (($('sfAbs') || {}).value || today()).split('-').reverse().join('/');
+    var info = f('اللقب', s.surname) + f('الاسم', s.name) + f('رقم التعريف', s.id) + f('تاريخ الميلاد', s.birthDate) + f('مكان الميلاد', s.birthPlace) + f('الجنس', s.gender) + f('المستوى', s.level) + f('رقم الفوج', s.group) + f('رقم التسجيل', s.regNumber);
+    var text = { cert: 'يشهد مدير المؤسسة أن التلميذ(ة) المذكور(ة) أعلاه يزاول دراسته بالمؤسسة خلال السنة الدراسية الحالية. سُلّمت هذه الشهادة لاستعمالها في حدود ما يسمح به القانون.',
+      file: '', n1: 'نعلمكم أن ابنكم(ابنتكم) تغيّب(ت) عن الدراسة ابتداءً من ' + abs + '. يُرجى الاتصال بالإدارة لتبرير الغياب.',
+      n2: 'رغم الإشعار الأول، لا يزال ابنكم(ابنتكم) متغيّباً(ة) منذ ' + abs + '. يُرجى الحضور إلى المؤسسة في أقرب الآجال لتبرير الغياب.',
+      n3: 'رغم الإشعارين السابقين، لا يزال ابنكم(ابنتكم) متغيّباً(ة) منذ ' + abs + '. هذا إشعار أخير قبل اتخاذ الإجراءات المنصوص عليها في التنظيم المعمول به.',
+      excuse: 'نُعذركم بشأن غياب ابنكم(ابنتكم) المستمر منذ ' + abs + '، ونطلب منكم الحضور خلال 48 ساعة، وإلا تُطبّق الإجراءات التنظيمية الخاصة بالشطب.' }[type];
+    var extra = type === 'file' ? '<div class="g">' + f('العنوان', s.address) + f('الولي', par.name || par.parentName) + f('هاتف الولي', par.phone || s.phone) + SF_DOCS.map(function (d) { return f(d.label, sfRec(sfKey(s)).docs[d.k] ? 'مودعة' : 'ناقصة'); }).join('') + '</div>' : '<p>' + text + '</p>';
+    var w = window.open('', '_blank'); if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
+    w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + title + '</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"><style>@page{size:A4;margin:12mm}body{margin:0;font-family:Cairo,sans-serif;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg{position:relative;min-height:265mm}.g{margin-top:16px}.f{margin:8px 0;font-size:14px}.f small{font-size:14px;font-weight:700;margin-left:8px}.f small:after{content:" :"}p{font-size:15px;line-height:2.2;margin-top:24px}.sg{display:flex;justify-content:space-between;margin-top:36px;font-weight:700}.qr{position:absolute;right:0;bottom:0;width:30mm}</style></head><body><div class="pg">' +
+      phdr(title, [], { year: yr(), side: bar }) + '<div class="g">' + info + '</div>' + extra +
+      '<div class="sg"><span>' + (type === 'cert' || type === 'file' ? '' : 'إمضاء الولي') + '</span><span>حُرّر بـ سطاوالي في ' + today().split('-').reverse().join('/') + '<br>مدير المؤسسة</span></div>' +
+      (qr ? '<img class="qr" src="' + qr + '">' : '') + '</div></body></html>');
+    w.document.close(); setTimeout(function () { w.focus(); w.print(); }, 700);
+  };
+  function sfCounts() {
+    var m = 0, f = 0;
+    SD().forEach(function (s) { var g = String(s.gender || '').trim(); if (/^(ذ|m)/i.test(g)) m++; else if (/^([أاإ]ن|f)/i.test(g)) f++; });
+    if ($('sfMale')) { $('sfMale').textContent = m; $('sfFemale').textContent = f; }
+    ecOver();
+  }
+  var overSig = '';
+  function ageOf(d) {
+    var p = String(d || '').split(/[\/\-.]/).map(Number); if (p.length !== 3) return 0;
+    if (p[0] < 1000) p.reverse();
+    var n = new Date(), a = n.getFullYear() - p[0];
+    if (n.getMonth() + 1 < p[1] || (n.getMonth() + 1 === p[1] && n.getDate() < p[2])) a--;
+    return p[0] > 1900 ? a : 0;
+  }
+  var overList = [];
+  function ecOver() {
+    var panel = $('entryPanel_exc'); if (!panel) return;
+    var box = $('ecOver'); if (!box) { box = document.createElement('div'); box.id = 'ecOver'; box.className = 'mb-4 overflow-x-auto text-xs'; panel.insertBefore(box, panel.children[1] || null); }
+    overList = SD().map(function (s) { return { s: s, struck: false }; }).concat((typeof struckStudents !== 'undefined' ? struckStudents : []).map(function (s) { return { s: s, struck: true }; })).filter(function (e) { return ageOf(e.s.birthDate) >= 18; });
+    var done = load(K_EXC, []);
+    var html = '<h3 class="font-bold mb-2">التلاميذ الذين يفوق عمرهم 18 سنة (' + overList.length + ')</h3><table class="w-full text-center border-collapse"><thead class="bg-slate-100"><tr>' + ['رقم التعريف','اللقب والاسم','تاريخ الميلاد','العمر','القسم','الوضعية','الإدماج'].map(function (x) { return '<th class="p-2 border">' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      overList.map(function (e, i) {
+        var ok = done.some(function (r) { return r.studentName === fullName(e.s) && r.studentId === (e.s.id || '') && r.decision === 'موافقة'; });
+        return '<tr>' + [e.s.id || '', fullName(e.s), e.s.birthDate, ageOf(e.s.birthDate), clsLabel(e.s.level, e.s.group), e.struck ? 'مشطوب' : 'متمدرس'].map(function (v) { return '<td class="p-2 border">' + esc(v) + '</td>'; }).join('') + '<td class="p-2 border">' + (ok ? 'تمت الموافقة' : '<button onclick="ecIntegrate(' + i + ')" class="square-btn bg-emerald-700 text-white px-3 py-1">إدماج</button>') + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    if (html !== overSig) { box.innerHTML = overSig = html; }
+  }
+  window.ecIntegrate = function (i) {
+    var e = overList[i]; if (!e || !confirm('تسجيل قرار موافقة على إدماج ' + fullName(e.s) + '؟')) return;
+    var list = load(K_EXC, []);
+    list.unshift({ id: 'EC' + Date.now(), date: today(), studentId: e.s.id || '', studentName: fullName(e.s), classLabel: clsLabel(e.s.level, e.s.group), struck: e.struck, caseType: e.struck ? EC_CASES[1] : EC_CASES[0], decision: 'موافقة', notes: 'تجاوز 18 سنة' });
+    if (!save(K_EXC, list)) return;
+    if (e.struck) { var k = struckStudents.indexOf(e.s); if (k >= 0) { struckStudents.splice(k, 1); studentsData.push(e.s); saveToDB(); } }
+    ecRender(); sfCounts(); toast('تم الإدماج');
+  };
+  setInterval(sfCounts, 1500);
 
   /* ---------- 2.ب) المجلس الاستثنائي ---------- */
   var EC_CASES = ['قبول استثنائي (تجاوز السن / وافد)', 'إعادة إدماج تلميذ مشطوب', 'إعادة السنة استثنائياً', 'ترقية استثنائية', 'تغيير الفوج / المستوى', 'حالة اجتماعية أو صحية خاصة', 'أخرى'];
@@ -11337,24 +11419,25 @@ window.gbInit = function () {
   window.ecPrintOne = function (id) {
     var r = load(K_EXC, []).filter(function (x) { return x.id === id; })[0];
     if (!r) return;
-    printDoc('قرار المجلس الاستثنائي',
-      '<table style="margin-top:14px"><tbody>' +
-      '<tr><th>تاريخ الانعقاد</th><td>' + esc(r.date) + '</td><th>التلميذ(ة)</th><td>' + esc(r.studentName) + '</td></tr>' +
-      '<tr><th>رقم التعريف</th><td>' + esc(r.studentId) + '</td><th>القسم</th><td>' + esc(r.classLabel) + '</td></tr>' +
-      '<tr><th>موضوع الحالة</th><td colspan="3">' + esc(r.caseType) + '</td></tr>' +
-      '<tr><th>القرار</th><td colspan="3"><b>' + esc(r.decision) + '</b></td></tr>' +
-      '<tr><th>ملاحظات</th><td colspan="3">' + esc(r.notes || '—') + '</td></tr></tbody></table>' +
-      '<div class="sg"><span>أعضاء المجلس</span><span>مدير المؤسسة</span></div>', 'السنة الدراسية: ' + esc(yr()));
-  };
-  window.ecPrintMinutes = function () {
+    var ln = function (l, v) { return '<p style="text-align:right;margin:8px 0;font-size:14px"><b>' + l + ' :</b> ' + esc(v || '—') + '</p>'; };
+  printDoc('قرار المجلس الاستثنائي',
+    ln('تاريخ الانعقاد', r.date) + ln('التلميذ(ة)', r.studentName) + ln('رقم التعريف', r.studentId) + ln('القسم', r.classLabel) +
+    ln('موضوع الحالة', r.caseType) + ln('القرار', r.decision) + ln('ملاحظات', r.notes) +
+    '<div class="sg"><span>أعضاء المجلس</span><span>مدير المؤسسة</span></div>', 'السنة الدراسية: ' + esc(yr()));
+};
+window.ecPrintMinutes = function () {
     var f = ($('ecFilter') || {}).value || '';
     var list = load(K_EXC, []).filter(function (r) { return !f || r.decision === f; });
     if (!list.length) { toast('لا توجد قرارات لطباعتها'); return; }
     printDoc('محضر المجلس الاستثنائي',
       '<p style="text-align:right;line-height:2;margin-top:12px">اجتمع المجلس الاستثنائي بمتوسطة الشهيد خالد مكاوي (سطاوالي) للنظر في الحالات الاستثنائية للتلاميذ، وبعد المداولة تقرر ما يلي:</p>' +
-      tbl(['ر.ت', 'التاريخ', 'التلميذ(ة)', 'القسم', 'موضوع الحالة', 'القرار', 'ملاحظات'],
-        list.map(function (r, i) { return [i + 1, r.date, r.studentName + (r.struck ? ' (مشطوب)' : ''), r.classLabel, r.caseType, r.decision, r.notes || '']; })) +
-      '<div class="sg"><span>أعضاء المجلس</span><span>مدير المؤسسة</span></div>', 'السنة الدراسية: ' + esc(yr()));
+      list.map(function (r, i) {
+      var ln = function (l, v) { return '<div>' + l + ' : ' + esc(v || '—') + '</div>'; };
+      return '<div style="text-align:right;line-height:1.9;margin-top:14px;font-size:13px;break-inside:avoid"><b>الحالة رقم ' + (i + 1) + '</b>' +
+        ln('التاريخ', r.date) + ln('التلميذ(ة)', r.studentName + (r.struck ? ' (مشطوب)' : '')) + ln('القسم', r.classLabel) +
+        ln('موضوع الحالة', r.caseType) + ln('القرار', r.decision) + ln('ملاحظات', r.notes) + '</div>';
+    }).join('') +
+    '<div class="sg"><span>أعضاء المجلس</span><span>مدير المؤسسة</span></div>', 'السنة الدراسية: ' + esc(yr()));
   };
   window.ecExport = function () {
     var list = load(K_EXC, []);
