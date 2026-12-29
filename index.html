@@ -2591,9 +2591,6 @@ window.phdr = function (title, meta, o) {
                             <label class="block text-xs font-bold mb-1">تاريخ القائمة اليومية</label>
                             <input type="date" id="trfDate" onchange="renderTransfersList()" class="text-xs p-2 border border-slate-300 bg-white" style="border-radius:0;">
                         </div>
-                        <button onclick="trfAddSample()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
-                            <i class="fa-solid fa-user-plus"></i> إضافة طلب تحويل
-                        </button>
                         <button onclick="renderTransfersList()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-1">
                             <i class="fa-solid fa-rotate"></i> تحديث القائمة
                         </button>
@@ -4758,18 +4755,19 @@ window.phdr = function (title, meta, o) {
         }
 
         // ========== طباعة الشهادة المدرسية (موسّعة — باركود أعلى الجانب — بدون ختم/مربع) ==========
-        function printSchoolCertificate(type, student) {
+        function printSchoolCertificate(type, stu) {
             const isReg = type === 'registration';
             const docTitle = isReg ? 'شهادة تسجيل' : 'شهادة مدرسية';
             if (isReg && getActiveYear() !== '2026-2027') {
                 showToast('اختر السنة الدراسية 2026-2027 أولاً');
                 return;
             }
-            const s = student;
-            if (!s) {
+            const idx = parseInt(document.getElementById('editStudentIndex').value, 10);
+            if (!stu && (isNaN(idx) || !studentsData[idx])) {
                 showToast('لا توجد بيانات تلميذ للطباعة');
                 return;
             }
+            const s = stu || studentsData[idx];
             const today = new Date().toLocaleDateString('ar-DZ');
             const safeId = String(s.id || '000000').replace(/"/g, '');
             const year = (typeof getActiveYear === 'function' ? getActiveYear() : '2026-2027');
@@ -10638,14 +10636,47 @@ window.gbInit = function () {
   const todayISO = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
   const trfLoad = () => { try { return JSON.parse(localStorage.getItem(TRFK) || '[]') || []; } catch (e) { return []; } };
   const trfSave = l => { try { localStorage.setItem(TRFK, JSON.stringify(l)); } catch (e) { toast('تعذّر حفظ التحويلات'); } };
-  let _trfCurrentId = null;
+  let _trfCurrentId = null, _trfWasPending = false;
+
+  window.trfExpire = function () {
+    const list = trfLoad(); let n = 0;
+    list.forEach(t => {
+      if (t.status !== 'قيد الانتظار') return;
+      const start = Number(t.createdAt) || new Date(String(t.requestDate || '').slice(0, 10) + 'T00:00:00').getTime();
+      if (!start || Date.now() - start < 864e5) return;
+      t.status = 'مرفوض'; t.auto = true; t.decidedAt = todayISO();
+      t.notes = (t.notes ? t.notes + ' | ' : '') + 'رفض آلي: انقضاء أجل 24 ساعة دون رد';
+      n++;
+    });
+    if (n) trfSave(list);
+    return n;
+  };
+
+  window.trfPrintDecision = function (id) {
+    const t = trfLoad().find(x => String(x.id) === String(id));
+    if (!t || t.status === 'قيد الانتظار') { toast('لا يوجد قرار لطباعته'); return; }
+    const ok = t.status === 'مقبول', title = ok ? 'مقرر قبول التحويل' : 'مقرر رفض التحويل';
+    const full = h((t.surname || '') + ' ' + (t.name || ''));
+    const w = window.open('', '_blank');
+    if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
+    w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + title + '</title><style>@page{size:A4;margin:14mm}body{font-family:Cairo,Tahoma,sans-serif;font-size:14px;line-height:2}</style></head><body>' +
+      phdr(title, ['رقم: ....... / ' + new Date().getFullYear()]) +
+      '<p>إن مدير المؤسسة،<br>- بناءً على طلب التحويل المؤرخ في <b>' + h(t.requestDate) + '</b>،<br>- وبعد دراسة الطلب،</p><h3 style="text-align:center">يقرر</h3>' +
+      '<p><b>المادة 1:</b> ' + (ok ? 'يُقبل' : 'يُرفض') + ' طلب تحويل التلميذ(ة) <b>' + full + '</b>، رقم التعريف: <b>' + h(t.studentId || '—') + '</b>، المولود(ة) في: ' + h(t.birthDate || '—') + '، المستوى: ' + h(t.level || '—') + '، القادم(ة) من: ' + h(t.fromSchool || '—') + '.</p>' +
+      '<p><b>المادة 2:</b> ' + (ok ? 'يُسجّل المعني(ة) بالمؤسسة في الفوج رقم ' + h(t.group || '—') + ' بعد استكمال ملفه المدرسي.' : (t.auto ? 'سبب الرفض: انقضاء أجل 24 ساعة دون رد.' : 'يبقى المعني(ة) مسجلاً بمؤسسته الأصلية.')) + '</p>' +
+      '<p><b>المادة 3:</b> يُبلّغ هذا المقرر إلى ولي المعني(ة) وإلى المؤسسة الأصلية.</p>' +
+      (t.notes ? '<p><b>ملاحظات:</b> ' + h(t.notes) + '</p>' : '') +
+      '<p style="text-align:left">حُرّر بسطاوالي في: ' + h(t.decidedAt || todayISO()) + '</p><p style="text-align:left"><b>مدير المؤسسة</b></p></body></html>');
+    w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 500);
+  };
 
   window.renderTransfersList = function () {
     const dEl = $('trfDate');
     if (dEl && !dEl.value) dEl.value = todayISO();
     const date = (dEl && dEl.value) || todayISO();
+    trfExpire();
     const all = trfLoad();
-    const list = all.filter(t => String(t.requestDate || '').slice(0, 10) === date || t.status === 'قيد الانتظار')
+    const list = all.filter(t => String(t.requestDate || '').slice(0, 10) === date || t.decidedAt === date || t.status === 'قيد الانتظار')
       .sort((a, b) => String(b.id).localeCompare(String(a.id)));
     const pending = list.filter(t => t.status === 'قيد الانتظار').length;
     const accepted = list.filter(t => t.status === 'مقبول').length;
@@ -10658,7 +10689,7 @@ window.gbInit = function () {
     const tb = $('transfersTableBody');
     if (!tb) return;
     if (!list.length) {
-      tb.innerHTML = '<tr><td colspan="8" class="p-6 text-center text-slate-500">لا توجد طلبات تحويل لهذا اليوم. يمكنك إضافة طلب يدوياً.</td></tr>';
+      tb.innerHTML = '<tr><td colspan="8" class="p-6 text-center text-slate-500">لا توجد طلبات تحويل لهذا اليوم.</td></tr>';
       return;
     }
     tb.innerHTML = list.map((t, i) => {
@@ -10673,7 +10704,8 @@ window.gbInit = function () {
         '<td class="p-2 border text-center"><span class="px-2 py-0.5 text-[11px] font-bold ' + stCls + '">' + h(t.status) + '</span></td>' +
         '<td class="p-2 border text-center whitespace-nowrap" onclick="event.stopPropagation()">' +
           '<button onclick="openTransferModal(\'' + h(t.id) + '\')" class="square-btn bg-edu-blue text-white px-2 py-1 text-[10px] font-bold ml-1">قرار</button>' +
-          '<button onclick="trfDelete(\'' + h(t.id) + '\')" class="square-btn bg-red-500 text-white px-2 py-1 text-[10px] font-bold">حذف</button>' +
+          (t.status !== 'قيد الانتظار' ? '<button onclick="trfPrintDecision(\'' + h(t.id) + '\')" class="square-btn bg-emerald-600 text-white px-2 py-1 text-[10px] font-bold ml-1">طباعة المقرر</button>' : '') +
+        '<button onclick="trfDelete(\'' + h(t.id) + '\')" class="square-btn bg-red-500 text-white px-2 py-1 text-[10px] font-bold">حذف</button>' +
         '</td></tr>';
     }).join('');
   };
@@ -10682,6 +10714,7 @@ window.gbInit = function () {
     const t = trfLoad().find(x => String(x.id) === String(id));
     if (!t) { toast('تعذّر العثور على الطلب'); return; }
     _trfCurrentId = id;
+    _trfWasPending = t.status === 'قيد الانتظار';
     const info = $('trfModalInfo');
     if (info) {
       info.innerHTML =
@@ -10705,12 +10738,15 @@ window.gbInit = function () {
     if (m) m.classList.add('hidden');
   };
   window.trfConfirmDecision = function () {
+    trfExpire();
     if (!_trfCurrentId) return;
     const list = trfLoad();
     const idx = list.findIndex(x => String(x.id) === String(_trfCurrentId));
     if (idx < 0) { toast('تعذّر العثور على الطلب'); return; }
     const decision = ($('trfDecision') || {}).value || 'مقبول';
     const notes = (($('trfNotes') || {}).value || '').trim();
+    if (_trfWasPending && list[idx].auto) { closeTransferModal(); renderTransfersList(); toast('انقضى أجل 24 ساعة ورُفض الطلب آلياً'); return; }
+    delete list[idx].auto;
     list[idx].status = decision;
     list[idx].notes = notes;
     list[idx].decidedAt = todayISO();
@@ -10740,27 +10776,7 @@ window.gbInit = function () {
     };
     if (typeof showConfirm === 'function') showConfirm('حذف طلب التحويل', 'هل تريد حذف هذا الطلب نهائياً؟', go); else go();
   };
-  window.trfAddSample = function () {
-    const date = (($('trfDate') || {}).value) || todayISO();
-    const list = trfLoad();
-    const id = 'TRF-' + Date.now();
-    // نافذة بسيطة لإدخال بيانات الطلب
-    const surname = prompt('لقب التلميذ الوافد:', '') || '';
-    const name = prompt('اسم التلميذ الوافد:', '') || '';
-    if (!surname && !name) return;
-    const studentId = prompt('رقم التعريف:', 'TRF' + String(Date.now()).slice(-8)) || ('TRF' + String(Date.now()).slice(-8));
-    const level = prompt('المستوى (أولى/ثانية/ثالثة/رابعة):', 'أولى') || 'أولى';
-    const fromSchool = prompt('المؤسسة الأصلية:', '') || '';
-    list.push({
-      id, studentId, surname, name, level, group: '1',
-      fromSchool, fromDir: '', birthDate: '', gender: '',
-      requestDate: date, status: 'قيد الانتظار', notes: '', decidedAt: ''
-    });
-    trfSave(list);
-    renderTransfersList();
-    toast('تمت إضافة طلب التحويل');
-  };
-})();
+  })();
 </script>
 <script>
 /* ===== إضافات المنصة: إشعارات أولياء التلاميذ + تبويبات الدخول المدرسي + طباعة القوائم الاسمية ===== */
@@ -11143,7 +11159,8 @@ window.gbInit = function () {
         rows += '<tr class="border-b hover:bg-slate-50"><td class="p-1 border text-center">' + img + '</td>' +
           [s.id, s.surname, s.name, s.gender, s.birthDate, s.level, s.group, s.regNumber].map(function (v) { return '<td class="p-2 border text-center">' + esc(v || '') + '</td>'; }).join('') +
           '<td class="p-2 border text-center whitespace-nowrap"><button onclick="sfStuEdit(' + i + ')" class="square-btn bg-edu-blue text-white px-2 py-1 text-xs ml-1" title="تعديل"><i class="fa-solid fa-pen"></i></button>' +
-          '<button onclick="sfPrinter(' + i + ')" class="square-btn bg-orange-600 text-white px-2 py-1 text-xs" title="طباعة"><i class="fa-solid fa-print"></i></button></td></tr>';
+          '<button onclick="sfPrinter(' + i + ')" class="square-btn bg-orange-600 text-white px-2 py-1 text-xs" title="طباعة"><i class="fa-solid fa-print"></i></button>' +
+          [['cert','شهادة مدرسية','bg-edu-blue'],['reg','شهادة تسجيل','bg-orange-600'],['form','استمارة التلميذ','bg-emerald-600']].map(function (b) { return '<button onclick="sfForm(' + i + ',\'' + b[0] + '\')" class="square-btn ' + b[2] + ' text-white px-2 py-1 text-[10px] font-bold mr-1">' + b[1] + '</button>'; }).join('') + '</td></tr>';
       }
       body.innerHTML = rows;
     }
@@ -11259,7 +11276,7 @@ window.gbInit = function () {
       saveToDB(); sfRender(); toast('تم حفظ التعديلات');
     });
   };
-  var SF_PRINT = [['cert','شهادة مدرسية'],['reg','شهادة تسجيل'],['file','ملف التلميذ'],['n1','الإشعار الأول بالغياب'],['n2','الإشعار الثاني بالغياب'],['n3','الإشعار الثالث بالغياب'],['excuse','الإعذار']];
+  var SF_PRINT = [['cert','شهادة مدرسية'],['reg','شهادة تسجيل'],['form','استمارة التلميذ'],['file','ملف التلميذ'],['n1','الإشعار الأول بالغياب'],['n2','الإشعار الثاني بالغياب'],['n3','الإشعار الثالث بالغياب'],['excuse','الإعذار']];
   window.sfPrinter = function (i) {
     if (!sfFiltered[i] || typeof Swal === 'undefined') return;
     Swal.fire({ title: 'طباعة وثائق التلميذ', showConfirmButton: false, showCloseButton: true,
@@ -11267,9 +11284,21 @@ window.gbInit = function () {
         SF_PRINT.map(function (p) { return '<button onclick="sfForm(' + i + ',\'' + p[0] + '\')" style="display:flex;gap:10px;align-items:center;width:100%;padding:10px;border-bottom:1px solid #e2e8f0"><i class="fa-solid fa-print"></i><b>' + p[1] + '</b></button>'; }).join('') +
         '<button onclick="Swal.close();sfEdit(' + i + ')" style="margin-top:10px;color:#0066b2">تحديث وثائق الملف</button></div>' });
   };
+  function sfStudentForm(s) {
+    var par = PD().filter(function (p) { return String(p.id) === String(s.id); })[0] || {};
+    var sec = function (t, rows) { return '<h3 style="text-align:right;margin:14px 0 6px">' + t + '</h3><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:right">' +
+      rows.map(function (r) { return '<tr><th style="border:1px solid #000;padding:6px;width:32%;text-align:right">' + r[0] + '</th><td style="border:1px solid #000;padding:6px;text-align:right">' + esc(r[1] || '') + '</td></tr>'; }).join('') + '</table>'; };
+    printDoc('استمارة التلميذ',
+      sec('الحالة المدنية', [['رقم التعريف', s.id], ['اللقب', s.surname], ['الاسم', s.name], ['الجنس', s.gender], ['تاريخ الميلاد', s.birthDate], ['مكان الميلاد', s.birthPlace], ['العنوان', s.address]]) +
+      sec('الوضعية المدرسية', [['المستوى', s.level], ['رقم الفوج', s.group], ['رقم التسجيل', s.regNumber], ['الصفة', s.status || 'خارجي']]) +
+      sec('الولي', [['اسم الولي', par.name || par.parentName || s.parentName], ['رقم الهاتف', par.phone || s.phone || s.parentPhone]]) +
+      '<div class="sg"><span>إمضاء الولي</span><span>مدير المؤسسة</span></div>', 'السنة الدراسية: ' + esc(yr()));
+  }
   window.sfForm = function (i, type) {
     var s = sfFiltered[i]; if (!s) return;
-    if (type === 'cert' || type === 'reg') { Swal.close(); printSchoolCertificate(type === 'reg' ? 'registration' : 'school', s); return; }
+    if (type === 'cert') return printSchoolCertificate('school', s);
+    if (type === 'reg') return printSchoolCertificate('registration', s);
+    if (type === 'form') return sfStudentForm(s);
     var title = SF_PRINT.filter(function (p) { return p[0] === type; })[0][1];
     var par = PD().filter(function (p) { return String(p.id) === String(s.id); })[0] || {};
     var code = String(s.id || s.regNumber || '000000').replace(/[^\x20-\x7E]/g, '') || '000000', bar = '';
@@ -11278,7 +11307,8 @@ window.gbInit = function () {
     var f = function (l, v) { return '<div class="f"><small>' + l + '</small><b>' + esc(v || '—') + '</b></div>'; };
     var abs = (($('sfAbs') || {}).value || today()).split('-').reverse().join('/');
     var info = f('اللقب', s.surname) + f('الاسم', s.name) + f('رقم التعريف', s.id) + f('تاريخ الميلاد', s.birthDate) + f('مكان الميلاد', s.birthPlace) + f('الجنس', s.gender) + f('المستوى', s.level) + f('رقم الفوج', s.group) + f('رقم التسجيل', s.regNumber);
-    var text = { file: '', n1: 'نعلمكم أن ابنكم(ابنتكم) تغيّب(ت) عن الدراسة ابتداءً من ' + abs + '. يُرجى الاتصال بالإدارة لتبرير الغياب.',
+    var text = { cert: 'يشهد مدير المؤسسة أن التلميذ(ة) المذكور(ة) أعلاه يزاول دراسته بالمؤسسة خلال السنة الدراسية الحالية. سُلّمت هذه الشهادة لاستعمالها في حدود ما يسمح به القانون.',
+      file: '', n1: 'نعلمكم أن ابنكم(ابنتكم) تغيّب(ت) عن الدراسة ابتداءً من ' + abs + '. يُرجى الاتصال بالإدارة لتبرير الغياب.',
       n2: 'رغم الإشعار الأول، لا يزال ابنكم(ابنتكم) متغيّباً(ة) منذ ' + abs + '. يُرجى الحضور إلى المؤسسة في أقرب الآجال لتبرير الغياب.',
       n3: 'رغم الإشعارين السابقين، لا يزال ابنكم(ابنتكم) متغيّباً(ة) منذ ' + abs + '. هذا إشعار أخير قبل اتخاذ الإجراءات المنصوص عليها في التنظيم المعمول به.',
       excuse: 'نُعذركم بشأن غياب ابنكم(ابنتكم) المستمر منذ ' + abs + '، ونطلب منكم الحضور خلال 48 ساعة، وإلا تُطبّق الإجراءات التنظيمية الخاصة بالشطب.' }[type];
@@ -11286,7 +11316,7 @@ window.gbInit = function () {
     var w = window.open('', '_blank'); if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
     w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + title + '</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"><style>@page{size:A4;margin:12mm}body{margin:0;font-family:Cairo,sans-serif;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg{position:relative;min-height:265mm}.g{margin-top:16px}.f{margin:8px 0;font-size:14px}.f small{font-size:14px;font-weight:700;margin-left:8px}.f small:after{content:" :"}p{font-size:15px;line-height:2.2;margin-top:24px}.sg{display:flex;justify-content:space-between;margin-top:36px;font-weight:700}.qr{position:absolute;right:0;bottom:0;width:30mm}</style></head><body><div class="pg">' +
       phdr(title, [], { year: yr(), side: bar }) + '<div class="g">' + info + '</div>' + extra +
-      '<div class="sg"><span>' + (type === 'file' ? '' : 'إمضاء الولي') + '</span><span>حُرّر بـ سطاوالي في ' + today().split('-').reverse().join('/') + '<br>مدير المؤسسة</span></div>' +
+      '<div class="sg"><span>' + (type === 'cert' || type === 'file' ? '' : 'إمضاء الولي') + '</span><span>حُرّر بـ سطاوالي في ' + today().split('-').reverse().join('/') + '<br>مدير المؤسسة</span></div>' +
       (qr ? '<img class="qr" src="' + qr + '">' : '') + '</div></body></html>');
     w.document.close(); setTimeout(function () { w.focus(); w.print(); }, 700);
   };
@@ -11586,10 +11616,10 @@ function daily(){
  const L=get(K,[]), S=['بن عيسى','لعريبي','مسعودي','بوعلام','سعيدي','طالبي','رحماني','قادري','صحراوي','يحياوي'], M=['أنيس','وسيم','آدم','إياد'], F=['رنيم','ملاك','تسنيم','جنى'];
  const n=2+Math.floor(Math.random()*2), pick=a=>a[Math.floor(Math.random()*a.length)];
  for(let i=0;i<n;i++){const g=Math.random()<.5;L.push({id:'TRF-'+d.replace(/-/g,'')+'-'+(i+1),studentId:'',surname:pick(S),name:pick(g?M:F),gender:g?'ذكر':'أنثى'});
-  const base=L.find(t=>String(t.id).startsWith('TRF-D'));const x=L[L.length-1];if(base)for(const k in base)if(!(k in x))x[k]=base[k];x.status='قيد الانتظار';x.requestDate=d;x.decidedAt='';if('date' in x)x.date=d;if('createdAt' in x)x.createdAt=d;}
+  const base=L.find(t=>String(t.id).startsWith('TRF-D'));const x=L[L.length-1];if(base)for(const k in base)if(!(k in x))x[k]=base[k];x.status='قيد الانتظار';x.createdAt=Date.now();delete x.auto;x.requestDate=d;x.decidedAt='';if('date' in x)x.date=d;if('createdAt' in x)x.createdAt=d;}
  put(K,L);put('edu_trf_day',d);
 }
-function badge(){daily();const n=get(K,[]).filter(t=>t.status==='قيد الانتظار').length,b=document.getElementById('trfBadge');if(b){b.textContent=n;b.classList.toggle('hidden',!n)}}
+function badge(){daily();if(window.trfExpire&&trfExpire()&&window.renderTransfersList)renderTransfersList();const n=get(K,[]).filter(t=>t.status==='قيد الانتظار').length,b=document.getElementById('trfBadge');if(b){b.textContent=n;b.classList.toggle('hidden',!n)}}
 setInterval(()=>{if(!document.hidden)badge()},5000);badge();
 
 /* الاستدراك */
