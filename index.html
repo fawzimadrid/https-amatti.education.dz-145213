@@ -3758,12 +3758,6 @@ window.phdr = function (title, meta, o) {
                         </table>
                     </div>
                     <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-slate-200">
-                        <button onclick="printSchoolCertificate()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-5 py-2.5 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-certificate"></i> طباعة الشهادة المدرسية <span class="js-year-slash">2026/2027</span>
-                        </button>
-                        <button onclick="printSchoolCertificate('registration')" class="square-btn bg-orange-600 hover:bg-orange-700 text-white px-5 py-2.5 text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-file-signature"></i> طباعة شهادة تسجيل 2026/2027
-                        </button>
                         <button onclick="saveEditStudent()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-xs font-bold flex items-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> حفظ
                         </button>
@@ -4764,19 +4758,18 @@ window.phdr = function (title, meta, o) {
         }
 
         // ========== طباعة الشهادة المدرسية (موسّعة — باركود أعلى الجانب — بدون ختم/مربع) ==========
-        function printSchoolCertificate(type) {
+        function printSchoolCertificate(type, student) {
             const isReg = type === 'registration';
             const docTitle = isReg ? 'شهادة تسجيل' : 'شهادة مدرسية';
             if (isReg && getActiveYear() !== '2026-2027') {
                 showToast('اختر السنة الدراسية 2026-2027 أولاً');
                 return;
             }
-            const idx = parseInt(document.getElementById('editStudentIndex').value, 10);
-            if (isNaN(idx) || !studentsData[idx]) {
+            const s = student;
+            if (!s) {
                 showToast('لا توجد بيانات تلميذ للطباعة');
                 return;
             }
-            const s = studentsData[idx];
             const today = new Date().toLocaleDateString('ar-DZ');
             const safeId = String(s.id || '000000').replace(/"/g, '');
             const year = (typeof getActiveYear === 'function' ? getActiveYear() : '2026-2027');
@@ -11266,7 +11259,7 @@ window.gbInit = function () {
       saveToDB(); sfRender(); toast('تم حفظ التعديلات');
     });
   };
-  var SF_PRINT = [['cert','شهادة مدرسية'],['file','ملف التلميذ'],['n1','الإشعار الأول بالغياب'],['n2','الإشعار الثاني بالغياب'],['n3','الإشعار الثالث بالغياب'],['excuse','الإعذار']];
+  var SF_PRINT = [['cert','شهادة مدرسية'],['reg','شهادة تسجيل'],['file','ملف التلميذ'],['n1','الإشعار الأول بالغياب'],['n2','الإشعار الثاني بالغياب'],['n3','الإشعار الثالث بالغياب'],['excuse','الإعذار']];
   window.sfPrinter = function (i) {
     if (!sfFiltered[i] || typeof Swal === 'undefined') return;
     Swal.fire({ title: 'طباعة وثائق التلميذ', showConfirmButton: false, showCloseButton: true,
@@ -11276,6 +11269,7 @@ window.gbInit = function () {
   };
   window.sfForm = function (i, type) {
     var s = sfFiltered[i]; if (!s) return;
+    if (type === 'cert' || type === 'reg') { Swal.close(); printSchoolCertificate(type === 'reg' ? 'registration' : 'school', s); return; }
     var title = SF_PRINT.filter(function (p) { return p[0] === type; })[0][1];
     var par = PD().filter(function (p) { return String(p.id) === String(s.id); })[0] || {};
     var code = String(s.id || s.regNumber || '000000').replace(/[^\x20-\x7E]/g, '') || '000000', bar = '';
@@ -11284,8 +11278,7 @@ window.gbInit = function () {
     var f = function (l, v) { return '<div class="f"><small>' + l + '</small><b>' + esc(v || '—') + '</b></div>'; };
     var abs = (($('sfAbs') || {}).value || today()).split('-').reverse().join('/');
     var info = f('اللقب', s.surname) + f('الاسم', s.name) + f('رقم التعريف', s.id) + f('تاريخ الميلاد', s.birthDate) + f('مكان الميلاد', s.birthPlace) + f('الجنس', s.gender) + f('المستوى', s.level) + f('رقم الفوج', s.group) + f('رقم التسجيل', s.regNumber);
-    var text = { cert: 'يشهد مدير المؤسسة أن التلميذ(ة) المذكور(ة) أعلاه يزاول دراسته بالمؤسسة خلال السنة الدراسية الحالية. سُلّمت هذه الشهادة لاستعمالها في حدود ما يسمح به القانون.',
-      file: '', n1: 'نعلمكم أن ابنكم(ابنتكم) تغيّب(ت) عن الدراسة ابتداءً من ' + abs + '. يُرجى الاتصال بالإدارة لتبرير الغياب.',
+    var text = { file: '', n1: 'نعلمكم أن ابنكم(ابنتكم) تغيّب(ت) عن الدراسة ابتداءً من ' + abs + '. يُرجى الاتصال بالإدارة لتبرير الغياب.',
       n2: 'رغم الإشعار الأول، لا يزال ابنكم(ابنتكم) متغيّباً(ة) منذ ' + abs + '. يُرجى الحضور إلى المؤسسة في أقرب الآجال لتبرير الغياب.',
       n3: 'رغم الإشعارين السابقين، لا يزال ابنكم(ابنتكم) متغيّباً(ة) منذ ' + abs + '. هذا إشعار أخير قبل اتخاذ الإجراءات المنصوص عليها في التنظيم المعمول به.',
       excuse: 'نُعذركم بشأن غياب ابنكم(ابنتكم) المستمر منذ ' + abs + '، ونطلب منكم الحضور خلال 48 ساعة، وإلا تُطبّق الإجراءات التنظيمية الخاصة بالشطب.' }[type];
@@ -11293,7 +11286,7 @@ window.gbInit = function () {
     var w = window.open('', '_blank'); if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
     w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + title + '</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"><style>@page{size:A4;margin:12mm}body{margin:0;font-family:Cairo,sans-serif;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg{position:relative;min-height:265mm}.g{margin-top:16px}.f{margin:8px 0;font-size:14px}.f small{font-size:14px;font-weight:700;margin-left:8px}.f small:after{content:" :"}p{font-size:15px;line-height:2.2;margin-top:24px}.sg{display:flex;justify-content:space-between;margin-top:36px;font-weight:700}.qr{position:absolute;right:0;bottom:0;width:30mm}</style></head><body><div class="pg">' +
       phdr(title, [], { year: yr(), side: bar }) + '<div class="g">' + info + '</div>' + extra +
-      '<div class="sg"><span>' + (type === 'cert' || type === 'file' ? '' : 'إمضاء الولي') + '</span><span>حُرّر بـ سطاوالي في ' + today().split('-').reverse().join('/') + '<br>مدير المؤسسة</span></div>' +
+      '<div class="sg"><span>' + (type === 'file' ? '' : 'إمضاء الولي') + '</span><span>حُرّر بـ سطاوالي في ' + today().split('-').reverse().join('/') + '<br>مدير المؤسسة</span></div>' +
       (qr ? '<img class="qr" src="' + qr + '">' : '') + '</div></body></html>');
     w.document.close(); setTimeout(function () { w.focus(); w.print(); }, 700);
   };
