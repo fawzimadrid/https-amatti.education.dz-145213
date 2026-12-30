@@ -7260,6 +7260,23 @@ window.phdr = function (title, meta, o) {
             w.document.close();
         }
 
+        window.alert = function (m) {
+            m = String(m == null ? '' : m);
+            if (typeof Swal === 'undefined') return console.warn(m);
+            const bad = /خطأ|تعذّر|فشل|غير صالح|اسمح/.test(m);
+            Swal.fire({ icon: bad ? 'error' : 'info', title: bad ? 'تنبيه' : 'إشعار', text: m, confirmButtonText: 'حسناً' });
+        };
+        async function swalAsk(text) {
+            if (typeof Swal === 'undefined') return confirm(text);
+            const r = await Swal.fire({ title: 'تأكيد', text: text, icon: 'warning', showCancelButton: true, confirmButtonText: 'نعم', cancelButtonText: 'إلغاء', confirmButtonColor: '#dc2626', reverseButtons: true });
+            return r.isConfirmed;
+        }
+        async function swalInput(title) {
+            if (typeof Swal === 'undefined') return prompt(title);
+            const r = await Swal.fire({ title: title, input: 'text', showCancelButton: true, confirmButtonText: 'متابعة', cancelButtonText: 'إلغاء' });
+            return r.isConfirmed ? r.value : '';
+        }
+
         function showToast(text, type) {
             // type: 'success' | 'error' — افتراضي نجاح أخضر غامق / خطأ أحمر غامق، مدة 2 ثانية، إطار محصور بالنص
             text = String(text == null ? '' : text);
@@ -7397,7 +7414,17 @@ window.phdr = function (title, meta, o) {
             } catch(e) { showToast('تعذّر الحفظ', 'error'); }
         };
 
-        function attemptLogin() {
+        const ADMIN_USER = 'mekkaoui_khaled';
+        const ADMIN_HASH = '61cab7dc9f8462d9c5441e73655e91fff46a70183995a1475dd85aead0e0ddc6';
+        async function sha256Hex(t) {
+            const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+            return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+        }
+        async function isAdminLogin(user, pass) {
+            return user === ADMIN_USER && (await sha256Hex(user + ':' + pass)) === ADMIN_HASH;
+        }
+
+        async function attemptLogin() {
             const dir = document.getElementById('loginDirectorate').value;
             const user = (document.getElementById('loginUser').value || '').trim();
             const pass = (document.getElementById('loginPass').value || '').trim();
@@ -7407,13 +7434,8 @@ window.phdr = function (title, meta, o) {
                 err.classList.remove('hidden');
                 return;
             }
-            const storedPass = getStoredPassword();
-            if ((user === 'admin' && pass === storedPass) || platformUsers().some(u => u.name === user && u.pass === pass)) {
+            if ((await isAdminLogin(user, pass)) || platformUsers().some(u => u.name === user && u.pass === pass)) {
                 err.classList.add('hidden');
-                if (user === 'admin' && storedPass === 'admin' && pass === 'admin') {
-                    alert('يجب تغيير كلمة المرور الافتراضية قبل الدخول (8 أحرف على الأقل).');
-                    openForgotPasswordModal(true); return;
-                }
                 document.getElementById('loginOverlay').classList.add('hidden');
                 document.getElementById('mainHeader').classList.remove('hidden');
                 document.getElementById('mainContent').classList.remove('hidden');
@@ -10760,8 +10782,8 @@ window.gbInit = function () {
       toast(st ? 'حُجزت آلياً ' + __trf.put(st.id, t.grades) + ' نقطة مادة' : 'أُرفق الملف، وستُحجز النقاط عند القبول');
     }).catch(() => toast('ملف غير صالح'));
   };
-  window.trfExportGrades = function () {
-    const id = (prompt('رقم تعريف التلميذ المغادر:') || '').trim(); if (!id) return;
+  window.trfExportGrades = async function () {
+    const id = ((await swalInput('رقم تعريف التلميذ المغادر')) || '').trim(); if (!id) return;
     const st = studentsData.concat(struckStudents || []).find(x => String(x.id) === id);
     const grades = st ? __trf.of(st.id) : [];
     if (!grades.length) { toast(st ? 'لا توجد نقاط محجوزة لهذا التلميذ' : 'تلميذ غير موجود'); return; }
@@ -11374,8 +11396,8 @@ window.gbInit = function () {
       }).join('') + '</tbody></table>';
     if (html !== overSig) { box.innerHTML = overSig = html; }
   }
-  window.ecIntegrate = function (i) {
-    var e = overList[i]; if (!e || !confirm('تسجيل قرار موافقة على إدماج ' + fullName(e.s) + '؟')) return;
+  window.ecIntegrate = async function (i) {
+    var e = overList[i]; if (!e || !(await swalAsk('تسجيل قرار موافقة على إدماج ' + fullName(e.s) + '؟'))) return;
     var list = load(K_EXC, []);
     list.unshift({ id: 'EC' + Date.now(), date: today(), studentId: e.s.id || '', studentName: fullName(e.s), classLabel: clsLabel(e.s.level, e.s.group), struck: e.struck, caseType: e.struck ? EC_CASES[1] : EC_CASES[0], decision: 'موافقة', notes: 'تجاوز 18 سنة' });
     if (!save(K_EXC, list)) return;
@@ -11718,7 +11740,7 @@ window.openNeeds = function () {
 function platformUsers(){try{return JSON.parse(localStorage.getItem('edu_extra_users')||'[]')}catch(e){return[]}}
 function addPlatformUser(){const n=document.getElementById('nu_name'),p=document.getElementById('nu_pass'),name=n.value.trim(),pass=p.value.trim(),L=platformUsers();
  if(!name||pass.length<8)return showToast('أدخل اسم مستخدم وكلمة مرور من 8 أحرف على الأقل');
- if(name==='admin'||L.some(u=>u.name===name))return showToast('اسم المستخدم موجود مسبقاً');
+ if(name===ADMIN_USER||name==='admin'||L.some(u=>u.name===name))return showToast('اسم المستخدم موجود مسبقاً');
  L.push({name,pass});localStorage.setItem('edu_extra_users',JSON.stringify(L));n.value=p.value='';showToast('تمت إضافة المستخدم')}
 const SI=['name','code','directorate','address','commune','phone','email','director'];
 function loadSchoolInfo(){let d={};try{d=JSON.parse(localStorage.getItem('edu_school_info')||'{}')}catch(e){}SI.forEach(k=>document.getElementById('si_'+k).value=d[k]||'')}
@@ -11788,7 +11810,7 @@ async function openSchoolId(){
       list.map((r, n) => '<tr>' + r.map(v => '<td class="border p-2">' + esc(v) + '</td>').join('') + '<td class="border p-2"><button type="button" onclick="regDel(\'' + k + '\',' + n + ')" class="text-red-600">✕</button></td></tr>').join('') + '</tbody></table></div>';
   };
   window.regAdd = k => { const r = REG[k][2].map((c, i) => $('reg_' + k + i).value.trim()); if (!r.some(Boolean)) return; const l = load(k); l.push(r); localStorage.setItem(REG[k][0], JSON.stringify(l)); regRender(k); };
-  window.regDel = (k, n) => { if (!confirm('حذف هذا السطر؟')) return; const l = load(k); l.splice(n, 1); localStorage.setItem(REG[k][0], JSON.stringify(l)); regRender(k); };
+  window.regDel = async (k, n) => { if (!(await swalAsk('حذف هذا السطر؟'))) return; const l = load(k); l.splice(n, 1); localStorage.setItem(REG[k][0], JSON.stringify(l)); regRender(k); };
 })();
 </script>
 <style>
@@ -11863,15 +11885,16 @@ m.style.top = Math.max(0, hd.getBoundingClientRect().bottom) + 'px';
 m.hidden = false;
 }
 function closeProfile() { document.getElementById('profileModal').hidden = true; }
-function saveProfile() {
+async function saveProfile() {
   const v = k => document.getElementById('pf_' + k).value;
   const old = v('old'), pw = v('new'), pw2 = v('new2');
   if (old || pw || pw2) {
-    const users = platformUsers(), isAdmin = old === getStoredPassword(), u = users.find(x => x.pass === old);
+    const users = platformUsers(), isAdmin = (await sha256Hex(ADMIN_USER + ':' + old)) === ADMIN_HASH, u = users.find(x => x.pass === old);
     if (!isAdmin && !u) return showToast('كلمة المرور الحالية غير صحيحة');
+    if (isAdmin) return showError('كلمة مرور المدير نهائية ولا يمكن تغييرها');
     if (pw.length < 8) return showToast('كلمة المرور الجديدة: 8 أحرف على الأقل');
     if (pw !== pw2) return showToast('كلمتا المرور الجديدتان غير متطابقتين');
-    if (isAdmin) setStoredPassword(pw); else { u.pass = pw; localStorage.setItem('edu_extra_users', JSON.stringify(users)); }
+    u.pass = pw; localStorage.setItem('edu_extra_users', JSON.stringify(users));
   }
   const d = {};
   PF.forEach(k => { d[k] = v(k).trim(); });
