@@ -762,7 +762,6 @@ window.phdr = function (title, meta, o) {
         <div class="bg-white border border-slate-300 shadow-sm p-4 md:p-6 mb-6">
             
             <!-- Center Title -->
-            <style>#mainContent:has(#view-home.hidden) #homeTitle{display:none}</style>
             <div id="homeTitle" class="text-center py-3 border-b border-slate-200 mb-6 flex flex-col items-center justify-center">
                 <h1 class="font-extrabold tracking-wide" style="color:#004b87; font-size:36px; line-height:1.3;">
                     الأرضية الرقمية لوزارة التربية الوطنية
@@ -809,10 +808,7 @@ window.phdr = function (title, meta, o) {
                         <i class="fa-solid fa-clipboard-list"></i>
                         حجز احتياجات المؤسسة (أساتذة / مشرفي تربية وغيرها)
                     </button>
-                    <button onclick="navigateTo('bem-final')" class="square-btn px-4 py-2 text-xs font-bold shadow-sm transition flex items-center gap-2" style="background:#fff; border:2px solid #fca5a5; color:#991b1b;">
-                        <i class="fa-solid fa-list-check"></i>
-                        القوائم النهائية للمترشحين ش ت م
-                    </button>
+<button type="button" onclick="openFinalBemList()" class="square-btn px-4 py-2 text-xs font-bold flex items-center gap-2" style="background:#fff;border:2px solid #fca5a5;color:#991b1b"><i class="fa-solid fa-list-check"></i> القوائم النهائية للمترشحين ش ت م</button>
                 </div>
 
                 <!-- Cards Grid - فقط ملفات المستخدمين ومتابعة الإضرابات مفعّلتان -->
@@ -2561,18 +2557,6 @@ window.phdr = function (title, meta, o) {
 <div id="rmBody" class="overflow-x-auto"></div>
 </div></div>
 </div></div>
-<div id="view-bem-final" class="view-page hidden">
-  <div class="bg-white border border-slate-300 p-4">
-    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-      <h2 class="text-lg font-bold text-edu-blue">القوائم النهائية للمترشحين ش ت م</h2>
-      <div class="flex gap-2">
-        <button onclick="bemFinalPrint()" class="square-btn bg-emerald-600 text-white px-4 py-2 text-xs font-bold">طباعة القائمة</button>
-        <button onclick="navigateTo('home')" class="square-btn bg-orange-500 text-white px-4 py-2 text-xs font-bold">العودة</button>
-      </div>
-    </div>
-    <div id="bemFinalBody" class="overflow-x-auto text-xs"></div>
-  </div>
-</div>
 <div id="view-transfers" class="view-page hidden">
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
                     <div class="bg-slate-50 border border-slate-200 p-3 mb-4 flex flex-wrap justify-between items-center gap-2">
@@ -4427,28 +4411,6 @@ window.phdr = function (title, meta, o) {
             });
         }
 
-        function bemFinalRender() {
-            const esc = v => String(v || '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
-            const list = studentsData.filter(s => normalizeLevel(s.level) === 'رابعة' && s.examReg === 'مسجل')
-                .sort((a, b) => ((a.surname || '') + ' ' + (a.name || '')).localeCompare((b.surname || '') + ' ' + (b.name || ''), 'ar'));
-            const cell = v => '<td style="border:1px solid #94a3b8;padding:5px">' + esc(v) + '</td>';
-            const head = ['ر', 'رقم التعريف', 'اللقب', 'الاسم', 'تاريخ الميلاد', 'مكان الميلاد', 'الفوج']
-                .map(t => '<th style="border:1px solid #94a3b8;padding:5px">' + t + '</th>').join('');
-            document.getElementById('bemFinalBody').innerHTML = !list.length
-                ? '<p class="p-4 text-center">لا يوجد مترشحون مسجلون بعد. سجّل تلاميذ السنة الرابعة في الامتحان لتظهر أسماؤهم هنا.</p>'
-                : '<p class="mb-2 font-bold">عدد المترشحين: ' + list.length + '</p><table style="width:100%;border-collapse:collapse;text-align:right"><thead><tr>' + head + '</tr></thead><tbody>' +
-                  list.map((s, i) => '<tr>' + [i + 1, s.id, s.surname, s.name, s.birthDate, s.birthPlace, s.group].map(cell).join('') + '</tr>').join('') + '</tbody></table>';
-        }
-        function bemFinalPrint() {
-            bemFinalRender();
-            const w = window.open('', '_blank');
-            if (!w) { showToast('اسمح بالنوافذ المنبثقة للطباعة'); return; }
-            w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><style>body{font-family:serif;font-size:12px}</style></head><body>' +
-                phdr('القوائم النهائية للمترشحين ش ت م', ['السنة الدراسية: ' + getActiveYear()]) + document.getElementById('bemFinalBody').innerHTML + '</body></html>');
-            w.document.close();
-            setTimeout(() => { w.focus(); w.print(); }, 500);
-        }
-
         function navigateTo(viewId, skipLoading) {
             if (!skipLoading) {
                 showPlatformLoading(function () { navigateTo(viewId, true); });
@@ -4477,7 +4439,6 @@ window.phdr = function (title, meta, o) {
             else if (viewId === 'official-exams') { examsPage = 1; renderOfficialExams(); }
             else if (viewId === 'bem-results') { if (typeof startBemCountdown === 'function') startBemCountdown(); }
             else if (viewId === 'entry-monitor' && typeof renderEntryMonitor === 'function') renderEntryMonitor();
-            else if (viewId === 'bem-final') bemFinalRender();
             else if (viewId === 'transfers' && typeof renderTransfersList === 'function') renderTransfersList();
             else if (viewId === 'parent-notifs' && typeof pnRender === 'function') pnRender();
             else if (viewId === 'structures') { try { switchStructTab('facilities'); if (typeof loadStructuresData === 'function') loadStructuresData(); var inv = JSON.parse(localStorage.getItem('edu_structures_inv_v1')||'{}'); Object.keys(inv).forEach(function(k){ var el=document.getElementById(k); if(el) el.value=inv[k]; }); } catch(e) {} }
@@ -7801,6 +7762,7 @@ window.phdr = function (title, meta, o) {
                     <h3 class="text-base font-extrabold text-edu-blue flex items-center gap-2">
                         <i class="fa-solid fa-database"></i> حساب المؤسسة — قاعدة بيانات موحدة
                     </h3>
+<button type="button" onclick="openProfile()" class="square-btn px-3 py-1.5 text-xs font-bold bg-edu-blue text-white"><i class="fa-solid fa-id-badge"></i> بروفايلي</button>
                     <button onclick="closeAccountDBModal()" class="text-slate-500 hover:text-red-600 text-xl font-bold px-2">&times;</button>
                 </div>
                 <p class="text-xs text-slate-600 mb-5 leading-6">
@@ -10770,46 +10732,13 @@ window.gbInit = function () {
     list[idx].status = decision;
     list[idx].notes = notes;
     list[idx].decidedAt = todayISO();
-    // عند القبول: تسجيل آلي كامل في الدخول المدرسي
-    let enrolled = null;
-    if (decision === 'مقبول' && typeof studentsData !== 'undefined') enrolled = trfEnroll(list[idx]);
-    trfSave(list);
+    const enrolled = decision === 'مقبول' ? enrollTransfer(list[idx]) : null;
+        trfSave(list);
     closeTransferModal();
     renderTransfersList();
-    if (!enrolled) { toast(decision === 'مقبول' ? 'تم قبول التحويل' : 'تم رفض التحويل'); return; }
-    navigateTo('entry', true);
-    ['filterStudentLevel', 'filterStudentGroup'].forEach(k => { if ($(k)) $(k).value = ''; });
-    if ($('entrySearch')) $('entrySearch').value = enrolled.id;
-    filterStudents();
-    toast('تم تسجيل التلميذ — رقم التعريف: ' + enrolled.id + ' — الفوج: ' + enrolled.group);
+    toast(enrolled ? 'تم القبول: رقم التعريف ' + enrolled.id + ' — الفوج ' + enrolled.group : (decision === 'مقبول' ? 'تم قبول التحويل' : 'تم رفض التحويل'));
+        if (enrolled) { window.__entryTab = 'list'; navigateTo('entry'); }
   };
-  function trfEnroll(t) {
-    const full = x => ((x.surname || '') + ' ' + (x.name || '')).trim();
-    const taken = [].concat(studentsData, typeof struckStudents !== 'undefined' ? struckStudents : []);
-    const same = t.studentId && studentsData.find(x => String(x.id) === String(t.studentId) && full(x) === full(t));
-    if (same) { t.group = same.group; return same; }
-    let id = String(t.studentId || '');
-    if (!id || taken.some(x => String(x.id) === id)) {
-      let n = 1;
-      do { id = getActiveYear().slice(0, 4) + String(n++).padStart(6, '0'); } while (taken.some(x => String(x.id) === id));
-    }
-    const level = normalizeLevel(t.level || 'أولى');
-    // الفوج الأقل عدداً في نفس المستوى
-    let groups = 4;
-    try { groups = parseInt(groupsPerLevel[level], 10) || 4; } catch (e) {}
-    const count = g => studentsData.filter(x => normalizeLevel(x.level) === level && String(x.group) === String(g)).length;
-    let group = 1;
-    for (let g = 2; g <= groups; g++) if (count(g) < count(group)) group = g;
-    const stu = {
-      id: id, surname: t.surname || '', name: t.name || '', gender: t.gender || '',
-      birthDate: t.birthDate || '', birthPlace: t.birthPlace || '', level: level, group: String(group),
-      status: 'خارجي', examReg: 'غير مسجل', fromSchool: t.fromSchool || '', enrollDate: todayISO()
-    };
-    studentsData.push(stu);
-    t.studentId = id; t.group = stu.group;
-    saveToDB();
-    return stu;
-  }
   window.trfDelete = function (id) {
     const go = () => {
       trfSave(trfLoad().filter(x => String(x.id) !== String(id)));
@@ -11805,6 +11734,95 @@ async function openSchoolId(){
   window.regAdd = k => { const r = REG[k][2].map((c, i) => $('reg_' + k + i).value.trim()); if (!r.some(Boolean)) return; const l = load(k); l.push(r); localStorage.setItem(REG[k][0], JSON.stringify(l)); regRender(k); };
   window.regDel = (k, n) => { if (!confirm('حذف هذا السطر؟')) return; const l = load(k); l.splice(n, 1); localStorage.setItem(REG[k][0], JSON.stringify(l)); regRender(k); };
 })();
+</script>
+<style>
+#mainContent:has(#view-home.hidden) #homeTitle{display:none}
+@keyframes iconShake{0%,100%{transform:none}25%{transform:translateX(-6px) rotate(-10deg)}75%{transform:translateX(6px) rotate(10deg)}}
+#view-schooling:not(.hidden) .square-card .rounded-full{animation:iconShake .5s ease-in-out 2}
+#profileModal{position:fixed;left:0;right:0;bottom:0;top:0;z-index:130;background:rgba(15,23,42,.45);overflow:auto;display:flex;padding:16px}
+#profileModal[hidden]{display:none}
+.pf-shell{width:100%;margin:auto}
+.pf-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#fff;font-weight:800;font-size:22px;margin-bottom:12px}
+.pf-head span{grid-column:2}
+.pf-head button{grid-column:3;justify-self:end;font-size:30px;line-height:1;padding:0 8px}
+.pf-box{background:#fff;padding:28px;display:grid;gap:18px}
+.pf-row{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.pf-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pf-box label{font-size:13px;font-weight:700;color:#1e293b}
+.pf-box input{width:100%;margin-top:4px;padding:9px;border:1px solid #cbd5e1;color:#0f172a;background:#fff}
+.pf-actions{display:flex;justify-content:center;margin-top:18px}
+.pf-actions button{background:transparent;border:1px solid;padding:11px 40px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.pf-or{align-self:center;z-index:1;margin:0 -13px;width:26px;height:26px;flex:none;border-radius:50%;background:#fff;color:#334155;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+</style>
+<div id="profileModal" class="no-print" hidden dir="rtl"><div class="pf-shell">
+<div class="pf-head"><span>تعديل البروفايل</span><button type="button" onclick="closeProfile()" aria-label="إغلاق" style="font-size:28px">&times;</button></div>
+<div class="pf-box">
+<div class="pf-row"><label>اللقب بالعربية<input id="pf_la"></label><label>الاسم بالعربية<input id="pf_fa"></label><label>اللقب باللاتينية<input id="pf_ll" dir="ltr"></label><label>الاسم باللاتينية<input id="pf_fl" dir="ltr"></label></div>
+<label>كلمة المرور الحالية<input type="password" id="pf_old" autocomplete="current-password"></label>
+<label>كلمة المرور الجديدة<input type="password" id="pf_new" autocomplete="new-password"></label>
+<label>أعد كتابة كلمة المرور الجديدة للتأكيد<input type="password" id="pf_new2" autocomplete="new-password"></label>
+</div>
+<div class="pf-actions"><button type="button" onclick="saveProfile()" style="border-color:#22c55e"><i class="fa-solid fa-circle-check"></i> تأكيد المعلومات</button><span class="pf-or">أو</span><button type="button" onclick="closeProfile()" style="border-color:#ef4444"><i class="fa-solid fa-circle-xmark"></i> إلغاء الأمر</button></div>
+</div></div>
+<script>
+function enrollTransfer(t) {
+  const found = studentsData.find(x => (t.newId && String(x.id) === String(t.newId)) || (t.studentId && String(x.id) === String(t.studentId)));
+  if (found) return found;
+  const used = new Set(studentsData.concat(struckStudents || []).map(x => String(x.id)));
+  const prefix = (String(t.birthDate || '').match(/(19|20)\d\d/) || ['0000'])[0] + String(new Date().getFullYear());
+  let id;
+  do { id = prefix + String(Math.floor(Math.random() * 1e8)).padStart(8, '0'); } while (used.has(id));
+  const level = t.level || 'أولى';
+  let group = t.group;
+  if (!group) { // الفوج الأقل عدداً في المستوى
+    const n = {};
+    studentsData.filter(x => x.level === level).forEach(x => { n[x.group || '1'] = (n[x.group || '1'] || 0) + 1; });
+    group = Object.keys(n).sort((a, b) => n[a] - n[b])[0] || '1';
+  }
+  const st = { id: id, previousId: t.studentId || '', surname: t.surname || '', name: t.name || '', birthDate: t.birthDate || '',
+    level: level, group: group, gender: t.gender || '', status: 'خارجي', examReg: 'غير مسجل',
+    regNumber: String(studentsData.reduce((m, x) => Math.max(m, parseInt(x.regNumber, 10) || 0), 0) + 1),
+    fromSchool: t.fromSchool || '', enrollDate: new Date().toISOString().slice(0, 10) };
+  studentsData.push(st);
+  t.newId = id;
+  saveToDB();
+  return st;
+}
+function openFinalBemList() {
+  const original = window.getFilteredCandidates;
+  const list = studentsData.filter(s => String(s.level).indexOf('رابعة') !== -1 && s.examReg === 'مسجل');
+  if (!list.length) { showToast('لا يوجد مترشحون مسجلون في ش ت م بعد'); return; }
+  window.getFilteredCandidates = () => list;
+  try { printCandidatesList(); } finally { window.getFilteredCandidates = original; }
+}
+const PF = ['la', 'fa', 'll', 'fl'];
+function openProfile() {
+  closeAccountDBModal();
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem('edu_profile') || '{}'); } catch (e) {}
+  PF.forEach(k => { document.getElementById('pf_' + k).value = d[k] || ''; });
+  ['old', 'new', 'new2'].forEach(k => { document.getElementById('pf_' + k).value = ''; });
+  const m = document.getElementById('profileModal'), hd = document.getElementById('mainHeader');
+m.style.top = Math.max(0, hd.getBoundingClientRect().bottom) + 'px';
+m.hidden = false;
+}
+function closeProfile() { document.getElementById('profileModal').hidden = true; }
+function saveProfile() {
+  const v = k => document.getElementById('pf_' + k).value;
+  const old = v('old'), pw = v('new'), pw2 = v('new2');
+  if (old || pw || pw2) {
+    const users = platformUsers(), isAdmin = old === getStoredPassword(), u = users.find(x => x.pass === old);
+    if (!isAdmin && !u) return showToast('كلمة المرور الحالية غير صحيحة');
+    if (pw.length < 8) return showToast('كلمة المرور الجديدة: 8 أحرف على الأقل');
+    if (pw !== pw2) return showToast('كلمتا المرور الجديدتان غير متطابقتين');
+    if (isAdmin) setStoredPassword(pw); else { u.pass = pw; localStorage.setItem('edu_extra_users', JSON.stringify(users)); }
+  }
+  const d = {};
+  PF.forEach(k => { d[k] = v(k).trim(); });
+  localStorage.setItem('edu_profile', JSON.stringify(d));
+  closeProfile();
+  showToast('تم تأكيد المعلومات');
+}
 </script>
 </body>
 </html>
