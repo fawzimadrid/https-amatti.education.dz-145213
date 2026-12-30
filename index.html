@@ -2270,7 +2270,7 @@ window.phdr = function (title, meta, o) {
                         <button type="button" id="gbT6" onclick="gbTab(6)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-chalkboard-user text-emerald-600"></i> نسبة الحجز حسب الأستاذ</button>
                         <button type="button" id="gbT7" onclick="gbTab(7)" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-list-check text-emerald-600"></i> النقاط غير المحجوزة</button>
                     </div>
-                    <div class="bg-red-50 p-3 mb-3 text-xs font-bold text-red-800" style="border:none;border-radius:0;">
+                    <div id="gbWarn" class="bg-red-50 p-3 mb-3 text-xs font-bold text-red-800" style="border:none;border-radius:0;">
                         تنبيه: يجب حجز جميع المواد، بما فيها المعفية. عند كل تعديل لا تنسَ تأكيد الحجز لإعادة حساب معدلات المادة.
                     </div>
                     <div id="gbFilters" class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
@@ -8059,7 +8059,7 @@ window.phdr = function (title, meta, o) {
         '<td class="p-3 border text-edu-blue font-bold">' + (a.teacher ? h(a.teacher) : '<span class="text-slate-400 font-normal">غير مسند</span>') + '</td>' +
         '<td class="p-3 border text-center">' + (i >= 0 ? '<button onclick="toggleResponsible(' + i + ')" class="square-btn px-2 py-1 text-xs font-bold ' + (r ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600') + '">' + (r ? (h(a.responsible || a.teacher) || 'مفعّل') : 'تفعيل') + '</button>' : '—') + '</td>' +
         '<td class="p-3 border font-mono text-center">' + (a.year || S.year) + '</td><td class="p-3 border text-center">' +
-        (i >= 0 ? '<button onclick="removeAssignment(' + i + ')" class="square-btn bg-red-500 text-white px-2 py-1 text-xs"><i class="fa-solid fa-trash-can"></i></button>' : '<button onclick="openAssignModal()" class="square-btn bg-edu-blue text-white px-2 py-1 text-xs"><i class="fa-solid fa-plus"></i> إسناد</button>') + '</td>';
+        (i >= 0 ? asOps(i) : '<button onclick="openAssignModal()" class="square-btn bg-edu-blue text-white px-2 py-1 text-xs"><i class="fa-solid fa-plus"></i> إسناد</button>') + '</td>';
       tbody.appendChild(tr);
     });
   };
@@ -8539,7 +8539,7 @@ window.gbInit = function () {
         saveToDB();
         if (shown) {
           setSel($('gbTerm'), shown.term); setSel($('gbSubject'), shown.subj); setSel($('gbLevel'), normalizeLevel(shown.st.level));
-          fillGroups('gbGroup', $('gbLevel').value, false); $('gbGroup').value = String(shown.st.group); if (gbT !== 1) gbTab(1);
+          fillGroups('gbGroup', $('gbLevel').value, false); $('gbGroup').value = String(shown.st.group); asLeave(); if (gbT !== 1) gbTab(1);
           gbRender(); const b = $('gbAuto'); if (b) b.textContent = '✓ تم الحفظ تلقائياً';
           toast('تم استيراد نقاط ' + upd + ' تلميذ وحُفظت تلقائياً — ' + shown.term + ' / ' + shown.subj);
         } else toast(rowsSeen ? 'لم تُطابق أي أسطر مع قائمة التلاميذ — تحقق من «رقم التعريف»' : 'لم يتم العثور على جدول النقاط في الملف');
@@ -11823,6 +11823,79 @@ function saveProfile() {
   closeProfile();
   showToast('تم تأكيد المعلومات');
 }
+</script>
+<style>
+.as-ops{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.as-ops button{color:#fff;padding:6px 16px;font-size:12px;font-weight:700}
+.as-ops span{z-index:1;margin:0 -10px;width:20px;height:20px;flex:none;border-radius:50%;background:#fff;border:1px solid #cbd5e1;color:#334155;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#view-grade-booking.as-mode :is(#gbP1,#gbP2,#gbP3,#gbP4,#gbP5,#gbP6,#gbP7,#gbFilters,#gbWarn){display:none!important}
+#view-grade-booking:not(.as-mode) #gbAssignHost{display:none}
+</style>
+<script>
+function asOps(i) {
+  return '<div class="as-ops"><button type="button" onclick="editAssignment(' + i + ')" style="background:#059669"><i class="fa-solid fa-pen"></i> تعديل</button><span>أو</span><button type="button" onclick="removeAssignment(' + i + ')" style="background:#dc2626"><i class="fa-solid fa-ban"></i> إلغاء الإسناد</button></div>';
+}
+function asLeave() {
+  document.getElementById('view-grade-booking').classList.remove('as-mode');
+  ['tabAssignMain', 'tabAssignExempt'].forEach(id => document.getElementById(id).classList.remove('active-tab'));
+}
+(function () {
+  let editIdx = null;
+  const open0 = window.openAssignModal;
+  window.openAssignModal = function () { editIdx = null; open0(); };
+  window.editAssignment = function (i) {
+    const a = assignmentsData[i];
+    window.openAssignModal();
+    editIdx = i;
+    const t = document.getElementById('assignTeacherSelect');
+    const o = [...t.options].find(x => { const p = x.value.split('|'); return p[1] === a.teacher && p[2] === a.subject; });
+    if (o) t.value = o.value;
+    document.getElementById('assignGroupSelect').value = a.level + '-' + a.group;
+  };
+  const save0 = window.saveAssignment;
+  window.saveAssignment = function () {
+    if (editIdx === null) return save0();
+    const t = document.getElementById('assignTeacherSelect').value, g = document.getElementById('assignGroupSelect').value;
+    if (!t || !g) return showToast('يرجى اختيار الأستاذ والفوج');
+    const [id, teacher, subject] = t.split('|'), [level, group] = g.split('-'), old = assignmentsData[editIdx];
+    const next = Object.assign({}, old, { level, group, subject, teacher, responsible: teacher, teacherId: id });
+    const clash = assignmentsData.some((x, k) => k !== editIdx && x.year === next.year && x.level === level && String(x.group) === group && x.subject === subject);
+    if (clash) return showToast('هذه المادة مسندة مسبقاً في هذا الفوج');
+    assignmentsData[editIdx] = next;
+    editIdx = null;
+    saveToDB(); renderAssignSubjectsTable(); closeAssignModal(); showToast('تم تعديل الإسناد');
+  };
+
+  // الإسناد ثم الإعفاءات كأول تبويبين في حجز النقاط
+  const view = document.getElementById('view-grade-booking');
+  const bar = document.getElementById('gbT1').parentElement;
+  const src = document.getElementById('view-assign-subjects');
+  const tabs = [document.getElementById('tabAssignMain'), document.getElementById('tabAssignExempt')];
+  const oldBar = tabs[0].parentElement;
+  bar.prepend(...tabs);
+  oldBar.remove();
+  const host = document.createElement('div');
+  host.id = 'gbAssignHost';
+  host.append(...src.childNodes);
+  bar.after(host);
+  function asEnter(tab) {
+    view.classList.add('as-mode');
+    bar.querySelectorAll('[id^="gbT"]').forEach(b => b.classList.remove('active-tab'));
+    switchAssignTab(tab);
+  }
+  tabs[0].onclick = () => asEnter('assign');
+  tabs[1].onclick = () => asEnter('exempt');
+  bar.addEventListener('click', e => { if (e.target.closest('[id^="gbT"]')) asLeave(); }, true);
+  new MutationObserver(() => {
+    if (view.classList.contains('as-mode')) bar.querySelectorAll('[id^="gbT"].active-tab').forEach(b => b.classList.remove('active-tab'));
+  }).observe(bar, { subtree: true, attributeFilter: ['class'] });
+  const nav0 = window.navigateTo;
+  window.navigateTo = function (v, skip) {
+    if (v === 'assign-subjects') v = 'grade-booking';
+    nav0(v, skip);
+    if (v === 'grade-booking') asEnter('assign');
+  };
+})();
 </script>
 </body>
 </html>
