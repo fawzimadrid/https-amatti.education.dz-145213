@@ -2576,6 +2576,7 @@ window.phdr = function (title, meta, o) {
                             <i class="fa-solid fa-rotate"></i> تحديث القائمة
                         </button>
                         <p class="text-[11px] text-slate-600 w-full">قائمة دورية يومية لطلبات التحويل الواردة — اضغط على التلميذ لقبول أو رفض الطلب مع إدخال ملاحظات.</p>
+<button type="button" onclick="trfExportGrades()" class="square-btn bg-edu-blue text-white px-3 py-2 text-xs font-bold">تصدير ملف نقاط تلميذ مغادر</button>
                     </div>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4" id="trfStats"></div>
                     <div class="overflow-x-auto border border-slate-200">
@@ -7409,6 +7410,10 @@ window.phdr = function (title, meta, o) {
             const storedPass = getStoredPassword();
             if ((user === 'admin' && pass === storedPass) || platformUsers().some(u => u.name === user && u.pass === pass)) {
                 err.classList.add('hidden');
+                if (user === 'admin' && storedPass === 'admin' && pass === 'admin') {
+                    alert('يجب تغيير كلمة المرور الافتراضية قبل الدخول (8 أحرف على الأقل).');
+                    openForgotPasswordModal(true); return;
+                }
                 document.getElementById('loginOverlay').classList.add('hidden');
                 document.getElementById('mainHeader').classList.remove('hidden');
                 document.getElementById('mainContent').classList.remove('hidden');
@@ -7429,21 +7434,26 @@ window.phdr = function (title, meta, o) {
             }
         }
 
-        function openForgotPasswordModal() {
+        function openForgotPasswordModal(firstTime) {
+            if (firstTime !== true) { alert('لا يمكن تغيير كلمة المرور من شاشة الدخول. اتصل بمسؤول المنصة، أو غيّرها من الملف الشخصي بعد الدخول.'); return; }
+            window.__firstPwd = true;
+            document.getElementById('form_resetPwd').noValidate = true;
             document.getElementById('newPasswordInput').value = '';
             document.getElementById('confirmPasswordInput').value = '';
             document.getElementById('forgotPassError').classList.add('hidden');
             document.getElementById('forgotPasswordOverlay').classList.remove('hidden');
         }
         function closeForgotPasswordModal() {
+            window.__firstPwd = false;
             document.getElementById('forgotPasswordOverlay').classList.add('hidden');
         }
         function confirmPasswordChange() {
             const np = (document.getElementById('newPasswordInput').value || '').trim();
             const cp = (document.getElementById('confirmPasswordInput').value || '').trim();
             const err = document.getElementById('forgotPassError');
-            if (!np || np.length < 4) {
-                err.textContent = 'كلمة المرور يجب أن تكون 4 أحرف على الأقل';
+            if (!window.__firstPwd) return;
+            if (np.length < 8 || np === 'admin') {
+                err.textContent = 'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
                 err.classList.remove('hidden');
                 return;
             }
@@ -8496,12 +8506,12 @@ window.gbInit = function () {
     let raw = toAsciiDigits(el.value).replace(',', '.').replace(/[^0-9.]/g, ''); const p = raw.split('.'); if (p.length > 2) raw = p[0] + '.' + p.slice(1).join('');
     let v = (raw === '' || raw === '.') ? '' : parseFloat(raw); if (v !== '' && v > 20) { v = 20; raw = '20'; }
     if (el.value !== raw) el.value = raw;
-    const e = entry(el); e[el.dataset.f] = v; const m = avg(e), c = el.closest('tr').querySelector('[data-m]');
+    const e = entry(el); if (e.src) { el.value = f2(num(e[el.dataset.f])); toast('نقاط محجوزة من المؤسسة السابقة'); return; } e[el.dataset.f] = v; const m = avg(e), c = el.closest('tr').querySelector('[data-m]');
     c.textContent = f2(m); c.className = 'border p-2 text-center font-bold ' + (m !== '' && m < 10 ? 'text-red-600' : 'text-emerald-700');
     autoSave();
   };
   window.gbFmt = function (el) { el.value = f2(num(el.value)); };
-  window.gbMent = function (el) { entry(el).t = el.value; autoSave(); };
+  window.gbMent = function (el) { if (entry(el).src) { el.value = entry(el).t || ''; return; } entry(el).t = el.value; autoSave(); };
 
   /* استيراد النقاط (مُصلَح): يقرأ الترويسة، يطابق التلاميذ، ويعرض الفوج المستورد فوراً */
   const setSel = (el, v) => { if (![...el.options].some(o => o.value === v)) el.add(new Option(v, v)); el.value = v; };
@@ -8531,6 +8541,7 @@ window.gbInit = function () {
             cur = hi + 1 + ri; if (!r.some(c => String(c).trim())) return; rowsSeen++;
             const st = (ci >= 0 && byId.get(sid(r[ci]))) || (cs >= 0 && cn >= 0 && byName.get(nz(r[cs] + r[cn]))); if (!st) return;
             const k = gk(term, subj, st.id), en = gradesData[k] = gradesData[k] || { c: '', h: '', e: '' };
+            if (en.src) return;
             if (cc >= 0) en.c = n(cc); if (ch >= 0) en.h = n(ch); if (ce >= 0) en.e = n(ce);
             if (cm >= 0) en.t = String(r[cm] || '').trim();
             upd++; if (!shown) shown = { term, subj, st };
@@ -8739,6 +8750,29 @@ window.gbInit = function () {
     [typeof studentsData !== 'undefined' ? studentsData : [], typeof parentsData !== 'undefined' ? parentsData : []].forEach(l => l.forEach(x => { if (String(x.id) === a) x.id = b; }));
     if (typeof absencesList !== 'undefined') absencesList.forEach(x => { if (String(x.studentId) === a) x.studentId = b; });
     window.saveToDB();
+  };
+  window.__trf = {
+    put: (id, list) => {
+      let n = 0;
+      (list || []).forEach(g => {
+        const ok = v => { v = num(v); return v !== '' && v >= 0 && v <= 20 ? v : ''; };
+        if (!(typeof ALL_TERMS !== 'undefined' ? ALL_TERMS : TERMS).includes(g.term) || !CURRICULUM_SUBJECTS.includes(g.subject)) return;
+        const e = { c: ok(g.c), h: ok(g.h), e: ok(g.e), t: String(g.t || '').replace(/[<>"&]/g, ''), src: 'prev' };
+        if (e.c === '' && e.h === '' && e.e === '') return;
+        gradesData[gk(g.term, g.subject, id)] = e; n++;
+      });
+      if (n) window.saveToDB();
+      return n;
+    },
+    of: id => {
+      const out = [];
+      (typeof ALL_TERMS !== 'undefined' ? ALL_TERMS : TERMS).forEach(term => CURRICULUM_SUBJECTS.forEach(subject => {
+        const e = gradesData[gk(term, subject, id)];
+        if (e) out.push({ term, subject, c: e.c, h: e.h, e: e.e, t: e.t || '' });
+      }));
+      return out;
+    },
+    locked: id => !!(gradesData[gk($('gbTerm').value, $('gbSubject').value, id)] || {}).src
   };
   window.__rm = {
   students: () => studentsData,
@@ -10711,8 +10745,29 @@ window.gbInit = function () {
     }
     if ($('trfDecision')) $('trfDecision').value = (t.status === 'مرفوض' ? 'مرفوض' : 'مقبول');
     if ($('trfNotes')) $('trfNotes').value = t.notes || '';
+    if (info) info.insertAdjacentHTML('beforeend', '<label style="display:block;margin-top:8px;font-weight:700">ملف نقاط المؤسسة السابقة (' + (t.grades ? 'مرفق ✓' : 'غير مرفق') + ')<input type="file" accept=".json" onchange="trfAttach(this)" style="display:block"></label>');
     const m = $('transferDecisionModal');
     if (m) m.classList.remove('hidden');
+  };
+  window.trfAttach = function (input) {
+    const file = input.files[0]; if (!file) return;
+    file.text().then(txt => {
+      const d = JSON.parse(txt), list = trfLoad(), t = list.find(x => String(x.id) === String(_trfCurrentId));
+      const same = k => String(d[k] || '').trim() === String((t || {})[k] || '').trim();
+      if (!t || !Array.isArray(d.grades) || !same('surname') || !same('name') || !same('birthDate')) { toast('الملف لا يخص هذا التلميذ'); input.value = ''; return; }
+      t.grades = d.grades; trfSave(list);
+      const st = t.status === 'مقبول' && studentsData.find(x => String(x.id) === String(t.newId || t.studentId));
+      toast(st ? 'حُجزت آلياً ' + __trf.put(st.id, t.grades) + ' نقطة مادة' : 'أُرفق الملف، وستُحجز النقاط عند القبول');
+    }).catch(() => toast('ملف غير صالح'));
+  };
+  window.trfExportGrades = function () {
+    const id = (prompt('رقم تعريف التلميذ المغادر:') || '').trim(); if (!id) return;
+    const st = studentsData.concat(struckStudents || []).find(x => String(x.id) === id);
+    const grades = st ? __trf.of(st.id) : [];
+    if (!grades.length) { toast(st ? 'لا توجد نقاط محجوزة لهذا التلميذ' : 'تلميذ غير موجود'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ surname: st.surname, name: st.name, birthDate: st.birthDate, grades })], { type: 'application/json' }));
+    a.download = 'نقاط_' + id + '.json'; a.click();
   };
   window.closeTransferModal = function () {
     _trfCurrentId = null;
@@ -10733,10 +10788,11 @@ window.gbInit = function () {
     list[idx].notes = notes;
     list[idx].decidedAt = todayISO();
     const enrolled = decision === 'مقبول' ? enrollTransfer(list[idx]) : null;
+    const booked = enrolled ? __trf.put(enrolled.id, list[idx].grades) : 0;
         trfSave(list);
     closeTransferModal();
     renderTransfersList();
-    toast(enrolled ? 'تم القبول: رقم التعريف ' + enrolled.id + ' — الفوج ' + enrolled.group : (decision === 'مقبول' ? 'تم قبول التحويل' : 'تم رفض التحويل'));
+    toast(enrolled ? 'تم القبول: رقم التعريف ' + enrolled.id + ' — الفوج ' + enrolled.group + (booked ? ' — حُجزت آلياً ' + booked + ' نقطة مادة' : ' — لم تصل نقاط المؤسسة السابقة') : (decision === 'مقبول' ? 'تم قبول التحويل' : 'تم رفض التحويل'));
         if (enrolled) { window.__entryTab = 'list'; navigateTo('entry'); }
   };
   window.trfDelete = function (id) {
@@ -11894,111 +11950,6 @@ function asLeave() {
     if (v === 'assign-subjects') v = 'grade-booking';
     nav0(v, skip);
     if (v === 'grade-booking') asEnter('assign');
-  };
-})();
-</script>
-<script>
-/* ===== حجز نقاط التلاميذ المحوَّلين آلياً (نقاط المؤسسة السابقة) ===== */
-(function () {
-  // نقاط تجريبية لطلبات المحاكاة فقط. اجعلها false عند العمل ببيانات حقيقية.
-  const DEMO_GRADES = true;
-  const KEY = 'edu_transfers_v1', FIELDS = ['c', 'h', 'e'];
-  const $ = id => document.getElementById(id);
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
-  const norm = v => String(v || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/\s+/g, '');
-  const mark = v => { const x = parseFloat(toAsciiDigits(String(v)).replace(',', '.')); return x >= 0 && x <= 20 ? x : ''; };
-
-  function demoGrades(t) {
-    let n = 0; for (const c of String(t.id)) n = (n * 31 + c.charCodeAt(0)) % 100003;
-    const next = () => { n = (n * 137 + 29) % 100003; return 8 + (n % 37) / 4; }; // بين 8 و17
-    const g = {};
-    getOpenTerms().forEach(term => { g[term] = {}; CURRICULUM_SUBJECTS.forEach(s => { g[term][s] = { c: next(), h: next(), e: next() }; }); });
-    return g;
-  }
-
-  // يحجز نقاط الطلب للتلميذ. overwrite=false: لا يغيّر أي نقطة محجوزة من قبل
-  function book(t, st, overwrite) {
-    if (!t.grades && DEMO_GRADES) { t.grades = demoGrades(t); t.gradesDemo = true; }
-    if (!t.grades || !window.gradesData) return 0;
-    let count = 0;
-    getOpenTerms().forEach(term => CURRICULUM_SUBJECTS.forEach(s => {
-      const src = (t.grades[term] || {})[s]; if (!src) return;
-      const k = getActiveYear() + '|' + term + '|' + s + '|' + st.id;
-      const dst = window.gradesData[k] || { c: '', h: '', e: '' };
-      FIELDS.forEach(f => {
-        if (src[f] === '' || src[f] == null) return;
-        if (!overwrite && dst[f] !== '' && dst[f] != null) return;
-        dst[f] = src[f]; count++;
-      });
-      window.gradesData[k] = dst;
-    }));
-    return count;
-  }
-
-  const enroll0 = window.enrollTransfer;
-  window.enrollTransfer = function (t) {
-    const st = enroll0(t);
-    if (st) { t.newId = st.id; if (book(t, st, !!t.gradesImported)) saveToDB(); }
-    return st;
-  };
-
-  // التلاميذ المقبولون من قبل
-  function backfill() {
-    if (!window._dbLoaded) return;
-    const list = load(); let n = 0;
-    list.forEach(t => {
-      if (t.status !== 'مقبول') return;
-      const st = studentsData.find(x => String(x.id) === String(t.newId || t.studentId));
-      if (st) n += book(t, st, false);
-    });
-    if (n) { localStorage.setItem(KEY, JSON.stringify(list)); saveToDB(); }
-  }
-  setTimeout(backfill, 1500);
-  const nav = window.navigateTo;
-  window.navigateTo = function (v, skip) { backfill(); return nav(v, skip); };
-
-  /* كشف نقاط المؤسسة السابقة (Excel) داخل نافذة القرار */
-  const HEAD = ['الفصل', 'المادة', 'التقويم المستمر', 'الفروض', 'الاختبار'];
-  const box = document.createElement('div');
-  box.className = 'mb-4 text-xs';
-  box.innerHTML = '<label class="block font-bold mb-1">كشف نقاط المؤسسة السابقة (Excel)</label>' +
-    '<input type="file" id="trfGradesFile" accept=".xlsx,.xls,.csv" class="w-full border border-slate-300 p-2 bg-white">' +
-    '<button type="button" id="trfGradesTpl" class="mt-1 underline text-emerald-700 font-bold">تحميل نموذج الكشف</button>';
-  $('trfNotes').parentElement.before(box);
-
-  let currentId = null;
-  const open0 = window.openTransferModal;
-  window.openTransferModal = function (id) { currentId = id; $('trfGradesFile').value = ''; open0(id); };
-
-  $('trfGradesTpl').onclick = () => {
-    const rows = [HEAD];
-    getOpenTerms().forEach(t => CURRICULUM_SUBJECTS.forEach(s => rows.push([t, s, '', '', ''])));
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'النقاط');
-    XLSX.writeFile(wb, 'نموذج_كشف_النقاط.xlsx');
-  };
-
-  $('trfGradesFile').onchange = async ev => {
-    const file = ev.target.files[0], id = currentId; if (!file) return;
-    try {
-      const wb = XLSX.read(new Uint8Array(await file.arrayBuffer()), { type: 'array' });
-      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
-      const grades = {}; let n = 0;
-      rows.forEach(r => {
-        const term = getOpenTerms().find(x => norm(x) === norm(r[0]));
-        const sub = CURRICULUM_SUBJECTS.find(x => norm(x) === norm(r[1]));
-        const g = { c: mark(r[2]), h: mark(r[3]), e: mark(r[4]) };
-        if (!term || !sub || FIELDS.every(f => g[f] === '')) return;
-        (grades[term] = grades[term] || {})[sub] = g; n++;
-      });
-      if (!n) return showToast('لم يتم العثور على نقاط في الملف — استعمل النموذج');
-      const list = load(), t = list.find(x => String(x.id) === String(id)); if (!t) return;
-      t.grades = grades; t.gradesImported = true; delete t.gradesDemo;
-      const st = t.status === 'مقبول' && studentsData.find(x => String(x.id) === String(t.newId || t.studentId));
-      if (st && book(t, st, true)) saveToDB();
-      localStorage.setItem(KEY, JSON.stringify(list));
-      showToast(st ? 'تم حجز نقاط ' + n + ' سطر من الكشف' : 'تم إرفاق الكشف، وتُحجز النقاط عند قبول التحويل');
-    } catch (e) { console.error(e); showToast('تعذّر قراءة الملف'); }
   };
 })();
 </script>
