@@ -1076,7 +1076,7 @@ window.phdr = function (title, meta, o) {
                         <h2 class="text-lg md:text-xl font-bold text-edu-blue flex items-center gap-2">
                             <i class="fa-solid fa-graduation-cap"></i> فضاء التمدرس
                         </h2>
-                        <p class="text-xs text-slate-600 mt-2 border-t border-slate-200 pt-2">الأيقونات المفعّلة: الدخول المدرسي · إسناد المواد · التمدرس بالأرقام · المواظبة · الامتحانات · تسيير النقاط</p>
+                        <p class="text-xs text-slate-600 mt-2 border-t border-slate-200 pt-2">الأيقونات المفعّلة: الدخول المدرسي · متابعة البرامج · التمدرس بالأرقام · المواظبة · الامتحانات · تسيير النقاط</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
@@ -1099,16 +1099,16 @@ window.phdr = function (title, meta, o) {
                             </div>
                         </div>
 
-                        <!-- إسناد المواد - مفعّلة -->
+                        <!-- متابعة البرامج -->
                         <div class="square-card bg-white p-4 flex flex-col justify-between h-44 shadow-sm hover:shadow-md">
                             <div class="flex justify-between items-start">
-                                <h3 class="font-bold text-slate-800 text-base">إسناد المواد</h3>
+                                <h3 class="font-bold text-slate-800 text-base">متابعة البرامج</h3>
                                 <div class="w-12 h-12 rounded-full bg-edu-blue text-white flex items-center justify-center text-xl shadow">
-                                    <i class="fa-solid fa-book-open-reader"></i>
+                                    <i class="fa-solid fa-list-check"></i>
                                 </div>
                             </div>
                             <div class="mt-auto">
-                                <button onclick="triggerAction('assign-subjects')" class="square-btn w-auto px-6 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white font-bold text-xs shadow transition flex items-center gap-1">
+                                <button onclick="triggerAction('program-follow')" class="square-btn w-auto px-6 py-1.5 bg-edu-blue hover:bg-edu-darkblue text-white font-bold text-xs shadow transition flex items-center gap-1">
                                     <i class="fa-solid fa-right-to-bracket"></i> الدخول
                                 </button>
                             </div>
@@ -1838,7 +1838,7 @@ window.phdr = function (title, meta, o) {
                                 <tr class="bg-slate-100 border-b-2 border-slate-300 text-slate-800">
                                     <th class="p-3 border border-slate-200 font-extrabold min-w-[80px]">المستوى</th>
                                     <th class="p-3 border border-slate-200 font-extrabold min-w-[70px]">رقم الفوج</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[100px]">رقم التعريف</th>
+                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[100px]">رقم التعريف</th><th class="p-3 border border-slate-200 font-extrabold">رقم التسجيل</th>
                                     <th class="p-3 border border-slate-200 font-extrabold min-w-[90px]">اللقب</th>
                                     <th class="p-3 border border-slate-200 font-extrabold min-w-[90px]">الاسم</th>
                                     <th class="p-3 border border-slate-200 font-extrabold min-w-[60px]">الجنس</th>
@@ -1881,7 +1881,17 @@ window.phdr = function (title, meta, o) {
                 </div>
             </div>
 
-            <!-- 9. إسناد المواد -->
+            <div id="view-program-follow" class="view-page hidden">
+<div class="bg-white border border-slate-200 p-3 mb-3 flex flex-wrap justify-between items-center gap-2">
+<h2 class="text-lg font-bold text-edu-blue"><i class="fa-solid fa-list-check"></i> متابعة البرامج</h2>
+<button onclick="navigateTo('schooling')" class="square-btn px-4 py-1.5 text-xs font-bold bg-slate-200 text-slate-800">رجوع</button></div>
+<div class="flex flex-wrap gap-2 mb-3">
+<button data-pf="progress" class="square-btn px-4 py-1.5 text-xs font-bold border">تقدم البرامج</button><button data-pf="late" class="square-btn px-4 py-1.5 text-xs font-bold border">المواد المتأخرة</button><button data-pf="summary" class="square-btn px-4 py-1.5 text-xs font-bold border">حصيلة المواد</button><button data-pf="other" class="square-btn px-4 py-1.5 text-xs font-bold border">أنشطة أخرى</button>
+<button id="pfSync" class="square-btn px-4 py-1.5 text-xs font-bold bg-emerald-600 text-white">جلب من إسناد المواد</button><button id="pfAdd" class="square-btn px-4 py-1.5 text-xs font-bold bg-edu-blue text-white">إضافة سطر</button><button id="pfPrint" class="square-btn px-4 py-1.5 text-xs font-bold bg-slate-700 text-white">طباعة</button></div>
+<div id="pfBody" class="bg-white border border-slate-200 p-2 overflow-x-auto"></div>
+</div>
+
+<!-- 9. إسناد المواد -->
             <div id="view-assign-subjects" class="view-page hidden">
                 <div class="bg-white border border-slate-300 p-4 md:p-6">
                     <div class="bg-slate-50 border border-slate-200 p-3 mb-4">
@@ -4860,7 +4870,7 @@ window.phdr = function (title, meta, o) {
             const pageData = sorted.slice(startIndex, endIndex);
 
             if (total === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="text-center p-6 text-slate-500">لا توجد بيانات. استورد التلاميذ أولاً من الدخول المدرسي.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="text-center p-6 text-slate-500">لا توجد بيانات. استورد التلاميذ أولاً من الدخول المدرسي.</td></tr>`;
             } else {
                 const frag = document.createDocumentFragment();
                 pageData.forEach(s => {
@@ -4869,7 +4879,7 @@ window.phdr = function (title, meta, o) {
                     tr.innerHTML = `
                         <td class="p-3 border font-bold text-blue-900">${s.level || ''}</td>
                         <td class="p-3 border font-mono text-center font-bold">${s.group || ''}</td>
-                        <td class="p-3 border font-mono text-slate-700">${s.id || ''}</td>
+                        <td class="p-3 border font-mono text-slate-700">${s.id || ''}</td><td class="p-3 border font-mono text-center font-bold">${s.regLock || ''}</td>
                         <td class="p-3 border font-semibold">${s.surname || ''}</td>
                         <td class="p-3 border">${s.name || ''}</td>
                         <td class="p-3 border">${s.gender || ''}</td>
@@ -4958,24 +4968,34 @@ window.phdr = function (title, meta, o) {
             closeGroupsModal();
         }
 
-        function confirmRegistrationNumbers() {
-            if (studentsData.length === 0) {
-                showToast('لا توجد بيانات لتأكيد أرقام التسجيل');
-                return;
-            }
-            // Assign final registration numbers if needed (example: keep id as final)
-            studentsData.forEach((s, i) => {
-                if (!s.regConfirmed) {
-                    s.regConfirmed = true;
-                    s.finalReg = s.id; // or generate sequential
-                }
-            });
-            saveToDB();
-            showToast('تم تأكيد أرقام التسجيل النهائية لجميع التلاميذ');
-            renderOctoberStatusTable();
-        }
+        function lockRegNumbers() {
+let reg = {}; try { reg = JSON.parse(localStorage.getItem('edu_reg_registry') || '{}'); } catch (e) {}
+studentsData.forEach(s => {
+const k = String(s.id || '');
+const v = s.regLock || (k && reg[k]);
+if (v) { s.regLock = s.regNumber = String(v); if (k) reg[k] = String(v); }
+});
+try { localStorage.setItem('edu_reg_registry', JSON.stringify(reg)); } catch (e) {}
+return reg;
+}
+function confirmRegistrationNumbers() {
+if (studentsData.length === 0) { showToast('لا توجد بيانات لتأكيد أرقام التسجيل'); return; }
+const reg = lockRegNumbers(), used = new Set(Object.values(reg));
+let max = Math.max(0, ...Object.values(reg).concat(studentsData.map(s => s.regNumber)).map(v => parseInt(v, 10) || 0));
+const list = studentsData.filter(s => !s.regLock).sort((a, b) =>
+String(a.level || '').localeCompare(String(b.level || ''), 'ar') || (a.group || 0) - (b.group || 0) || String(a.surname || '').localeCompare(String(b.surname || ''), 'ar'));
+list.forEach(s => {
+let v = String(s.regNumber || '').trim();
+if (!v || used.has(v)) v = String(++max);
+used.add(v); s.regLock = s.regNumber = v;
+});
+lockRegNumbers();
+saveToDB();
+renderOctoberStatusTable();
+showToast(list.length ? 'تم تأكيد وتثبيت ' + list.length + ' رقم تسجيل' : 'أرقام التسجيل مثبتة مسبقاً');
+}
 
-        // ========== ASSIGN SUBJECTS ==========
+// ========== ASSIGN SUBJECTS ==========
         function formatGroupLabel(level, group) {
             if (!level) return group || '';
             return `${level} متوسط ${group || ''}`.trim();
@@ -11305,7 +11325,7 @@ window.gbInit = function () {
     var F = [['id','رقم التعريف'],['surname','اللقب'],['name','الاسم'],['gender','الجنس'],['birthDate','تاريخ الميلاد'],['birthPlace','مكان الميلاد'],['address','العنوان'],['level','المستوى'],['group','رقم الفوج'],['regNumber','رقم التسجيل']];
     Swal.fire({ title: 'تعديل بيانات التلميذ', width: 640, showCancelButton: true, confirmButtonText: 'حفظ', cancelButtonText: 'إلغاء',
       html: '<div dir="rtl" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:right;font-size:12px">' +
-        F.map(function (f) { return '<label>' + f[1] + '<input id="se_' + f[0] + '" value="' + esc(s[f[0]] || '') + '" style="width:100%;border:1px solid #cbd5e1;padding:6px"></label>'; }).join('') +
+        F.map(function (f) { return '<label>' + f[1] + '<input id="se_' + f[0] + '" value="' + esc(s[f[0]] || '') + '"' + (f[0] === 'regNumber' && s.regLock ? ' readonly title="رقم مثبت"' : '') + ' style="width:100%;border:1px solid #cbd5e1;padding:6px"></label>'; }).join('') +
         '<label>الصورة<input id="se_photo" type="file" accept="image/*" style="width:100%"></label></div>',
       preConfirm: function () {
         var v = {}; F.forEach(function (f) { v[f[0]] = $('se_' + f[0]).value.trim(); });
@@ -11974,6 +11994,69 @@ function asLeave() {
     nav0(v, skip);
     if (v === 'grade-booking') asEnter('assign');
   };
+})();
+</script>
+<script>
+(function () {
+// تثبيت أرقام التسجيل عند كل حفظ
+const save0 = window.saveToDB;
+window.saveToDB = function () { lockRegNumbers(); return save0.apply(this, arguments); };
+
+// خط المنصة في كل الطباعة
+const CSS = '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>body,body *:not(i):not([class*="fa-"]){font-family:Cairo,sans-serif!important}</style>';
+const open0 = window.open.bind(window);
+window.open = function () {
+const w = open0.apply(null, arguments);
+if (!w || arguments[0]) return w;
+const d = w.document, close0 = d.close.bind(d), print0 = w.print.bind(w);
+d.close = function () { d.write(CSS); close0(); };
+w.print = function () { (d.fonts ? d.fonts.ready : Promise.resolve()).then(print0); };
+return w;
+};
+document.head.insertAdjacentHTML('beforeend', '<style>@media print{body,body *:not(i):not([class*="fa-"]){font-family:Cairo,sans-serif!important}}</style>');
+
+// متابعة البرامج
+const KEY = 'edu_program_follow', box = document.getElementById('pfBody');
+let rows = [], tab = 'progress';
+try { rows = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) { showToast('تعذر الحفظ'); } };
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pct = r => +r.plan ? Math.min(100, Math.round((+r.done || 0) * 100 / +r.plan)) : 0;
+const table = (heads, body) => '<table class="w-full text-center border"><tr class="bg-slate-100">' + heads.map(x => '<th class="border p-2">' + x + '</th>').join('') + '</tr>' + (body || '<tr><td class="p-4" colspan="' + heads.length + '">لا توجد بيانات. اضغط «جلب من إسناد المواد» أو «إضافة سطر».</td></tr>') + '</table>';
+const inp = (i, f, v) => '<td class="border p-1"><input data-i="' + i + '" data-f="' + f + '" value="' + esc(v) + '" class="w-full border p-1 text-center"' + (f === 'plan' || f === 'done' || f === 'due' ? ' type="number" min="0"' : '') + '></td>';
+function render() {
+document.querySelectorAll('[data-pf]').forEach(b => b.classList.toggle('active-tab', b.dataset.pf === tab));
+const own = rows.map((r, i) => [r, i]).filter(x => (x[0].type === 'other') === (tab === 'other'));
+if (tab === 'progress' || tab === 'other') {
+const heads = [tab === 'other' ? 'النشاط' : 'المادة', 'المستوى', 'الفوج', 'المكلف', 'المقرر', 'المقرر إلى اليوم', 'المنجز', 'الملاحظة', 'النسبة', 'حذف'];
+box.innerHTML = table(heads, own.map(([r, i]) => '<tr>' + ['subject', 'level', 'group', 'teacher', 'plan', 'due', 'done', 'note'].map(f => inp(i, f, r[f])).join('') + '<td class="border font-bold">' + pct(r) + '%</td><td class="border"><button data-del="' + i + '">✕</button></td></tr>').join(''));
+} else if (tab === 'late') {
+box.innerHTML = table(['المادة', 'المستوى', 'الفوج', 'المكلف', 'دروس متأخرة'], own.filter(([r]) => +r.due > +r.done).map(([r]) => '<tr>' + [r.subject, r.level, r.group, r.teacher, r.due - (r.done || 0)].map(v => '<td class="border p-2">' + esc(v) + '</td>').join('') + '</tr>').join(''));
+} else {
+const m = {};
+own.forEach(([r]) => { const k = r.subject || '—', o = m[k] || (m[k] = { plan: 0, done: 0 }); o.plan += +r.plan || 0; o.done += +r.done || 0; });
+box.innerHTML = table(['المادة', 'المقرر', 'المنجز', 'نسبة التقدم'], Object.entries(m).map(([k, o]) => '<tr>' + [k, o.plan, o.done, pct(o) + '%'].map(v => '<td class="border p-2">' + esc(v) + '</td>').join('') + '</tr>').join(''));
+}
+}
+box.addEventListener('change', e => { const d = e.target.dataset; if (d.f) { rows[d.i][d.f] = e.target.value; save(); render(); } });
+box.addEventListener('click', e => { const i = e.target.dataset.del; if (i !== undefined) { rows.splice(i, 1); save(); render(); } });
+document.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { tab = b.dataset.pf; render(); });
+document.getElementById('pfAdd').onclick = () => { if (tab !== 'other') tab = 'progress'; rows.push(tab === 'other' ? { type: 'other' } : {}); save(); render(); };
+document.getElementById('pfSync').onclick = () => {
+assignmentsData.forEach(a => { if (!rows.some(r => r.subject === a.subject && r.level == a.level && r.group == a.group)) rows.push({ subject: a.subject, level: a.level, group: a.group, teacher: a.teacher }); });
+tab = 'progress'; save(); render();
+};
+document.getElementById('pfPrint').onclick = () => {
+const c = box.cloneNode(true);
+c.querySelectorAll('input').forEach(x => x.replaceWith(x.value));
+if (tab === 'progress' || tab === 'other') c.querySelectorAll('tr').forEach(tr => tr.lastElementChild.remove());
+const w = window.open('', '_blank');
+if (!w) return showToast('اسمح بالنوافذ المنبثقة للطباعة');
+w.document.write('<html dir="rtl"><head><meta charset="utf-8"><style>table{width:100%;border-collapse:collapse;text-align:center}th,td{border:1px solid #000;padding:5px}</style></head><body><h3>متابعة البرامج</h3>' + c.innerHTML + '</body></html>');
+w.document.close(); setTimeout(() => w.print(), 500);
+};
+const nav = window.navigateTo;
+window.navigateTo = function (v, skip) { nav(v, skip); if (v === 'program-follow') render(); };
 })();
 </script>
 </body>
