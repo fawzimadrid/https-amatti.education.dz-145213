@@ -1464,12 +1464,6 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                             <p class="text-xs text-slate-500 mt-1 border-t border-slate-200 pt-1">استيراد التلاميذ (حفظ نهائي تلقائي) · التصفية حسب المستوى والفوج · التفويج الآلي · تعديل البيانات · طباعة القوائم والشهادات</p>
                         </div>
                         <div class="entry-list-only flex items-center gap-2 flex-wrap">
-                            <button onclick="autoAssignGroups()" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-3 py-2 text-xs font-bold flex items-center gap-1">
-                                <i class="fa-solid fa-robot"></i> التفويج الآلي
-                            </button>
-                            <button id="btnEntryCancel" onclick="entryCancelChanges()" class="square-btn bg-red-500 hover:bg-red-600 text-white px-4 py-2 text-xs font-bold flex items-center gap-1 disabled:opacity-50" title="التراجع عن آخر العمليات غير المؤكدة">
-                                <i class="fa-solid fa-xmark"></i> إلغاء
-                            </button>
                             <button onclick="deleteAllStudents()" class="square-btn bg-red-700 hover:bg-red-800 text-white px-3 py-2 text-xs font-bold flex items-center gap-1" title="حذف جميع التلاميذ من القائمة">
                                 <i class="fa-solid fa-trash-can"></i> حذف كل التلاميذ
                             </button>
@@ -1483,7 +1477,8 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                     
                     <!-- تبويبات الدخول المدرسي -->
                     <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
-                        <button type="button" id="entryTabBtn_list" onclick="switchEntryTab('list')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-list ml-1"></i> قائمة التلاميذ</button>
+                        <button type="button" id="entryTabBtn_list" onclick="switchEntryTab('list')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-list ml-1"></i> القوائم الاسمية للتلاميذ بعد التفويج</button>
+<button type="button" id="entryTabBtn_sub" onclick="switchEntryTab('sub')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-people-arrows ml-1"></i> الأفواج الفرعية 1 و 2 للحجز</button>
                         <button type="button" id="entryTabBtn_files" onclick="switchEntryTab('files')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-folder-open ml-1"></i> ملفات التلاميذ<span style="background:#7f0000;color:#fff;padding:5px 14px;margin-right:8px;display:inline-block">عدد الذكور: <b id="sfMale">0</b></span><span style="background:#004d1a;color:#fff;padding:5px 14px;margin-right:8px;display:inline-block">عدد الإناث: <b id="sfFemale">0</b></span></button>
                         <button type="button" id="entryTabBtn_exc" onclick="switchEntryTab('exc')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-gavel ml-1"></i> المجلس الاستثنائي</button>
                         <button type="button" id="entryTabBtn_struck" onclick="switchEntryTab('struck')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-user-slash ml-1"></i> المشطوبين</button>
@@ -1492,9 +1487,12 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                     </div>
 
                     <div id="entryPanel_list">
+<div role="alert" class="p-4 mb-3 text-sm font-extrabold leading-relaxed" style="background:#fce7ef;color:#8a0f4a;border:1px solid #8a0f4a;">
+<i class="fa-solid fa-triangle-exclamation ml-1"></i> هام جدا: يجب الانتهاء من جميع عمليات نهاية السنة ومراقبتها، لا يمكن بعدها تعديل في حجز النقاط وإعادة توجيه أي تلميذ بعد النقر على التفويج الآلي.
+</div>
 
                     <!-- قوائم التصفية الاختيارية — نافذة زرقاء باهتة بدون حدود — موسّعة وواضحة -->
-                    <div class="bg-blue-50 p-4 mb-4 grid grid-cols-1 md:grid-cols-3 gap-4" style="border:none !important; box-shadow:none !important; outline:none !important;">
+                    <div class="bg-blue-50 p-4 mb-4 grid grid-cols-1 md:grid-cols-4 gap-4" style="border:none !important; box-shadow:none !important; outline:none !important;">
                         <div>
                             <label class="block text-xs font-bold text-slate-800 mb-1">السنة الدراسية الحالية</label>
                             <select id="filterSchoolYear" onchange="switchSchoolYear(this.value)" class="w-full text-xs p-2 bg-white focus:outline-none focus:border-edu-blue" style="border:1px solid #cbd5e1; border-radius:0;"><option value="2026-2027" selected>2026-2027</option><option value="2025-2026">2025-2026</option></select>
@@ -1521,6 +1519,10 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                                 <option value="6">6</option>
                             </select>
                         </div>
+<div style="display:flex;flex-direction:column;justify-content:flex-end;">
+<button type="button" onclick="triggerAction('pedagogical-map')" class="px-3 py-2 text-xs font-bold" style="width:100%;border:2px solid #0066b2 !important;border-radius:0;margin:0;background:#fff;color:#0066b2;"><i class="fa-solid fa-map ml-1"></i> الخريطة التربوية</button>
+<button type="button" onclick="autoAssignGroups()" class="px-3 py-2 text-xs font-bold" style="width:100%;border:2px solid #0066b2 !important;border-radius:0;margin:0;border-top:0 !important;background:#0066b2;color:#fff;"><i class="fa-solid fa-robot ml-1"></i> التفويج الآلي</button>
+</div>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -1582,7 +1584,19 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                     
                     </div><!-- /entryPanel_list -->
 
-                    <!-- تبويب: ملفات التلاميذ -->
+                    <!-- تبويب: الأفواج الفرعية -->
+<div id="entryPanel_sub" class="hidden">
+<div class="bg-blue-50 p-4 mb-3 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+<label class="text-xs font-bold">المستوى<select id="subLvl" onchange="subRender()" class="w-full p-2 bg-white border border-slate-300 mt-1"><option value="">-- اختر المستوى --</option><option>أولى</option><option>ثانية</option><option>ثالثة</option><option>رابعة</option></select></label>
+<label class="text-xs font-bold">الفوج<select id="subGrp" onchange="subRender()" class="w-full p-2 bg-white border border-slate-300 mt-1"><option value="">-- اختر الفوج --</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<button type="button" onclick="subSplit()" class="square-btn bg-edu-blue text-white px-3 py-2 text-xs font-bold">توزيع مناصفة آلياً</button>
+</div>
+<div id="subInfo" class="text-xs font-bold mb-2"></div>
+<div class="overflow-x-auto"><table class="w-full text-right text-sm border-collapse"><thead><tr class="bg-slate-100">
+<th class="p-2 border">الرقم</th><th class="p-2 border">رقم التعريف</th><th class="p-2 border">اللقب</th><th class="p-2 border">الاسم</th><th class="p-2 border text-center">الفوج الفرعي 1</th><th class="p-2 border text-center">الفوج الفرعي 2</th></tr></thead><tbody id="subBody"></tbody></table></div>
+</div>
+
+<!-- تبويب: ملفات التلاميذ -->
                     <div id="entryPanel_files" class="hidden">
                         <div class="bg-blue-50 p-4 mb-4 grid grid-cols-1 md:grid-cols-4 gap-3" style="border:none;">
                             <div>
@@ -4871,6 +4885,7 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                 const nGroups = groupsPerLevel[lvl] || 4;
                 list.forEach((s, i) => {
                     s.group = String((i % nGroups) + 1);
+                    delete s.sub;
                 });
             });
             saveToDB();
@@ -7705,7 +7720,7 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
             const has = !!entryUndo;
             ['btnEntrySave', 'btnEntryCancel'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !has; });
             const info = document.getElementById('entryPendingInfo');
-            if (info) info.textContent = has ? 'تم الحفظ النهائي تلقائياً — «إلغاء» يتراجع عن آخر عملية استيراد/حذف' : '';
+            if (info) info.textContent = has ? 'تم الحفظ النهائي تلقائياً' : '';
         }
         function entrySaveFinal() {
             saveToDB();
@@ -11145,7 +11160,7 @@ window.gbInit = function () {
   /* =====================================================================
      2) تبويبات الدخول المدرسي
      ===================================================================== */
-  var ENTRY_TABS = ['list', 'files', 'exc', 'struck'];
+  var ENTRY_TABS = ['list', 'sub', 'files', 'exc', 'struck'];
   window.__entryTab = 'list';
   window.switchEntryTab = function (tab) {
     if (ENTRY_TABS.indexOf(tab) < 0) tab = 'list';
@@ -11158,7 +11173,8 @@ window.gbInit = function () {
     });
     var els = document.querySelectorAll('#view-entry .entry-list-only');
     for (var i = 0; i < els.length; i++) els[i].style.display = (tab === 'list') ? '' : 'none';
-    if (tab === 'files') sfRender();
+    if (tab === 'sub') subRender();
+    else if (tab === 'files') sfRender();
     else if (tab === 'exc') ecRender();
     else if (tab === 'struck') esRender();
   };
@@ -12089,6 +12105,34 @@ $('prgPrint').onclick=()=>{const w=window.open('','_blank');if(!w)return showToa
 const nav=window.navigateTo;
 window.navigateTo=function(v,skip){nav(v,skip);if(v==='programs'&&skip)render();};
 })();
+</script>
+<footer id="mainFooter" class="bg-edu-blue text-white shadow-md no-print">وزارة التربية الوطنية © جميع الحقوق محفوظة 2015-2027</footer>
+<style>
+#mainFooter{position:fixed;bottom:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-align:center;z-index:40}
+body{padding-bottom:52px !important}
+#loginOverlay{bottom:52px !important}
+@media print{body{padding-bottom:0 !important}}
+</style>
+<script>
+function subList(){var l=document.getElementById('subLvl').value,g=document.getElementById('subGrp').value;
+  return l&&g?studentsData.filter(function(s){return s.level===l&&String(s.group)===g;}):[];}
+function subRender(){
+  var list=subList(),body=document.getElementById('subBody');body.innerHTML='';
+  list.forEach(function(s,i){
+    var tr=document.createElement('tr');
+    [i+1,s.id,s.surname,s.name].forEach(function(v){var td=tr.insertCell();td.className='p-2 border';td.textContent=v||'';});
+    ['1','2'].forEach(function(n){var td=tr.insertCell();td.className='p-2 border text-center';
+      var r=document.createElement('input');r.type='radio';r.name='sub_'+i;r.checked=s.sub===n;r.setAttribute('aria-label','الفوج الفرعي '+n);
+      r.onchange=function(){s.sub=n;saveToDB();subCount(list);};td.appendChild(r);});
+    body.appendChild(tr);
+  });
+  if(!list.length)body.innerHTML='<tr><td colspan="6" class="p-4 border text-center text-slate-500">اختر المستوى والفوج لعرض التلاميذ (بعد التفويج).</td></tr>';
+  subCount(list);
+}
+function subCount(list){var a=list.filter(function(s){return s.sub==='1';}).length,b=list.filter(function(s){return s.sub==='2';}).length;
+  document.getElementById('subInfo').textContent='الفوج الفرعي 1: '+a+' | الفوج الفرعي 2: '+b+' | غير محجوز: '+(list.length-a-b);}
+function subSplit(){var list=subList();if(!list.length){showToast('اختر المستوى والفوج أولاً');return;}
+  var half=Math.ceil(list.length/2);list.forEach(function(s,i){s.sub=i<half?'1':'2';});saveToDB();subRender();}
 </script>
 </body>
 </html>
