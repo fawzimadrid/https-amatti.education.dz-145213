@@ -504,6 +504,18 @@ window.phdr = function (title, meta, o) {
 <style>
 html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font-family:'Cairo',sans-serif !important}
 </style>
+<style>
+/* جدول ملفات التلاميذ */
+#sfWindow { background:#eaf4ff; border:1px solid #bfdbfe; padding:16px; box-shadow:0 4px 14px rgba(30,100,180,.10); }
+#sfWindow > div { background:#fff; border:1px solid #dbeafe; }
+#sfHead th { background:#dbeafe; color:#1e3a5f; }
+#sfBody tr:nth-child(odd) td { background:#ffffff; }
+#sfBody tr:nth-child(even) td { background:#eef0f3; }
+#sfBody td { transition:background-color .2s ease; }
+#sfBody tr:hover td { background:#d6eaff; }
+#sfBody tr td:first-child { transition:background-color .2s ease, box-shadow .2s ease; }
+#sfBody tr:hover td:first-child { box-shadow:inset -4px 0 0 #0066b2; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100 text-slate-800" oncontextmenu="return false;">
 
@@ -1604,11 +1616,13 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
 <button onclick="sfExport()" class="square-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold flex items-center gap-2"><i class="fa-solid fa-file-excel"></i> Excel</button>
                             </div>
                         </div>
-                        <div class="bg-white border border-slate-200 p-2 overflow-x-auto">
+                        <div id="sfWindow">
+                        <div class="bg-white p-2 overflow-x-auto">
                             <table class="w-full text-right text-xs border-collapse">
                                 <thead id="sfHead"></thead>
                                 <tbody id="sfBody"></tbody>
                             </table>
+                        </div>
                         </div>
                         <div class="flex flex-col sm:flex-row justify-between items-center mt-4 pt-3 border-t border-slate-200 gap-3">
                             <span id="sfInfo" class="text-xs font-semibold text-slate-600">عرض 0 - 0 من أصل 0 تلميذ</span>
