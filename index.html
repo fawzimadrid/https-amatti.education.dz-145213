@@ -1464,6 +1464,8 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                             <p class="text-xs text-slate-500 mt-1 border-t border-slate-200 pt-1">استيراد التلاميذ (حفظ نهائي تلقائي) · التصفية حسب المستوى والفوج · التفويج الآلي · تعديل البيانات · طباعة القوائم والشهادات</p>
                         </div>
                         <div class="entry-list-only flex items-center gap-2 flex-wrap">
+                            
+                            
                             <button onclick="deleteAllStudents()" class="square-btn bg-red-700 hover:bg-red-800 text-white px-3 py-2 text-xs font-bold flex items-center gap-1" title="حذف جميع التلاميذ من القائمة">
                                 <i class="fa-solid fa-trash-can"></i> حذف كل التلاميذ
                             </button>
@@ -1478,20 +1480,18 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                     <!-- تبويبات الدخول المدرسي -->
                     <div class="flex flex-wrap gap-1 mb-4 numbers-tabs">
                         <button type="button" id="entryTabBtn_list" onclick="switchEntryTab('list')" class="square-btn active-tab px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-list ml-1"></i> القوائم الاسمية للتلاميذ بعد التفويج</button>
-<button type="button" id="entryTabBtn_sub" onclick="switchEntryTab('sub')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-people-arrows ml-1"></i> الأفواج الفرعية 1 و 2 للحجز</button>
                         <button type="button" id="entryTabBtn_files" onclick="switchEntryTab('files')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-folder-open ml-1"></i> ملفات التلاميذ<span style="background:#7f0000;color:#fff;padding:5px 14px;margin-right:8px;display:inline-block">عدد الذكور: <b id="sfMale">0</b></span><span style="background:#004d1a;color:#fff;padding:5px 14px;margin-right:8px;display:inline-block">عدد الإناث: <b id="sfFemale">0</b></span></button>
                         <button type="button" id="entryTabBtn_exc" onclick="switchEntryTab('exc')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-gavel ml-1"></i> المجلس الاستثنائي</button>
                         <button type="button" id="entryTabBtn_struck" onclick="switchEntryTab('struck')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-user-slash ml-1"></i> المشطوبين</button>
 <button type="button" onclick="navigateTo('october-status')" class="square-btn px-5 py-2.5 text-xs font-bold bg-orange-600 text-white"><i class="fa-solid fa-calendar-check"></i> حالة أول أكتوبر</button>
 <button type="button" onclick="openStruckStudentsModal()" class="square-btn px-5 py-2.5 text-xs font-bold bg-emerald-600 text-white"><i class="fa-solid fa-user-plus"></i> إعادة إدماج المشطوبين</button>
+<button type="button" id="entryTabBtn_sub" onclick="switchEntryTab('sub')" class="square-btn px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-people-group ml-1"></i> الأفواج الفرعية 1 و 2 للحجز</button>
                     </div>
 
                     <div id="entryPanel_list">
-<div role="alert" class="p-4 mb-3 text-sm font-extrabold leading-relaxed" style="background:#fce7ef;color:#8a0f4a;border:1px solid #8a0f4a;">
-<i class="fa-solid fa-triangle-exclamation ml-1"></i> هام جدا: يجب الانتهاء من جميع عمليات نهاية السنة ومراقبتها، لا يمكن بعدها تعديل في حجز النقاط وإعادة توجيه أي تلميذ بعد النقر على التفويج الآلي.
-</div>
 
-                    <!-- قوائم التصفية الاختيارية — نافذة زرقاء باهتة بدون حدود — موسّعة وواضحة -->
+                    <div class="p-3 mb-3 text-sm font-extrabold" style="background:#fce7f3;color:#9d174d"><i class="fa-solid fa-triangle-exclamation ml-1"></i> هام جدا: يجب الانتهاء من جميع عمليات نهاية السنة ومراقبتها، لا يمكن بعدها تعديل في حجز النقاط وإعادة توجيه أي تلميذ بعد النقر على التفويج الآلي</div>
+<!-- قوائم التصفية الاختيارية — نافذة زرقاء باهتة بدون حدود — موسّعة وواضحة -->
                     <div class="bg-blue-50 p-4 mb-4 grid grid-cols-1 md:grid-cols-4 gap-4" style="border:none !important; box-shadow:none !important; outline:none !important;">
                         <div>
                             <label class="block text-xs font-bold text-slate-800 mb-1">السنة الدراسية الحالية</label>
@@ -1519,10 +1519,7 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                                 <option value="6">6</option>
                             </select>
                         </div>
-<div style="display:flex;flex-direction:column;justify-content:flex-end;">
-<button type="button" onclick="triggerAction('pedagogical-map')" class="px-3 py-2 text-xs font-bold" style="width:100%;border:2px solid #0066b2 !important;border-radius:0;margin:0;background:#fff;color:#0066b2;"><i class="fa-solid fa-map ml-1"></i> الخريطة التربوية</button>
-<button type="button" onclick="autoAssignGroups()" class="px-3 py-2 text-xs font-bold" style="width:100%;border:2px solid #0066b2 !important;border-radius:0;margin:0;border-top:0 !important;background:#0066b2;color:#fff;"><i class="fa-solid fa-robot ml-1"></i> التفويج الآلي</button>
-</div>
+<div class="flex flex-col justify-end"><button type="button" onclick="triggerAction('pedagogical-map')" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #0066b2;background:#fff;color:#0066b2;border-radius:0;margin:0"><i class="fa-solid fa-map ml-1"></i> الخريطة التربوية</button><button type="button" onclick="autoAssignGroups()" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #0066b2;background:#fff;color:#0066b2;border-radius:0;margin:0;border-top:0"><i class="fa-solid fa-robot ml-1"></i> التفويج الآلي</button></div>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -1559,7 +1556,8 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                                     <th class="p-3 border border-slate-200 font-extrabold">رقم التسجيل</th>
 <th class="p-3 border border-slate-200 font-extrabold text-center min-w-[140px]">عمليات</th>
                                 </tr>
-                            </thead>
+                            <tr class="bg-white"><th class="p-1 border border-slate-200"><input data-col="id" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="surname" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="name" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="gender" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="birthDate" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="birthPlace" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="address" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="level" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="group" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="status" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="regNumber" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="border border-slate-200"></th></tr>
+</thead>
                             <tbody id="studentsTableBody">
                                 <!-- فارغ - من Excel فقط -->
                             </tbody>
@@ -1584,19 +1582,7 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                     
                     </div><!-- /entryPanel_list -->
 
-                    <!-- تبويب: الأفواج الفرعية -->
-<div id="entryPanel_sub" class="hidden">
-<div class="bg-blue-50 p-4 mb-3 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
-<label class="text-xs font-bold">المستوى<select id="subLvl" onchange="subRender()" class="w-full p-2 bg-white border border-slate-300 mt-1"><option value="">-- اختر المستوى --</option><option>أولى</option><option>ثانية</option><option>ثالثة</option><option>رابعة</option></select></label>
-<label class="text-xs font-bold">الفوج<select id="subGrp" onchange="subRender()" class="w-full p-2 bg-white border border-slate-300 mt-1"><option value="">-- اختر الفوج --</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-<button type="button" onclick="subSplit()" class="square-btn bg-edu-blue text-white px-3 py-2 text-xs font-bold">توزيع مناصفة آلياً</button>
-</div>
-<div id="subInfo" class="text-xs font-bold mb-2"></div>
-<div class="overflow-x-auto"><table class="w-full text-right text-sm border-collapse"><thead><tr class="bg-slate-100">
-<th class="p-2 border">الرقم</th><th class="p-2 border">رقم التعريف</th><th class="p-2 border">اللقب</th><th class="p-2 border">الاسم</th><th class="p-2 border text-center">الفوج الفرعي 1</th><th class="p-2 border text-center">الفوج الفرعي 2</th></tr></thead><tbody id="subBody"></tbody></table></div>
-</div>
-
-<!-- تبويب: ملفات التلاميذ -->
+                    <!-- تبويب: ملفات التلاميذ -->
                     <div id="entryPanel_files" class="hidden">
                         <div class="bg-blue-50 p-4 mb-4 grid grid-cols-1 md:grid-cols-4 gap-3" style="border:none;">
                             <div>
@@ -1649,7 +1635,16 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                     </div>
 
                     <!-- تبويب: المجلس الاستثنائي -->
-                    <div id="entryPanel_exc" class="hidden">
+                    <div id="entryPanel_sub" class="hidden">
+<div class="bg-blue-50 p-4 mb-3 flex flex-wrap gap-2 text-xs font-bold">
+<select id="subLevel" onchange="subRender()" class="p-2 bg-white border border-slate-300"><option value="">اختر المستوى</option><option>أولى</option><option>ثانية</option><option>ثالثة</option><option>رابعة</option></select>
+<select id="subGroupSel" onchange="subRender()" class="p-2 bg-white border border-slate-300"><option value="">اختر الفوج</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+<button type="button" onclick="subSplit()" class="square-btn bg-edu-blue text-white px-3 py-2">توزيع بالتساوي</button>
+<button type="button" onclick="subPrint()" class="square-btn bg-emerald-600 text-white px-3 py-2">طباعة القائمتين</button>
+<span id="subCount" class="p-2"></span></div>
+<div class="overflow-x-auto bg-white"><table class="w-full text-right text-sm border-collapse"><thead><tr class="bg-slate-100"><th class="p-2 border">رقم التعريف</th><th class="p-2 border">اللقب</th><th class="p-2 border">الاسم</th><th class="p-2 border">الفوج الفرعي</th></tr></thead><tbody id="subBody"></tbody></table></div>
+</div>
+<div id="entryPanel_exc" class="hidden">
                         <div class="bg-orange-50 border border-orange-200 p-3 mb-4 text-xs text-slate-700">
                             يُسجَّل في هذا التبويب كل قرار استثنائي يخص تلميذاً (قبول استثنائي، إعادة إدماج تلميذ مشطوب، تغيير الفوج، إعادة السنة ...) مع إمكانية طباعة القرار الفردي أو محضر المجلس.
                         </div>
@@ -4581,7 +4576,8 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
             const levelVal = document.getElementById('filterStudentLevel') ? document.getElementById('filterStudentLevel').value : '';
             const groupVal = document.getElementById('filterStudentGroup') ? document.getElementById('filterStudentGroup').value : '';
             const useFiltered = yearVal || levelVal || groupVal || ((document.getElementById('entrySearch') || {}).value || '').trim();
-            const dataList = useFiltered ? filteredStudents : studentsData;
+            const colF = [...document.querySelectorAll('input[data-col]')].filter(i => i.value.trim());
+const dataList = (useFiltered ? filteredStudents : studentsData).filter(s => colF.every(i => String(s[i.dataset.col] || (i.dataset.col === 'status' ? 'خارجي' : '')).toLowerCase().includes(i.value.trim().toLowerCase())));
 
             const total = dataList.length;
             const totalPages = Math.ceil(total / studentsPageSize) || 1;
@@ -4612,9 +4608,8 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                         <td class="p-3 border border-slate-200">${s.status || 'خارجي'}</td>
                         <td class="p-3 border border-slate-200 font-mono text-center font-bold">${s.regNumber || '—'}</td>
                         <td class="p-3 border border-slate-200 text-center whitespace-nowrap">
-                            <button onclick="openEditStudentModal(${realIdx >= 0 ? realIdx : 0})" class="square-btn bg-edu-blue hover:bg-edu-darkblue text-white px-2 py-1 text-xs font-bold ml-1" title="تعديل معلومات التلميذ"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
-                            <button onclick="strikeStudent(${realIdx >= 0 ? realIdx : 0})" class="square-btn bg-red-600 hover:bg-red-700 text-white px-2 py-1 text-xs font-bold" title="شطب تلميذ"><i class="fa-solid fa-user-slash"></i> شطب</button>
-                        </td>`;
+                            <button onclick="openStuOps(${realIdx >= 0 ? realIdx : 0})" class="square-btn bg-edu-blue text-white px-3 py-1 text-xs" title="عمليات" aria-label="عمليات"><i class="fa-solid fa-pen"></i></button>
+</td>`;
                     frag.appendChild(tr);
                 });
                 tbody.appendChild(frag);
@@ -4885,7 +4880,6 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                 const nGroups = groupsPerLevel[lvl] || 4;
                 list.forEach((s, i) => {
                     s.group = String((i % nGroups) + 1);
-                    delete s.sub;
                 });
             });
             saveToDB();
@@ -11160,7 +11154,7 @@ window.gbInit = function () {
   /* =====================================================================
      2) تبويبات الدخول المدرسي
      ===================================================================== */
-  var ENTRY_TABS = ['list', 'sub', 'files', 'exc', 'struck'];
+  var ENTRY_TABS = ['list', 'files', 'exc', 'struck', 'sub'];
   window.__entryTab = 'list';
   window.switchEntryTab = function (tab) {
     if (ENTRY_TABS.indexOf(tab) < 0) tab = 'list';
@@ -11173,10 +11167,10 @@ window.gbInit = function () {
     });
     var els = document.querySelectorAll('#view-entry .entry-list-only');
     for (var i = 0; i < els.length; i++) els[i].style.display = (tab === 'list') ? '' : 'none';
-    if (tab === 'sub') subRender();
-    else if (tab === 'files') sfRender();
+    if (tab === 'files') sfRender();
     else if (tab === 'exc') ecRender();
     else if (tab === 'struck') esRender();
+else if (tab === 'sub') subRender();
   };
 
   /* ---------- 2.أ) ملفات التلاميذ ---------- */
@@ -11264,7 +11258,7 @@ window.gbInit = function () {
           [s.id, s.surname, s.name, s.gender, s.birthDate, s.level, s.group, s.regNumber].map(function (v) { return '<td class="p-2 border text-center">' + esc(v || '') + '</td>'; }).join('') +
           '<td class="p-2 border text-center whitespace-nowrap"><button onclick="sfStuEdit(' + i + ')" class="square-btn bg-edu-blue text-white px-2 py-1 text-xs ml-1" title="تعديل"><i class="fa-solid fa-pen"></i></button>' +
           '<button onclick="sfPrinter(' + i + ')" class="square-btn bg-orange-600 text-white px-2 py-1 text-xs" title="طباعة"><i class="fa-solid fa-print"></i></button>' +
-          [['cert','شهادة مدرسية','bg-edu-blue'],['reg','شهادة تسجيل','bg-orange-600'],['form','استمارة التلميذ','bg-emerald-600']].map(function (b) { return '<button onclick="sfForm(' + i + ',\'' + b[0] + '\')" class="square-btn ' + b[2] + ' text-white px-2 py-1 text-[10px] font-bold mr-1">' + b[1] + '</button>'; }).join('') + '</td></tr>';
+          [['cert','شهادة مدرسية','bg-edu-blue'],['form','استمارة التلميذ','bg-emerald-600']].map(function (b) { return '<button onclick="sfForm(' + i + ',\'' + b[0] + '\')" class="square-btn ' + b[2] + ' text-white px-2 py-1 text-[10px] font-bold mr-1">' + b[1] + '</button>'; }).join('') + '</td></tr>';
       }
       body.innerHTML = rows;
     }
@@ -11380,7 +11374,7 @@ window.gbInit = function () {
       saveToDB(); sfRender(); toast('تم حفظ التعديلات');
     });
   };
-  var SF_PRINT = [['cert','شهادة مدرسية'],['reg','شهادة تسجيل'],['form','استمارة التلميذ'],['file','ملف التلميذ'],['n1','الإشعار الأول بالغياب'],['n2','الإشعار الثاني بالغياب'],['n3','الإشعار الثالث بالغياب'],['excuse','الإعذار']];
+  var SF_PRINT = [['cert','شهادة مدرسية'],['form','استمارة التلميذ'],['file','ملف التلميذ'],['n1','الإشعار الأول بالغياب'],['n2','الإشعار الثاني بالغياب'],['n3','الإشعار الثالث بالغياب'],['excuse','الإعذار']];
   window.sfPrinter = function (i) {
     if (!sfFiltered[i] || typeof Swal === 'undefined') return;
     Swal.fire({ title: 'طباعة وثائق التلميذ', showConfirmButton: false, showCloseButton: true,
@@ -12106,33 +12100,38 @@ const nav=window.navigateTo;
 window.navigateTo=function(v,skip){nav(v,skip);if(v==='programs'&&skip)render();};
 })();
 </script>
-<footer id="mainFooter" class="bg-edu-blue text-white shadow-md no-print">وزارة التربية الوطنية © جميع الحقوق محفوظة 2015-2027</footer>
 <style>
-#mainFooter{position:fixed;bottom:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-align:center;z-index:40}
-body{padding-bottom:52px !important}
-#loginOverlay{bottom:52px !important}
-@media print{body{padding-bottom:0 !important}}
+#appFooter{position:fixed;bottom:0;left:0;right:0;z-index:40}
+body:has(#mainHeader.hidden) #appFooter{display:none}
+body:has(#mainHeader:not(.hidden)){padding-bottom:48px}
+.opsDlg{background:#fff;color:#0f172a;border:0;padding:16px;margin:auto;box-shadow:0 10px 40px #0005;max-height:92vh}
+.opsDlg::backdrop{background:#0f172a80}
+.opsDlg button{border:1px solid #0066b2;padding:8px 14px;font-weight:700;font-size:13px;background:#fff}
 </style>
+<footer id="appFooter" class="bg-edu-blue text-white shadow-md no-print text-center text-sm font-bold py-3">وزارة التربية الوطنية © جميع الحقوق محفوظة 2015-2027</footer>
+<dialog id="stuOps" class="opsDlg" dir="rtl" style="width:min(340px,92vw)"><h3 id="stuOpsName" class="font-bold mb-3"></h3><div class="flex flex-col gap-2">
+<button onclick="stuOp('edit')">تعديل بيانات التلميذ</button><button onclick="stuOp('strike')">الشطب</button><button onclick="stuOp('cert')">طباعة شهادة التسجيل</button><button onclick="stuOp('del')" style="color:#b91c1c;border-color:#b91c1c">حذف التلميذ</button><button onclick="stuOp('report')">تقرير بالتلميذ</button><button onclick="stuOps.close()">إغلاق</button></div></dialog>
+<dialog id="stuRep" class="opsDlg" dir="rtl" style="width:min(900px,94vw)"><h3 id="stuRepName" class="font-bold mb-2"></h3><textarea id="stuRepText" class="w-full border border-slate-300 p-3" style="height:55vh" placeholder="اكتب تقرير التلميذ هنا"></textarea><div class="flex gap-2 mt-2"><button onclick="repSave()">حفظ</button><button onclick="repPrint()">طباعة</button><button onclick="stuRep.close()">إغلاق</button></div></dialog>
 <script>
-function subList(){var l=document.getElementById('subLvl').value,g=document.getElementById('subGrp').value;
-  return l&&g?studentsData.filter(function(s){return s.level===l&&String(s.group)===g;}):[];}
-function subRender(){
-  var list=subList(),body=document.getElementById('subBody');body.innerHTML='';
-  list.forEach(function(s,i){
-    var tr=document.createElement('tr');
-    [i+1,s.id,s.surname,s.name].forEach(function(v){var td=tr.insertCell();td.className='p-2 border';td.textContent=v||'';});
-    ['1','2'].forEach(function(n){var td=tr.insertCell();td.className='p-2 border text-center';
-      var r=document.createElement('input');r.type='radio';r.name='sub_'+i;r.checked=s.sub===n;r.setAttribute('aria-label','الفوج الفرعي '+n);
-      r.onchange=function(){s.sub=n;saveToDB();subCount(list);};td.appendChild(r);});
-    body.appendChild(tr);
-  });
-  if(!list.length)body.innerHTML='<tr><td colspan="6" class="p-4 border text-center text-slate-500">اختر المستوى والفوج لعرض التلاميذ (بعد التفويج).</td></tr>';
-  subCount(list);
-}
-function subCount(list){var a=list.filter(function(s){return s.sub==='1';}).length,b=list.filter(function(s){return s.sub==='2';}).length;
-  document.getElementById('subInfo').textContent='الفوج الفرعي 1: '+a+' | الفوج الفرعي 2: '+b+' | غير محجوز: '+(list.length-a-b);}
-function subSplit(){var list=subList();if(!list.length){showToast('اختر المستوى والفوج أولاً');return;}
-  var half=Math.ceil(list.length/2);list.forEach(function(s,i){s.sub=i<half?'1':'2';});saveToDB();subRender();}
+let opsStu=null;
+const hx=v=>String(v||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const fullStu=s=>(s.surname||'')+' '+(s.name||'');
+function openStuOps(i){opsStu=studentsData[i];if(!opsStu)return;stuOpsName.textContent=fullStu(opsStu);stuOps.showModal();}
+function stuOp(op){const s=opsStu,i=studentsData.indexOf(s);stuOps.close();if(i<0)return;
+if(op==='edit')openEditStudentModal(i);
+else if(op==='strike')strikeStudent(i);
+else if(op==='cert')printSchoolCertificate('registration',s);
+else if(op==='del')showConfirm('حذف التلميذ','سيتم حذف '+fullStu(s)+' نهائيا. متابعة؟',()=>{studentsData.splice(studentsData.indexOf(s),1);saveToDB();filterStudents();showToast('تم حذف التلميذ');});
+else{stuRepName.textContent='تقرير بالتلميذ: '+fullStu(s);stuRepText.value=s.report||'';stuRep.showModal();}}
+function repSave(){opsStu.report=stuRepText.value;saveToDB();showToast('تم حفظ التقرير');}
+function printHtml(title,body){const w=window.open('','_blank');if(!w){showToast('اسمح بالنوافذ المنبثقة للطباعة');return;}w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Cairo,Arial;margin:15mm}table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:4px}</style></head><body>'+body+'</body></html>');w.document.close();setTimeout(()=>w.print(),300);}
+function repPrint(){repSave();const s=opsStu;printHtml('تقرير','<h2 style="text-align:center">تقرير بالتلميذ</h2><p><b>'+hx(fullStu(s))+'</b> — '+hx(s.level)+' / الفوج '+hx(s.group)+' — '+hx(s.id)+'</p><div style="white-space:pre-wrap">'+hx(s.report)+'</div><p style="text-align:left;margin-top:40px">المدير</p>');}
+function subList(){const l=subLevel.value,g=subGroupSel.value;return l&&g?studentsData.filter(s=>normalizeLevel(s.level)===l&&String(s.group)===g).sort((a,b)=>fullStu(a).localeCompare(fullStu(b),'ar')):[];}
+function subRender(){const L=subList();subBody.innerHTML=L.map((s,i)=>'<tr><td class="p-2 border">'+hx(s.id)+'</td><td class="p-2 border">'+hx(s.surname)+'</td><td class="p-2 border">'+hx(s.name)+'</td><td class="p-2 border"><select onchange="subSet('+i+',this.value)" class="border p-1">'+['','1','2'].map(v=>'<option value="'+v+'"'+((s.subGroup||'')===v?' selected':'')+'>'+(v||'—')+'</option>').join('')+'</select></td></tr>').join('')||'<tr><td colspan="4" class="p-6 text-center">اختر المستوى والفوج (بعد استيراد التلاميذ)</td></tr>';
+subCount.textContent='الفوج الفرعي 1: '+L.filter(s=>s.subGroup==='1').length+' | الفوج الفرعي 2: '+L.filter(s=>s.subGroup==='2').length;}
+function subSet(i,v){subList()[i].subGroup=v;saveToDB();subRender();}
+function subSplit(){const L=subList();L.forEach((s,i)=>s.subGroup=i<Math.ceil(L.length/2)?'1':'2');if(L.length)saveToDB();subRender();}
+function subPrint(){const L=subList();if(!L.length)return showToast('اختر المستوى والفوج أولا');printHtml('الأفواج الفرعية',['1','2'].map(v=>'<h3>'+hx(subLevel.value)+' — الفوج '+hx(subGroupSel.value)+' — الفوج الفرعي '+v+'</h3><table><tr><th>ر</th><th>رقم التعريف</th><th>اللقب</th><th>الاسم</th></tr>'+L.filter(s=>s.subGroup===v).map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+hx(s.id)+'</td><td>'+hx(s.surname)+'</td><td>'+hx(s.name)+'</td></tr>').join('')+'</table>').join(''));}
 </script>
 </body>
 </html>
