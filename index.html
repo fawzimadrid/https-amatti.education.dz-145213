@@ -1519,7 +1519,7 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                                 <option value="6">6</option>
                             </select>
                         </div>
-<div class="flex flex-col justify-end"><button type="button" onclick="triggerAction('pedagogical-map')" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #0066b2;background:#fff;color:#0066b2;border-radius:0;margin:0"><i class="fa-solid fa-map ml-1"></i> الخريطة التربوية</button><button type="button" onclick="autoAssignGroups()" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #16a34a;background:#fff;color:#15803d;border-radius:0;margin:0"><i class="fa-solid fa-robot ml-1"></i> التفويج الآلي</button></div>
+<div class="flex flex-col justify-end"><button type="button" onclick="triggerAction('pedagogical-map')" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #16a34a;background:#fff;color:#15803d;border-radius:0;margin:0"><i class="fa-solid fa-map ml-1"></i> الخريطة التربوية</button><button type="button" onclick="autoAssignGroups()" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #0066b2;background:#fff;color:#0066b2;border-radius:0;margin:0"><i class="fa-solid fa-robot ml-1"></i> التفويج الآلي</button></div>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -1543,21 +1543,20 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                         <table class="w-full text-right text-sm border-collapse">
                             <thead>
                                 <tr class="bg-slate-100 border-b-2 border-slate-300 text-slate-800">
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[100px]">رقم التعريف</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[90px]">اللقب</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[90px]">الاسم</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[60px]">الجنس</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[100px]">تاريخ الميلاد</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[100px]">مكان الميلاد</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[120px]">العنوان</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[70px]">المستوى</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[70px]">رقم الفوج</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold min-w-[70px]">الصفة</th>
-                                    <th class="p-3 border border-slate-200 font-extrabold">رقم التسجيل</th>
+                                    <th data-sort="id" class="p-3 border border-slate-200 font-extrabold min-w-[100px]">رقم التعريف</th>
+                                    <th data-sort="surname" class="p-3 border border-slate-200 font-extrabold min-w-[90px]">اللقب</th>
+                                    <th data-sort="name" class="p-3 border border-slate-200 font-extrabold min-w-[90px]">الاسم</th>
+                                    <th data-sort="gender" class="p-3 border border-slate-200 font-extrabold min-w-[60px]">الجنس</th>
+                                    <th data-sort="birthDate" class="p-3 border border-slate-200 font-extrabold min-w-[100px]">تاريخ الميلاد</th>
+                                    <th data-sort="birthPlace" class="p-3 border border-slate-200 font-extrabold min-w-[100px]">مكان الميلاد</th>
+                                    <th data-sort="address" class="p-3 border border-slate-200 font-extrabold min-w-[120px]">العنوان</th>
+                                    <th data-sort="level" class="p-3 border border-slate-200 font-extrabold min-w-[70px]">المستوى</th>
+                                    <th data-sort="group" class="p-3 border border-slate-200 font-extrabold min-w-[70px]">رقم الفوج</th>
+                                    <th data-sort="status" class="p-3 border border-slate-200 font-extrabold min-w-[70px]">الصفة</th>
+                                    <th data-sort="regNumber" class="p-3 border border-slate-200 font-extrabold">رقم التسجيل</th>
 <th class="p-3 border border-slate-200 font-extrabold text-center min-w-[140px]">عمليات</th>
                                 </tr>
-                            <tr class="bg-white"><th class="p-1 border border-slate-200"><input data-col="id" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="surname" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="name" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="gender" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="birthDate" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="birthPlace" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="address" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="level" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="group" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="status" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="p-1 border border-slate-200"><input data-col="regNumber" oninput="studentsCurrentPage=1;renderStudentsTable()" placeholder="تصفية" class="w-full text-xs p-1 border border-slate-300 font-normal"></th><th class="border border-slate-200"></th></tr>
-</thead>
+                            </thead>
                             <tbody id="studentsTableBody">
                                 <!-- فارغ - من Excel فقط -->
                             </tbody>
@@ -4438,24 +4437,17 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
         // ========== NAVIGATION ==========
         var __loadingTimer = null;
         function placeLoadingBox() {
-            const box = document.getElementById('loadingBox');
-            if (!box) return;
-            const view = Array.from(document.querySelectorAll('.view-page:not(.hidden)')).find(v => v.offsetWidth > 0);
-            let target = view, best = 0;
-            if (view) {
-                const whole = view.offsetWidth * view.offsetHeight;
-                view.querySelectorAll('.bg-white, .square-card').forEach(el => {
-                    const area = el.offsetWidth * el.offsetHeight;
-                    if (area > best && area > whole * 0.3) { best = area; target = el; }
-                });
-            }
-            const W = window.innerWidth, H = window.innerHeight;
-            const r = target ? target.getBoundingClientRect() : { left: W * 0.05, top: H * 0.1, width: W * 0.9, bottom: H * 0.9 };
-            const height = Math.max(Math.min(r.bottom, H) - Math.max(r.top, 0), Math.min(320, H));
-            const top = Math.max(0, Math.min(Math.max(r.top, 0), H - height));
-            Object.assign(box.style, { left: r.left + 'px', top: top + 'px', width: r.width + 'px', height: height + 'px' });
-        }
-        // delay: المدة بالميلي ثانية. runAfter: تنفيذ العملية بعد انتهاء الانتظار
+  const box = document.getElementById('loadingBox');
+  if (!box) return;
+  // النافذة السوداء تملأ المساحة بين الشريط العلوي والسفلي دون لمسهما
+  const head = document.getElementById('mainHeader'), foot = document.getElementById('appFooter');
+  const H = window.innerHeight;
+  const top = head && head.offsetHeight ? Math.max(0, Math.ceil(head.getBoundingClientRect().bottom)) : 0;
+  const end = foot && foot.offsetHeight ? Math.min(H, Math.floor(foot.getBoundingClientRect().top)) : H;
+  Object.assign(box.style, { left: '0px', top: top + 'px', width: document.documentElement.clientWidth + 'px', height: Math.max(0, end - top) + 'px' });
+}
+window.addEventListener('resize', placeLoadingBox);
+// delay: المدة بالميلي ثانية. runAfter: تنفيذ العملية بعد انتهاء الانتظار
         function showPlatformLoading(thenFn, delay, runAfter) {
             const run = () => { if (typeof thenFn === 'function') thenFn(); };
             const overlay = document.getElementById('loadingOverlay');
@@ -4610,7 +4602,15 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
             const colF = [...document.querySelectorAll('input[data-col]')].filter(i => i.value.trim());
 const dataList = (useFiltered ? filteredStudents : studentsData).filter(s => colF.every(i => String(s[i.dataset.col] || (i.dataset.col === 'status' ? 'خارجي' : '')).toLowerCase().includes(i.value.trim().toLowerCase())));
 
-            const total = dataList.length;
+            const so = window.studentsSort;
+  if (so) {
+    const val = x => { let v = String(x[so.col] || (so.col === 'status' ? 'خارجي' : ''));
+      if (so.col === 'level') return String(['أولى','ثانية','ثالثة','رابعة'].indexOf(v));
+      const d = v.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+      return d ? d[3] + d[2].padStart(2,'0') + d[1].padStart(2,'0') : v; };
+    dataList.sort((x, y) => so.dir * val(x).localeCompare(val(y), 'ar', { numeric: true }));
+  }
+  const total = dataList.length;
             const totalPages = Math.ceil(total / studentsPageSize) || 1;
             if (studentsCurrentPage > totalPages) studentsCurrentPage = totalPages;
             if (studentsCurrentPage < 1) studentsCurrentPage = 1;
@@ -4639,7 +4639,7 @@ const dataList = (useFiltered ? filteredStudents : studentsData).filter(s => col
                         <td class="p-3 border border-slate-200">${s.status || 'خارجي'}</td>
                         <td class="p-3 border border-slate-200 font-mono text-center font-bold">${s.regNumber || '—'}</td>
                         <td class="p-3 border border-slate-200 text-center whitespace-nowrap">
-                            <button onclick="openStuOps(${realIdx >= 0 ? realIdx : 0})" class="square-btn bg-edu-blue text-white px-3 py-1 text-xs" title="عمليات" aria-label="عمليات"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="openStuOps(${realIdx >= 0 ? realIdx : 0}, this)" class="square-btn bg-edu-blue text-white px-3 py-1 text-xs" title="عمليات" aria-label="عمليات"><i class="fa-solid fa-pen"></i></button>
 </td>`;
                     frag.appendChild(tr);
                 });
@@ -9010,13 +9010,13 @@ window.gbInit = function () {
     '.tr-pg .c{text-align:center;font-weight:700;margin:1px 0}' +
     '.tr-pg .tbl-wrap{border:none!important;padding:0;margin-top:4px;background:#fff;box-shadow:none!important}' +
     '.tr-pg table{width:100%;border-collapse:collapse;margin:0;table-layout:fixed}' +
-    '.tr-pg th,.tr-pg td{border:1px solid #334155;padding:5px 6px;text-align:center;vertical-align:middle;line-height:1.25;word-wrap:break-word}' +
+    '.tr-pg th,.tr-pg td{border:2px solid #000;padding:5px 6px;text-align:center;vertical-align:middle;line-height:1.25;word-wrap:break-word}' +
     '.tr-pg th{background:#e8eef5;font-weight:700;font-size:9.5px;color:#0f172a}' +
     '.tr-pg .subj{text-align:right;font-weight:700;font-size:9.5px;padding-right:6px}' +
     '.tr-pg .teacher{display:block;font-size:7.5px;font-weight:400;color:#475569;margin-top:1px}' +
     '.tr-pg .num{font-family:"Cairo",Times,serif!important;font-weight:700;letter-spacing:0.2px;font-size:11px}' +
     '.tr-pg .sg{display:flex;justify-content:space-between;margin-top:10px;font-weight:700;font-size:10px}' +
-    '.tr-pg .info-tbl td{border:1px solid #94a3b8;padding:4px 6px;text-align:right;font-size:9.5px}' +
+    '.tr-pg .info-tbl td{border:2px solid #000;padding:4px 6px;text-align:right;font-size:9.5px}' +
     '.tr-pg .notes-col{width:13%}' +
     '.tr-pg .guide-col{width:12%}' +
     '.tr-pg h2.c{border-bottom:none!important;text-decoration:none!important}' +
@@ -9129,18 +9129,18 @@ window.gbInit = function () {
     const nin = st.id || st.nin || '';
     // عنوان في سطر واحد: كشف نقاط الثلاثي الأول/الثاني/الثالث
     const titleLine = 'كشف نقاط ' + tri;
-    const TD = (t, al, extra) => '<td' + (extra || '') + ' style="border:1px solid #000;padding:4px 10px;font-weight:700;font-size:11px;text-align:' + al + '">' + t + '</td>';
+    const TD = (t, al, extra) => '<td' + (extra || '') + ' style="border:2px solid #000;padding:4px 10px;font-weight:700;font-size:11px;text-align:' + al + '">' + t + '</td>';
     const school = h(schoolName().replace(/\s*\(سطاوالي\)/, ''));
     return '<div style="padding:3px 5px;margin-bottom:1px">' +
       '<div class="c" style="font-size:13px">الجمهورية الجزائرية الديمقراطية الشعبية</div>' +
       '<div class="c" style="font-size:12px">وزارة التربية الوطنية</div>' +
       '<table style="width:100%;border-collapse:collapse;table-layout:fixed;margin:5px 0">' +
-      '<tr>' + TD('مديرية التربية للجزائر غرب', 'right') + TD('السنة الدراسية: ' + h(ctx.year), 'left') + '</tr>' +
-      '<tr>' + TD(school, 'right') + TD('الفوج التربوي: ' + h(gl(level, group)), 'left') + '</tr>' +
+      '<tr>' + TD('مديرية التربية للجزائر غرب', 'right') + TD('السنة الدراسية: ' + h(ctx.year), 'right') + '</tr>' +
+      '<tr>' + TD(school, 'right') + TD('الفوج التربوي: ' + h(gl(level, group)), 'right') + '</tr>' +
       '<tr>' + TD(h(titleLine), 'center', ' colspan="2"') + '</tr></table>' +
       '<table class="info-tbl" style="width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:4px">' +
       [[['رقم التعريف', st.id], ['اللقب', st.surname], ['الاسم', st.name]], [['تاريخ الميلاد', st.birthDate], ['مكان الميلاد', st.birthPlace], ['الجنس', st.gender]], [['الفوج التربوي', gl(level, group)], ['الصفة', st.status || 'خارجي'], ['الغيابات', absNote]]]
-        .map(r => '<tr>' + r.map(c => '<td style="border:1px solid #000;padding:3px 6px;text-align:right">' + c[0] + ': <b>' + h(c[1]) + '</b></td>').join('') + '</tr>').join('') + '</table>' +
+        .map(r => '<tr>' + r.map(c => '<td style="border:2px solid #000;padding:3px 6px;text-align:right">' + c[0] + ': <b>' + h(c[1]) + '</b></td>').join('') + '</tr>').join('') + '</table>' +
       '<div class="tbl-wrap"><table><thead><tr>' + headCols + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<p style="font-size:7.5px;margin:3px 0 0;color:#334155">ملاحظة: معدل المادة = ((التقييم المستمر + معدل الفروض) / 2 + 2 × الاختبار) / 3 — المجموع = المعدل × المعامل.</p>' +
       '<div class="sg"><span>ولي التلميذ</span><span>الأستاذ الرئيسي / المستشار</span><span>مدير المؤسسة</span></div>' +
@@ -12149,7 +12149,11 @@ body:has(#mainHeader:not(.hidden)){padding-bottom:48px}
 let opsStu=null;
 const hx=v=>String(v||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const fullStu=s=>(s.surname||'')+' '+(s.name||'');
-function openStuOps(i){opsStu=studentsData[i];if(!opsStu)return;stuOpsName.textContent=fullStu(opsStu);stuOps.showModal();}
+function openStuOps(i,btn){opsStu=studentsData[i];if(!opsStu)return;stuOpsName.textContent=fullStu(opsStu);stuOps.showModal();
+if(!btn)return;const r=btn.getBoundingClientRect();Object.assign(stuOps.style,{position:'fixed',margin:'0',right:'auto',bottom:'auto',maxHeight:'80vh',overflow:'auto'});
+const w=stuOps.offsetWidth,h=stuOps.offsetHeight;stuOps.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+stuOps.style.top=Math.max(8,r.bottom+4+h<=innerHeight?r.bottom+4:r.top-h-4)+'px';
+stuOps.onclick=e=>{if(e.target===stuOps)stuOps.close();};}
 function stuOp(op){const s=opsStu,i=studentsData.indexOf(s);stuOps.close();if(i<0)return;
 if(op==='edit')openEditStudentModal(i);
 else if(op==='strike')strikeStudent(i);
@@ -12165,6 +12169,34 @@ subCount.textContent='الفوج الفرعي 1: '+L.filter(s=>s.subGroup==='1')
 function subSet(i,v){subList()[i].subGroup=v;saveToDB();subRender();}
 function subSplit(){const L=subList();L.forEach((s,i)=>s.subGroup=i<Math.ceil(L.length/2)?'1':'2');if(L.length)saveToDB();subRender();}
 function subPrint(){const L=subList();if(!L.length)return showToast('اختر المستوى والفوج أولا');printHtml('الأفواج الفرعية',['1','2'].map(v=>'<h3>'+hx(subLevel.value)+' — الفوج '+hx(subGroupSel.value)+' — الفوج الفرعي '+v+'</h3><table><tr><th>ر</th><th>رقم التعريف</th><th>اللقب</th><th>الاسم</th></tr>'+L.filter(s=>s.subGroup===v).map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+hx(s.id)+'</td><td>'+hx(s.surname)+'</td><td>'+hx(s.name)+'</td></tr>').join('')+'</table>').join(''));}
+</script>
+<style>
+th.srt{cursor:pointer;user-select:none;white-space:nowrap}
+th.srt::after{content:"▲▼";font-size:8px;margin-inline-start:4px;opacity:.35;letter-spacing:1px}
+th.srt[data-dir="1"]::after{content:"▲";opacity:1;color:#0066b2;font-size:11px}
+th.srt[data-dir="-1"]::after{content:"▼";opacity:1;color:#0066b2;font-size:11px}
+</style>
+<script>
+(function(){
+  function sortable(th){const t=th.closest('table');
+    if(!t||t.closest('.tr-pg,.rg,.no-sort')||th.colSpan>1||th.rowSpan>1||th.querySelector('input,select,button'))return false;
+    const x=th.textContent.trim();return !!x&&!/عمليات|تحميل|^#$/.test(x);}
+  function mark(){document.querySelectorAll('table thead th:not(.srt)').forEach(th=>{if(sortable(th))th.classList.add('srt');});}
+  document.addEventListener('DOMContentLoaded',()=>{mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});});
+  document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('th.srt');if(!th)return;
+    const dir=th.dataset.dir==='1'?-1:1;th.parentNode.querySelectorAll('th').forEach(x=>delete x.dataset.dir);th.dataset.dir=dir;
+    if(th.dataset.sort){window.studentsSort={col:th.dataset.sort,dir:dir};studentsCurrentPage=1;renderStudentsTable();return;}
+    const body=th.closest('table').tBodies[0];if(!body)return;const i=th.cellIndex;
+    const val=r=>{const c=r.cells[i];if(!c)return '';const f=c.querySelector('input,select');return (f?f.value:c.textContent).trim();};
+    Array.from(body.rows).filter(r=>r.cells.length>1).sort((a,b)=>dir*val(a).localeCompare(val(b),'ar',{numeric:true})).forEach(r=>body.appendChild(r));});
+  /* النافذة السوداء عند الحفظ والتأكيد والحجز والاختيار من القوائم */
+  function wait(a,b){if(typeof showPlatformLoading!=='function')return;const l=document.querySelectorAll('#loadingBox .ld-line');
+    const old=Array.from(l,x=>x.textContent);[a,b,''].forEach((t,k)=>{if(l[k])l[k].textContent=t;});
+    showPlatformLoading();setTimeout(()=>old.forEach((t,k)=>l[k].textContent=t),1050);}
+  document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')wait('يتم جلب','البيانات');});
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,input[type=submit],input[type=button]');
+    if(b&&/حفظ|تأكيد|تاكيد|حجز|تثبيت/.test(b.textContent||b.value))setTimeout(()=>wait('يتم تنفيذ','العملية'),0);});
+})();
 </script>
 </body>
 </html>
