@@ -1519,7 +1519,7 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
                                 <option value="6">6</option>
                             </select>
                         </div>
-<div class="flex flex-col justify-end"><button type="button" onclick="triggerAction('pedagogical-map')" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #0066b2;background:#fff;color:#0066b2;border-radius:0;margin:0"><i class="fa-solid fa-map ml-1"></i> الخريطة التربوية</button><button type="button" onclick="autoAssignGroups()" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #0066b2;background:#fff;color:#0066b2;border-radius:0;margin:0;border-top:0"><i class="fa-solid fa-robot ml-1"></i> التفويج الآلي</button></div>
+<div class="flex flex-col justify-end"><button type="button" onclick="triggerAction('pedagogical-map')" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #0066b2;background:#fff;color:#0066b2;border-radius:0;margin:0"><i class="fa-solid fa-map ml-1"></i> الخريطة التربوية</button><button type="button" onclick="autoAssignGroups()" class="square-btn text-xs font-bold px-4 py-2" style="border:2px solid #16a34a;background:#fff;color:#15803d;border-radius:0;margin:0"><i class="fa-solid fa-robot ml-1"></i> التفويج الآلي</button></div>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -3251,11 +3251,21 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
     </main>
 
     <!-- Loading Overlay -->
-    <div id="loadingOverlay" class="fixed inset-0 z-[99999] hidden flex flex-col items-center justify-center text-white no-print" style="background:rgba(0,0,0,0.6);display:none;">
-        <div class="loading-box flex flex-col items-center gap-3 p-6">
-            <i class="fa-solid fa-spinner fa-spin text-5xl text-white"></i>
-            <span class="text-lg font-extrabold tracking-wide">الرجاء الانتظار</span>
-            <span class="text-sm font-semibold text-slate-200">يتم جلب البيانات</span>
+    <style>
+        div#loadingOverlay { background: transparent !important; }
+        #loadingBox { position: fixed; background: #000; border: 1px solid #9ca3af; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; box-sizing: border-box; }
+        #loadingBox .ld-title { font-size: 18px; font-weight: 800; }
+        #loadingBox .ld-line { font-size: 14px; font-weight: 600; }
+        #loadingBox .ld-spin { width: 12px; height: 12px; border: 2px solid #555; border-top-color: #fff; border-radius: 50%; animation: ldSpin .7s linear infinite; }
+        @keyframes ldSpin { to { transform: rotate(360deg); } }
+    </style>
+    <div id="loadingOverlay" class="fixed inset-0 z-[99999] hidden no-print" style="display:none;">
+        <div id="loadingBox" role="status">
+            <span class="ld-title">الرجاء الانتظار...</span>
+            <span class="ld-line">يتم جلب</span>
+            <span class="ld-line">بيانات</span>
+            <span class="ld-line">التلاميذ</span>
+            <span class="ld-spin"></span>
         </div>
     </div>
 
@@ -4427,18 +4437,39 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
 
         // ========== NAVIGATION ==========
         var __loadingTimer = null;
-        function showPlatformLoading(thenFn) {
+        function placeLoadingBox() {
+            const box = document.getElementById('loadingBox');
+            if (!box) return;
+            const view = Array.from(document.querySelectorAll('.view-page:not(.hidden)')).find(v => v.offsetWidth > 0);
+            let target = view, best = 0;
+            if (view) {
+                const whole = view.offsetWidth * view.offsetHeight;
+                view.querySelectorAll('.bg-white, .square-card').forEach(el => {
+                    const area = el.offsetWidth * el.offsetHeight;
+                    if (area > best && area > whole * 0.3) { best = area; target = el; }
+                });
+            }
+            const W = window.innerWidth, H = window.innerHeight;
+            const r = target ? target.getBoundingClientRect() : { left: W * 0.05, top: H * 0.1, width: W * 0.9, bottom: H * 0.9 };
+            const height = Math.max(Math.min(r.bottom, H) - Math.max(r.top, 0), Math.min(320, H));
+            const top = Math.max(0, Math.min(Math.max(r.top, 0), H - height));
+            Object.assign(box.style, { left: r.left + 'px', top: top + 'px', width: r.width + 'px', height: height + 'px' });
+        }
+        // delay: المدة بالميلي ثانية. runAfter: تنفيذ العملية بعد انتهاء الانتظار
+        function showPlatformLoading(thenFn, delay, runAfter) {
+            const run = () => { if (typeof thenFn === 'function') thenFn(); };
             const overlay = document.getElementById('loadingOverlay');
-            if (!overlay) { if (typeof thenFn === 'function') thenFn(); return; }
+            if (!overlay) { run(); return; }
             if (__loadingTimer) { clearTimeout(__loadingTimer); __loadingTimer = null; }
             overlay.classList.remove('hidden');
-            overlay.style.display = 'flex';
+            overlay.style.display = 'block';
+            if (!runAfter) run();
+            placeLoadingBox();
+            setTimeout(placeLoadingBox, 0);
             __loadingTimer = setTimeout(function () {
-                overlay.classList.add('hidden');
-                overlay.style.display = 'none';
-                __loadingTimer = null;
-                if (typeof thenFn === 'function') thenFn();
-            }, 800);
+                hidePlatformLoading();
+                if (runAfter) run();
+            }, delay || 1000);
         }
         function hidePlatformLoading() {
             const overlay = document.getElementById('loadingOverlay');
@@ -9125,6 +9156,7 @@ window.gbInit = function () {
   window.gbDoTranscripts = function () {
     const { level, group, L, ctx, periodTerm, year } = t4();
     if (!L.length) { toast('لا يوجد تلاميذ في هذا الفوج'); return; }
+    showPlatformLoading(function () {
     const preview = $('gbTrPreview');
     const toolbar = $('gbTrToolbar');
     const count = $('gbTrCount');
@@ -9135,6 +9167,7 @@ window.gbInit = function () {
         L.map(st => '<div class="tr-pg" style="border:none;margin-bottom:14px;background:#fff;padding:6px">' + transcript(st, ctx, level, group, true, periodTerm) + '</div>').join('');
     }
     toast('تم إنجاز ' + L.length + ' كشف نقاط بجميع المواد في النافذة');
+    }, 5000, true);
   };
   window.gbDownloadTranscripts = function () {
     const { level, group, L, ctx, periodTerm, year } = t4();
