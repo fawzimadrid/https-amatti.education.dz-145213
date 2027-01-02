@@ -4437,16 +4437,28 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
         // ========== NAVIGATION ==========
         var __loadingTimer = null;
         function placeLoadingBox() {
-  const box = document.getElementById('loadingBox');
-  if (!box) return;
-  // النافذة السوداء تملأ المساحة بين الشريط العلوي والسفلي دون لمسهما
-  const head = document.getElementById('mainHeader'), foot = document.getElementById('appFooter');
-  const H = window.innerHeight;
-  const top = head && head.offsetHeight ? Math.max(0, Math.ceil(head.getBoundingClientRect().bottom)) : 0;
-  const end = foot && foot.offsetHeight ? Math.min(H, Math.floor(foot.getBoundingClientRect().top)) : H;
-  Object.assign(box.style, { left: '0px', top: top + 'px', width: document.documentElement.clientWidth + 'px', height: Math.max(0, end - top) + 'px' });
-}
-window.addEventListener('resize', placeLoadingBox);
+            const box = document.getElementById('loadingBox');
+            if (!box) return;
+            // النافذة السوداء بحجم النافذة البيضاء الرئيسية (مع حدودها) دون لمس الشريط العلوي والسفلي
+            const head = document.getElementById('mainHeader'), foot = document.getElementById('appFooter');
+            const H = window.innerHeight, W = document.documentElement.clientWidth;
+            const min = head && head.offsetHeight ? Math.max(0, Math.ceil(head.getBoundingClientRect().bottom)) : 0;
+            const max = foot && foot.offsetHeight ? Math.min(H, Math.floor(foot.getBoundingClientRect().top)) : H;
+            // النافذة البيضاء + الصفحة المفتوحة إن كانت خارجها
+            const rects = [document.querySelector('#mainContent > div')].concat(Array.from(document.querySelectorAll('.view-page')))
+                .filter(el => el && el.offsetWidth && el.offsetHeight).map(el => el.getBoundingClientRect());
+            let left = 0, right = W, top = min, end = max;
+            if (rects.length) {
+                left = Math.max(0, Math.floor(Math.min(...rects.map(r => r.left))));
+                right = Math.min(W, Math.ceil(Math.max(...rects.map(r => r.right))));
+                top = Math.max(min, Math.floor(Math.min(...rects.map(r => r.top))));
+                end = Math.min(max, Math.ceil(Math.max(...rects.map(r => r.bottom))));
+                if (end <= top) { top = min; end = max; }
+            }
+            Object.assign(box.style, { left: left + 'px', top: top + 'px', width: (right - left) + 'px', height: Math.max(0, end - top) + 'px' });
+        }
+        window.addEventListener('resize', placeLoadingBox);
+        window.addEventListener('scroll', placeLoadingBox, { passive: true });
 // delay: المدة بالميلي ثانية. runAfter: تنفيذ العملية بعد انتهاء الانتظار
         function showPlatformLoading(thenFn, delay, runAfter) {
             const run = () => { if (typeof thenFn === 'function') thenFn(); };
