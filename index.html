@@ -4439,22 +4439,24 @@ html body :not(#_):not(#__):not([class*="fa-"]), html body:not(#_):not(#__){font
         function placeLoadingBox() {
   const box = document.getElementById('loadingBox');
   if (!box) return;
-  // النافذة السوداء بحجم النافذة البيضاء الرئيسية (مع حدودها) دون لمس الشريط العلوي والسفلي
+  // النافذة السوداء بحجم النافذة البيضاء الرئيسية وتغطي حدودها دون لمس الشريط العلوي والسفلي
   const head = document.getElementById('mainHeader'), foot = document.getElementById('appFooter');
   const H = window.innerHeight;
   let top = head && head.offsetHeight ? Math.max(0, Math.ceil(head.getBoundingClientRect().bottom)) : 0;
   let end = foot && foot.offsetHeight ? Math.min(H, Math.floor(foot.getBoundingClientRect().top)) : H;
   let left = 0, width = document.documentElement.clientWidth;
-  const win = document.querySelector('#mainContent > div');
-  const r = win && win.getBoundingClientRect();
-  if (r && r.width && r.height && r.bottom > top && r.top < end) {
-    left = r.left; width = r.width;
-    top = Math.max(top, r.top); end = Math.min(end, r.bottom);
+  const card = document.querySelector('#mainContent > div');
+  const r = card && card.getBoundingClientRect();
+  if (r && r.width && r.height) {
+    left = Math.floor(r.left);
+    width = Math.ceil(r.right) - left;
+    top = Math.max(top, Math.floor(r.top));
+    end = Math.min(end, Math.ceil(r.bottom));
   }
   Object.assign(box.style, { left: left + 'px', top: top + 'px', width: width + 'px', height: Math.max(0, end - top) + 'px' });
 }
 window.addEventListener('resize', placeLoadingBox);
-window.addEventListener('scroll', placeLoadingBox, true);
+window.addEventListener('scroll', placeLoadingBox, { passive: true });
 // delay: المدة بالميلي ثانية. runAfter: تنفيذ العملية بعد انتهاء الانتظار
         function showPlatformLoading(thenFn, delay, runAfter) {
             const run = () => { if (typeof thenFn === 'function') thenFn(); };
@@ -9251,6 +9253,8 @@ window.gbInit = function () {
       '.rg-ttl p{margin:9px 0 0;font-size:13px;font-weight:600}' +
       '.rg-sec{margin-top:14px;font-size:14px;font-weight:800}' +
       '.rg-row{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}' +
+      '.rg-f i{min-width:0;overflow-wrap:anywhere}' +
+      '.rg-pwd i{direction:ltr;font-family:Consolas,"Courier New",monospace;font-size:16px;font-weight:700;letter-spacing:2px}' +
       '.rg-f{display:flex;align-items:baseline;gap:8px;margin-top:7px;font-size:14px}' +
       '.rg-f b{white-space:nowrap;font-weight:700}' +
       '.rg-f i{font-style:normal;font-weight:600}' +
@@ -9270,6 +9274,8 @@ window.gbInit = function () {
       '<div class="rg-sec">ثانياً : معلومات التمدرس</div>' +
       R(L('المستوى', (normalizeLevel(s.level) || 'رابعة') + ' متوسط'), L('الفوج التربوي', s.group)) +
       R(L('الصفة', s.status || 'خارجي'), L('حالة التسجيل', s.examReg === 'مسجل' ? 'مسجل' : 'غير مسجل')) +
+      '<div class="rg-sec">ثالثاً : حساب المترشح (لدفع حقوق التسجيل واستظهار نتيجة شهادة التعليم المتوسط)</div>' +
+      R(L('اسم المستخدم', s.id), '<div class="rg-f rg-pwd"><b>الرقم السري :</b><i>' + h(s.examPwd || '') + '</i></div>') +
       '<div class="rg-par">أصرّح أنا الممضي أسفله، ولي أمر المترشح(ة) المذكور(ة) أعلاه،<br>بصحة المعلومات الواردة في هذه الاستمارة،<br>وأوافق على تسجيله(ا) في امتحان شهادة التعليم المتوسط للدورة المذكورة.</div>' +
       '<div class="rg-place">حُرّر بـ : سطاوالي ، في : ' + new Date().toLocaleDateString('fr-FR') + '</div>' +
       '<div class="rg-sig"><div>ولي الأمر<br><small style="font-weight:400">(الاسم والإمضاء)</small><div class="sp"></div></div>' +
@@ -9278,7 +9284,24 @@ window.gbInit = function () {
       '<div class="rg-foot">استمارة تسجيل — شهادة التعليم المتوسط — ' + h(((s.surname || '') + ' ' + (s.name || '')).trim()) + ' — ' + h(String(year).replace('-', ' / ')) + '</div>' +
       '</div>';
   }
+  /* الرقم السري: 8 رموز بالضبط (حروف كبيرة وصغيرة وأرقام)، يُنشأ مرة واحدة ويُحفظ مع التلميذ */
+  function bemNewPassword() {
+    // استُبعدت الرموز المتشابهة: O 0 o I l 1
+    const sets = ['ABCDEFGHJKLMNPQRSTUVWXYZ', 'abcdefghijkmnpqrstuvwxyz', '23456789'];
+    const all = sets.join('');
+    const rnd = function (n) { return crypto.getRandomValues(new Uint32Array(1))[0] % n; };
+    const p = sets.map(function (x) { return x[rnd(x.length)]; });
+    while (p.length < 8) p.push(all[rnd(all.length)]);
+    for (let i = p.length - 1; i > 0; i--) { const j = rnd(i + 1), c = p[i]; p[i] = p[j]; p[j] = c; }
+    return p.join('');
+  }
+  function bemEnsurePasswords(list) {
+    let changed = false;
+    list.forEach(function (s) { if (!s.examPwd) { s.examPwd = bemNewPassword(); changed = true; } });
+    if (changed) saveToDB();
+  }
   function bemRegFormsDocument(list, title) {
+    bemEnsurePasswords(list);
     const body = list.map(function (s) { return bemRegFormHtml(s, true); }).join('');
     return '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + (title || 'استمارات التسجيل') + '</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">' +
